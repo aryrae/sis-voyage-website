@@ -129,7 +129,7 @@ function List({ items, label, cols, muted }: { items: Item[]; label: string; col
   return (
     <dl className={`grid sm:grid-cols-2 ${cols} gap-x-10 mt-6`}>
       {items.map((p) => (
-        <div key={p.name} className="py-5" style={{ borderTop: "2px solid currentColor" }}>
+        <div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}>
           <dt className="font-bold text-lg">{p.name}</dt>
           <dd className="mt-1" style={{ color: muted }}>{p.text}
             <a className="block mt-2 py-1 text-sm underline underline-offset-4" href={p.href} target="_blank" rel="noopener noreferrer">{label}: {p.src}</a>
@@ -175,7 +175,7 @@ export function InvestMore({ lang }: { lang: Lang }) {
         <p className="lead text-lg mt-4">{t.weekLead}</p>
         <dl className="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 mt-8">
           {t.week.map((d) => (
-            <div key={d.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}>
+            <div key={d.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}>
               <dt className="font-bold text-lg" style={{ color: "var(--laterite)" }}>{d.name}</dt>
               <dd className="mt-1">{d.text}</dd>
             </div>

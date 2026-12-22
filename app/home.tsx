@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { copy, type Lang } from "./content";
-import { Evening } from "./evening";
+import { Band, Wall } from "./band";
 import { Sites } from "./sites";
 import { PHOTOS } from "./photo";
 import { path, type PageId } from "./routes";
@@ -91,7 +91,7 @@ const T: Record<Lang, Copy> = {
 
 const file = (p: string) => `https://commons.wikimedia.org/wiki/File:${p}`;
 
-export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
+export function Home({ lang }: { lang: Lang }) {
   const t = T[lang];
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
@@ -105,7 +105,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
         <picture><source media="(max-width: 640px)" srcSet="/burkina/hero-phone.jpg" /><img src="/burkina/hero-wide.jpg" alt={memorial[lang]} className="hero-media" fetchPriority="high" /></picture>
         <div className="hero-shade" />
         <div className="wrap hero-text">
-          <h1 style={{ maxWidth: "13ch" }}>{c.hero.title}</h1>
+          <h1 style={{ maxWidth: "15ch" }}>{c.hero.title}</h1>
           <div className="flex flex-wrap gap-3 mt-7">
             <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
             <a href="#see" className="btn btn-line">{t.seePicks}</a>
@@ -113,26 +113,24 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
           <p className="mt-7 text-sm">{memorial[lang]}. Photo{lang === "fr" ? "\u00a0: " : ": "}<a className="underline" href={file(memorial.page)} target="_blank" rel="noreferrer">{memorial.author}</a>, <a className="underline" href={memorial.url} target="_blank" rel="noreferrer">{memorial.license}</a>, {t.cut}</p>
         </div>
       </section>
-      {band}
+      <Band id="b1" />
 
       <section id="see" className="sec">
         <div className="wrap">
           <h2>{t.picksTitle}</h2>
           <p className="lead text-lg mt-3">{t.picksLead}</p>
         </div>
-        <ul className="grid lg:grid-cols-12 gap-2 sm:gap-3 mt-9 px-2 sm:px-3">
+        <ul className="wrap grid lg:grid-cols-12 gap-x-8 gap-y-14 lg:gap-y-20 mt-12 lg:mt-16">
           {t.picks.map((p, i) => (
-            <li key={p.id} className={`pick ${span(i)}`}>
-              <Image src={`/burkina/${p.id}.jpg`} alt={PHOTOS[p.id][lang]} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" style={FRAME[p.id]} />
-              <div className="pick-text">
-                <h3>{p.title}</h3>
-                <p className="mt-2 text-lg max-w-[42ch]">{p.text}</p>
-                {p.note && <p className="mt-1 text-sm">{p.note}</p>}
-              </div>
+            <li key={p.id} className={span(i)}>
+              <div className="pick"><Image src={`/burkina/${p.id}.jpg`} alt={PHOTOS[p.id][lang]} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" style={FRAME[p.id]} /></div>
+              <h3 className="big-h3 mt-6">{p.title}</h3>
+              <p className="mt-2 text-lg max-w-[44ch]">{p.text}</p>
+              {p.note && <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{p.note}</p>}
             </li>
           ))}
         </ul>
-        <div className="wrap flex flex-wrap gap-3 mt-8">
+        <div className="wrap flex flex-wrap gap-4 mt-14">
           <a href="#plan" className="btn btn-dark">{t.picksCta}</a>
           <Link href={to("trips")} className="btn btn-line">{t.picksMore}</Link>
         </div>
@@ -146,7 +144,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
           <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7 mt-9">
             {t.care.map((s) => <div key={s.when}><dt className="font-bold text-lg" style={{ color: "var(--millet)" }}>{s.when}</dt><dd className="mt-1 text-lg">{s.text}</dd></div>)}
           </dl>
-          <p className="mt-9 text-xl sm:text-2xl font-bold max-w-[44ch]">{t.rates}</p>
+          <p className="statement mt-14">{t.rates}</p>
           <details className="mt-6">
             <summary className="cursor-pointer py-2 font-bold underline underline-offset-4">{t.careMore}</summary>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6 mt-5">
@@ -156,24 +154,23 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
         </div>
       </section>
 
-      <section style={{ background: "var(--millet)" }}>
-        <div className="wrap py-10 grid lg:grid-cols-3 gap-x-12 gap-y-3">
-          <h2 className="text-2xl sm:text-3xl">{t.beforeTitle}</h2>
+      <section>
+        <div className="wrap sec grid lg:grid-cols-3 gap-x-12 gap-y-5">
+          <h2>{t.beforeTitle}</h2>
           <div className="lg:col-span-2"><p className="text-lg">{t.before}</p><Link href={to("visa")} className={`${under} mt-2`}>{t.beforeLink}</Link></div>
         </div>
       </section>
 
-      <Evening lang={lang} home />
-
-      <section className="wrap sec">
+      <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2>{t.alsoTitle}</h2>
         <div className="grid md:grid-cols-3 gap-x-8 gap-y-12 mt-9">
           {t.also.map((a, i) => (
             <div key={a.title}>
-              {i === 0
-                ? <div className="p-6 flex items-end" style={{ aspectRatio: "4 / 3", background: "var(--laterite)", color: "#fff" }}><h3 className="big-h3">{a.title}</h3></div>
-                : <><div className="relative" style={{ aspectRatio: "4 / 3" }}><Image src={`/burkina/${i === 1 ? "usine" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "usine" : "fespaco"][lang]} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" /></div><h3 className="big-h3 mt-4">{a.title}</h3></>}
-              <p className={i === 0 ? "mt-4" : "mt-2"}>{a.text}</p>
+              <div className="relative overflow-hidden" style={{ aspectRatio: "4 / 5" }}>
+                {i === 0 ? <Wall id="wall" /> : <Image src={`/burkina/${i === 1 ? "usine" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "usine" : "fespaco"][lang]} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />}
+              </div>
+              <h3 className="big-h3 mt-6">{a.title}</h3>
+              <p className="mt-2">{a.text}</p>
               {i === 0 && <a className="block mt-1 py-1 text-sm underline underline-offset-4" style={{ color: "var(--muted)" }} href={RESIDENTS} target="_blank" rel="noopener noreferrer">{t.source}</a>}
               {i === 0 ? <a href="#plan" className={under}>{a.link}</a> : <Link href={to(i === 1 ? "invest" : "fespaco")} className={under}>{a.link}</Link>}
             </div>
@@ -181,7 +178,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
         </div>
       </section>
 
-      <section style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
+      <section style={{ borderTop: "1px solid var(--line)" }}>
         <div className="wrap sec grid lg:grid-cols-3 gap-x-12 gap-y-5">
           <h2>{c.about.title}</h2>
           <div className="lg:col-span-2 space-y-4 text-lg">{c.about.body.map((b) => <p key={b}>{b}</p>)}</div>

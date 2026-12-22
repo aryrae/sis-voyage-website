@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CHECKED, WA, WA_LABEL, copy, type Lang } from "./content";
+import { Band } from "./band";
 import { Clips } from "./clips";
 import { Evening } from "./evening";
 import { InvestMore } from "./invest-more";
@@ -9,24 +10,6 @@ import { Photo } from "./photo";
 import { Home } from "./home";
 import { StraightTalk } from "./reasons";
 import { NAME, pages, path, type PageId } from "./routes";
-
-/** Repeating Kasena-style wall motif: triangles, net and diamond, drawn as one tile. */
-function Band({ id }: { id: string }) {
-  return (
-    <svg className="band" aria-hidden="true">
-      <defs>
-        <pattern id={id} width="168" height="56" patternUnits="userSpaceOnUse">
-          <rect width="168" height="56" fill="#191513" />
-          <path d="M0 56 28 0l28 56z" fill="#f7f4ef" /><path d="M14 56 28 28l14 28z" fill="#93321c" />
-          <path d="M56 0h56v56H56z" fill="#93321c" />
-          <path d="M84 4l24 24-24 24-24-24z" fill="#191513" /><path d="M84 16l12 12-12 12-12-12z" fill="#f7f4ef" />
-          <path d="M112 0l28 56 28-56z" fill="#f7f4ef" /><path d="M126 0l14 28 14-28z" fill="#191513" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="56" fill={`url(#${id})`} />
-    </svg>
-  );
-}
 
 const isUS = (s: string) => /\b(usa?|u\.s\.a?\.?|united states|american?|états[- ]unis|etats[- ]unis|américaine?)\b/i.test(s);
 
@@ -53,7 +36,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
   const nav = NAV.map((id) => <Link key={id} href={to(id)} aria-current={id === page ? "page" : undefined}>{c.nav[id]}</Link>);
 
   const body: Record<PageId, React.ReactNode> = {
-    home: <Home lang={lang} band={<Band id="b1" />} />,
+    home: <Home lang={lang} />,
     ouaga: <>
         <section id="ouaga" style={{ background: "#fff", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           <div className="wrap sec">
@@ -71,7 +54,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 mt-14">
               {c.ouaga.groups.map((g) => (
                 <div key={g.name}>
-                  <h3 className="text-2xl pb-3" style={{ borderBottom: "2px solid var(--black)" }}>{g.name}</h3>
+                  <h3 className="text-2xl pb-3" style={{ borderBottom: "1px solid var(--rule)" }}>{g.name}</h3>
                   <dl className="mt-4 space-y-4">{g.items.map((p) => (<div key={p.name}><dt className="font-bold">{p.name}</dt><dd style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}</dl>
                 </div>
               ))}
@@ -79,7 +62,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
             <h3 className="text-2xl mt-16">{c.ouaga.calTitle}</h3>
             <p className="lead mt-2">{c.ouaga.calNote}</p>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 mt-5">
-              {c.ouaga.cal.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}><dt className="font-bold text-lg">{p.clip ? <a className="underline underline-offset-4" href={p.clip} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
+              {c.ouaga.cal.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}><dt className="font-bold text-lg">{p.clip ? <a className="underline underline-offset-4" href={p.clip} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
             </dl>
             <a href="#plan" className="btn btn-dark mt-6">{c.ouaga.cta}</a>
           </div>
@@ -92,7 +75,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
           <h2 className="text-2xl">{c.places.near}</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-4">
             {c.places.nearList.map((p) => (
-              <div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}>
+              <div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}>
                 <dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd>
               </div>
             ))}
@@ -101,7 +84,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
           <h3 className="mt-12 text-2xl">{c.places.doTitle}</h3>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-4">
             {c.places.doList.map((p) => (
-              <div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}>
+              <div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}>
                 <dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd>
               </div>
             ))}
@@ -154,7 +137,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <section className="wrap sec">
           <h2>{c.care.title}</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-8">
-            {[...c.care.stages[0].items, ...c.care.stages[1].items, ...c.care.stages[2].items].slice(0, 9).map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
+            {[...c.care.stages[0].items, ...c.care.stages[1].items, ...c.care.stages[2].items].slice(0, 9).map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
           </dl>
           <div className="flex flex-wrap gap-3 mt-6"><Link href={to("ouaga")} className="btn btn-dark">{c.more.ouaga}</Link><Link href={to("visa")} className="btn btn-line">{c.more.visa}</Link></div>
         </section>
@@ -163,7 +146,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <section id="invest" className="wrap sec">
           <div className="grid lg:grid-cols-5 gap-x-14 gap-y-10">
             <dl className="lg:col-span-3 grid sm:grid-cols-2 gap-x-10">
-              {c.invest.items.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
+              {c.invest.items.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
             </dl>
             <div className="lg:col-span-2 p-6 sm:p-8" style={{ background: "#fff", border: "1px solid var(--line)" }}>
               <h2 className="text-2xl">{c.invest.factsTitle}</h2>
@@ -195,11 +178,11 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
     <>
       <header className="top">
         <div className="wrap flex items-center gap-5 py-3">
-          <Link href={to("home")} className="font-bold text-xl whitespace-nowrap" style={{ fontFamily: "Bricolage Grotesque" }}>{NAME}</Link>
+          <Link href={to("home")} className="brand">{NAME}</Link>
           <nav className="hidden xl:flex gap-6 ml-auto whitespace-nowrap" aria-label={c.nav.label}>{nav}</nav>
           <div className="ml-auto xl:ml-2 flex" role="group" aria-label="Language / Langue">
             {(["en", "fr"] as Lang[]).map((l) => (
-              <a key={l} href={path(l, page)} hrefLang={l} aria-current={lang === l ? "true" : undefined} className="min-w-11 min-h-11 flex items-center justify-center" style={{ fontWeight: 700, color: lang === l ? "var(--millet)" : "#fff" }}>{l.toUpperCase()}</a>
+              <a key={l} href={path(l, page)} hrefLang={l} aria-current={lang === l ? "true" : undefined} className="min-w-11 min-h-11 flex items-center justify-center" style={{ fontWeight: 600, color: lang === l ? "var(--millet)" : "#fff" }}>{l.toUpperCase()}</a>
             ))}
           </div>
           <a href="#plan" className="btn btn-millet top-cta whitespace-nowrap">{c.nav.plan}</a>
@@ -210,7 +193,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
       <main id="top">
         {page !== "home" && (
           <section style={{ background: "var(--laterite)", color: "#fff" }}>
-            <div className="wrap py-14 sm:py-20">
+            <div className="wrap page-head">
               <h1 className="page-h1">{pages[lang][page].h1}</h1>
               <p className="lead text-lg sm:text-xl mt-5">{lead}</p>
             </div>
@@ -243,10 +226,10 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         </section>
       </main>
 
-      <footer style={{ background: "var(--black)", color: "#fff" }}>
+      <footer className="foot">
         <Band id="b2" />
-        <div className="wrap py-10 flex flex-wrap gap-x-10 gap-y-3 justify-between">
-          <div><strong>{NAME}</strong><br />{c.footer}</div>
+        <div className="wrap py-14 flex flex-wrap gap-x-10 gap-y-3 justify-between">
+          <div><p className="brand">{NAME}</p><p className="mt-2">{c.footer}</p></div>
           <div><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp {WA_LABEL}</a></div>
         </div>
       </footer>

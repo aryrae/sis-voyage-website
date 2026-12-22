@@ -2,8 +2,8 @@ import type { Lang } from "./content";
 import { Photo } from "./photo";
 
 type Page = [site: string, url: string];
-type Place = { name: string; area: string; text: string; pages?: Page[] };
-type Copy = { title: string; lead: string; groups: { name: string; items: Place[] }[]; note: string; see: string };
+export type Venue = { name: string; area: string; text: string; pages?: Page[] };
+type Copy = { title: string; lead: string; groups: { name: string; items: Venue[] }[]; note: string; see: string };
 
 /** Each venue's own pages, so visitors see its photos and what is on. */
 const FB = "https://www.facebook.com/";
@@ -22,7 +22,7 @@ const ETOILE: Page[] = [["Facebook", FB + "Belle.Etoile.BF"], ["TikTok", TT + "l
 const CENASA: Page[] = [["Facebook", FB + "CENASABurkinaPageofficielle"]];
 
 /** Named places: each one was described as open by a 2026 source. The team confirms them before every trip. */
-const T: Record<Lang, Copy> = {
+export const VENUES: Record<Lang, Copy> = {
   en: {
     title: "Restaurants, bars and live music",
     lead: "Tell us what you feel like: a quiet dinner, cocktails, or a band until late. We check who is playing, keep you a table, and a driver takes you there and back.",
@@ -85,19 +85,19 @@ const T: Record<Lang, Copy> = {
   },
 };
 
-export function Evening({ lang, home }: { lang: Lang; /** The home page already shows the grill photo on day 1. */ home?: boolean }) {
-  const t = T[lang];
+export function Evening({ lang }: { lang: Lang }) {
+  const t = VENUES[lang];
   return (
     <section id="evening" style={{ background: "var(--black)", color: "#fff" }}>
       <div className="wrap sec">
-        <div className={home ? "" : "grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center"}>
+        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
           <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p></div>
-          {!home && <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />}
+          <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
         </div>
         <div className="grid md:grid-cols-3 gap-x-10 gap-y-10 mt-10">
           {t.groups.map((g) => (
             <div key={g.name}>
-              <h3 className="text-2xl pb-3" style={{ color: "var(--millet)", borderBottom: "2px solid var(--millet)" }}>{g.name}</h3>
+              <h3 className="text-2xl pb-3" style={{ color: "var(--millet)", borderBottom: "1px solid var(--millet)" }}>{g.name}</h3>
               <dl className="mt-5 space-y-5">
                 {g.items.map((p) => (
                   <div key={p.name}>
