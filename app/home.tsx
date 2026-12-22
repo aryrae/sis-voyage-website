@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { copy, type Lang } from "./content";
 import { Evening } from "./evening";
+import { Sites } from "./sites";
 import { PHOTOS } from "./photo";
 import { path, type PageId } from "./routes";
 
@@ -136,6 +137,8 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
           <Link href={to("trips")} className="btn btn-line">{t.picksMore}</Link>
         </div>
       </section>
+
+      <Sites lang={lang} />
 
       <section style={{ background: "var(--laterite)", color: "#fff" }}>
         <div className="wrap sec">
