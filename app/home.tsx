@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { copy, type Lang } from "./content";
 import { CLIPS } from "./clips";
+import { Evening } from "./evening";
 import { PHOTOS } from "./photo";
 import { path, type PageId } from "./routes";
 
@@ -14,7 +15,6 @@ type Copy = {
   weekTitle: string; weekLead: string; day: string; days: Day[]; weekCta: string; weekMore: string;
   careTitle: string; rates: string; care: { when: string; text: string }[]; careMore: string;
   beforeTitle: string; before: string; beforeLink: string;
-  nightTitle: string; night: string; places: { name: string; text: string }[]; nightLink: string;
   alsoTitle: string; also: { title: string; text: string; link: string }[]; source: string;
   credits: string;
 };
@@ -50,16 +50,6 @@ const T: Record<Lang, Copy> = {
     beforeTitle: "Read this before you book",
     before: "Many governments advise against travel to Burkina Faso because of terrorism and kidnapping, and visas for US passports are suspended. We tell you what is possible for your passport and your dates.",
     beforeLink: "Visa and safety, in detail",
-    nightTitle: "Eat, drink, dance",
-    night: "We keep you a table, and a driver takes you there and back.",
-    places: [
-      { name: "La Belle Étoile", text: "Kora nights, theatre, DJs" },
-      { name: "La Baguette du Faso", text: "Dinner, pastries, live bands" },
-      { name: "Squash Time", text: "Terrace, concerts, karaoke" },
-      { name: "The Mask", text: "Dancing at the weekend" },
-      { name: "The 1XL", text: "Afrobeats, Friday and Saturday" },
-    ],
-    nightLink: "Restaurants, bars and live music",
     alsoTitle: "Coming for something else?",
     also: [
       { title: "Your roots", text: "People of African descent come to reconnect. In April 2026, twenty received permanent resident cards.", link: "Tell us your story" },
@@ -93,16 +83,6 @@ const T: Record<Lang, Copy> = {
     beforeTitle: "À lire avant de réserver",
     before: "De nombreux gouvernements déconseillent le voyage au Burkina Faso à cause du terrorisme et des enlèvements, et les visas pour les passeports américains sont suspendus. Nous vous disons ce qui est possible avec votre passeport et à vos dates.",
     beforeLink: "Visa et sécurité, en détail",
-    nightTitle: "Manger, boire, danser",
-    night: "Nous vous gardons une table, et un chauffeur vous emmène et vous ramène.",
-    places: [
-      { name: "La Belle Étoile", text: "Soirées kora, théâtre, DJ" },
-      { name: "La Baguette du Faso", text: "Dîner, pâtisserie, groupes live" },
-      { name: "Squash Time", text: "Terrasse, concerts, karaoké" },
-      { name: "The Mask", text: "Pour danser le week-end" },
-      { name: "The 1XL", text: "Afrobeats, vendredi et samedi" },
-    ],
-    nightLink: "Restaurants, bars et musique live",
     alsoTitle: "Vous venez pour autre chose ?",
     also: [
       { title: "Vos racines", text: "Des Afro-descendants viennent renouer avec le continent. En avril 2026, vingt ont reçu une carte de résident permanent.", link: "Racontez-nous votre histoire" },
@@ -242,20 +222,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
         </div>
       </section>
 
-      <section style={{ background: "var(--black)", color: "#fff" }}>
-        <div className="wrap sec">
-          <h2 style={{ color: "var(--millet)" }}>{t.nightTitle}</h2>
-          <p className="mt-3 text-lg max-w-[52ch]">{t.night}</p>
-          <ul className="mt-8">
-            {t.places.map((p) => (
-              <li key={p.name} className="flex flex-wrap items-baseline justify-between gap-x-8 py-3" style={{ borderTop: "1px solid #4a413b" }}>
-                <span className="venue">{p.name}</span><span className="text-lg">{p.text}</span>
-              </li>
-            ))}
-          </ul>
-          <Link href={to("ouaga")} className="btn btn-millet mt-8">{t.nightLink}</Link>
-        </div>
-      </section>
+      <Evening lang={lang} home />
 
       <section className="wrap sec">
         <h2>{t.alsoTitle}</h2>

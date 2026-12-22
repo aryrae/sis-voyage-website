@@ -69,14 +69,14 @@ const T: Record<Lang, Copy> = {
   },
 };
 
-export function Evening({ lang }: { lang: Lang }) {
+export function Evening({ lang, home }: { lang: Lang; /** The home page already shows the grill photo on day 1. */ home?: boolean }) {
   const t = T[lang];
   return (
     <section id="evening" style={{ background: "var(--black)", color: "#fff" }}>
       <div className="wrap sec">
-        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
+        <div className={home ? "" : "grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center"}>
           <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p></div>
-          <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
+          {!home && <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />}
         </div>
         <div className="grid md:grid-cols-3 gap-x-10 gap-y-10 mt-10">
           {t.groups.map((g) => (
