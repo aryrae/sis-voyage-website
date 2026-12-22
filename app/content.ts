@@ -98,7 +98,7 @@ export const copy: Record<Lang, Copy> = {
       doList: [
         { name: "Have an outfit made", text: "Choose your faso dan fani, the national woven cotton, and have a tailor cut it to your size." },
         { name: "Cast your own bronze", text: "Spend a morning with a bronze worker and follow a piece from wax to metal." },
-        { name: "Learn to cook", text: "Tô, riz gras, babenda: shop at the market, then cook with a local family." },
+        { name: "Eat where the city eats", text: "Riz gras, babenda, grilled chicken: we know the tables, you only have to be hungry." },
         { name: "Play the balafon or djembe", text: "A first lesson with a working musician." },
         { name: "Meet the makers", text: "Shea butter, weaving, dyeing: visit the women's groups that produce them." },
         { name: "Try the ride", text: "See the city the way it moves, on two wheels or in a three-wheeler, with one of our drivers." },
@@ -118,7 +118,7 @@ export const copy: Record<Lang, Copy> = {
       tripsLead: "Three examples to start from. We change them to fit you.",
       trips: [
         { name: "3 days: a first look", days: ["Day 1: arrival, hotel, dinner with live music", "Day 2: Sankara memorial, National Museum, Village artisanal", "Day 3: central market, tailor, flight home"] },
-        { name: "6 days: city and villages", days: ["Day 1: arrival and rest", "Day 2: the city's main sights", "Day 3: Laongo and Manéga", "Day 4: bronze or cooking workshop", "Day 5: Bazoulé, then a music evening", "Day 6: last fittings, gifts, flight home"] },
+        { name: "6 days: city and villages", days: ["Day 1: arrival and rest", "Day 2: the city's main sights", "Day 3: Laongo and Manéga", "Day 4: bronze workshop and shopping", "Day 5: Bazoulé, then a music evening", "Day 6: last fittings, gifts, flight home"] },
         { name: "5 days: look at a business", days: ["Day 1: arrival and briefing", "Day 2: meetings in the city", "Day 3: site visits with driver and interpreter", "Day 4: notary, registration office, follow-up meetings", "Day 5: review of what you saw, flight home"] },
       ],
       tripsCta: "Build my own stay",
@@ -258,7 +258,7 @@ export const copy: Record<Lang, Copy> = {
       doList: [
         { name: "Faire coudre une tenue", text: "Choisissez votre faso dan fani, le coton tissé national, et un tailleur le coupe à vos mesures." },
         { name: "Couler votre bronze", text: "Une matinée chez un bronzier, de la cire jusqu'au métal." },
-        { name: "Apprendre à cuisiner", text: "Tô, riz gras, babenda : le marché d'abord, puis la cuisine avec une famille." },
+        { name: "Manger là où mange la ville", text: "Riz gras, babenda, poulet braisé : nous connaissons les tables, il vous suffit d'avoir faim." },
         { name: "Jouer du balafon ou du djembé", text: "Une première leçon avec un musicien professionnel." },
         { name: "Rencontrer les productrices", text: "Beurre de karité, tissage, teinture : une visite aux groupements de femmes." },
         { name: "Circuler comme ici", text: "La ville à deux roues ou en tricycle, avec un de nos chauffeurs." },
@@ -278,7 +278,7 @@ export const copy: Record<Lang, Copy> = {
       tripsLead: "Trois exemples pour commencer. Nous les adaptons à vous.",
       trips: [
         { name: "3 jours : premier contact", days: ["Jour 1 : arrivée, hôtel, dîner avec concert", "Jour 2 : mémorial Sankara, Musée national, Village artisanal", "Jour 3 : grand marché, tailleur, vol retour"] },
-        { name: "6 jours : ville et villages", days: ["Jour 1 : arrivée et repos", "Jour 2 : les grands lieux de la ville", "Jour 3 : Laongo et Manéga", "Jour 4 : atelier bronze ou cuisine", "Jour 5 : Bazoulé, puis soirée musicale", "Jour 6 : derniers essayages, cadeaux, vol retour"] },
+        { name: "6 jours : ville et villages", days: ["Jour 1 : arrivée et repos", "Jour 2 : les grands lieux de la ville", "Jour 3 : Laongo et Manéga", "Jour 4 : atelier bronze et shopping", "Jour 5 : Bazoulé, puis soirée musicale", "Jour 6 : derniers essayages, cadeaux, vol retour"] },
         { name: "5 jours : étudier un projet", days: ["Jour 1 : arrivée et point de départ", "Jour 2 : rendez-vous en ville", "Jour 3 : visites de terrain avec chauffeur et interprète", "Jour 4 : notaire, CEFORE, rendez-vous de suivi", "Jour 5 : bilan de ce que vous avez vu, vol retour"] },
       ],
       tripsCta: "Composer mon séjour",

@@ -21,7 +21,7 @@ type Copy = {
 
 const RESIDENTS = "https://www.moussonews.com/burkina-20-afrodescendants-recoivent-leur-carte-de-resident-permanent-a-ouagadougou/";
 /** One picture per day, showing what that day's text says. "cotton" is a clip, the rest are photos. */
-const DAY_VISUALS: (PhotoId | "cotton")[] = ["poulet", "mausolee", "mebo", "cotton", "toecin", "crocodile", "cathedrale"];
+const DAY_VISUALS: (PhotoId | "cotton")[] = ["poulet", "mausolee", "mebo", "cotton", "zindnaaba", "crocodile", "cathedrale"];
 const DAY_SPAN = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-12"];
 
 const T: Record<Lang, Copy> = {
@@ -33,7 +33,7 @@ const T: Record<Lang, Copy> = {
       { title: "Meet Sankara", text: "His memorial and mausoleum, in the heart of Ouagadougou." },
       { title: "See a country being built", text: "A street site, then a workshop or factory that agrees to receive us.", note: "Photo: Faso Mêbo launch in Ouahigouya, 2026" },
       { title: "Wear what they weave", text: "Cotton, weavers, bronze workers, and a tailor for your own outfit." },
-      { title: "Shop, cook, talk", text: "A neighbourhood market, then a meal cooked with a family." },
+      { title: "Go out in Ouaga", text: "Shopping by day. Dinner, drinks and dancing in Ouaga 2000 by night.", note: "Photo: Zind Naaba hotel, Ouagadougou, 2023" },
       { title: "Sit near a crocodile", text: "Sacred ones, at Bazoulé. Or the carved granite of Laongo. Then a live band." },
       { title: "One last look", text: "Final fitting, gifts, and a ride to your flight." },
     ],
@@ -66,7 +66,7 @@ const T: Record<Lang, Copy> = {
       { title: "Rencontrer Sankara", text: "Son mémorial et son mausolée, au cœur de Ouagadougou." },
       { title: "Voir un pays en chantier", text: "Un chantier de rue, puis un atelier ou une usine qui accepte de nous recevoir.", note: "Photo : lancement de Faso Mêbo à Ouahigouya, 2026" },
       { title: "Porter ce qui se tisse ici", text: "Le coton, les tisserands, les bronziers, et un tailleur pour votre tenue." },
-      { title: "Acheter, cuisiner, discuter", text: "Un marché de quartier, puis un repas préparé avec une famille." },
+      { title: "Sortir à Ouaga", text: "Shopping la journée. Dîner, verres et piste de danse à Ouaga 2000 le soir.", note: "Photo : hôtel Zind Naaba, Ouagadougou, 2023" },
       { title: "S'asseoir près d'un crocodile", text: "Ils sont sacrés, à Bazoulé. Ou bien les granits sculptés de Laongo. Puis un orchestre." },
       { title: "Un dernier regard", text: "Dernier essayage, cadeaux, et la route vers votre vol." },
     ],
@@ -146,7 +146,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
   const to = (id: PageId) => path(lang, id);
   const memorial = PHOTOS.memorial;
   const under = "inline-block py-2 font-bold underline underline-offset-4";
-  const photos: PhotoId[] = [...DAY_VISUALS.filter((v): v is PhotoId => v !== "cotton"), "zindnaaba", "fespaco"];
+  const photos: PhotoId[] = [...DAY_VISUALS.filter((v): v is PhotoId => v !== "cotton"), "usine", "fespaco"];
 
   return (
     <>
@@ -223,7 +223,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
             <div key={a.title}>
               {i === 0
                 ? <div className="p-6 flex items-end" style={{ aspectRatio: "4 / 3", background: "var(--laterite)", color: "#fff" }}><h3 className="big-h3">{a.title}</h3></div>
-                : <><div className="relative" style={{ aspectRatio: "4 / 3" }}><Image src={`/burkina/${i === 1 ? "zindnaaba" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "zindnaaba" : "fespaco"][lang]} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" /></div><h3 className="big-h3 mt-4">{a.title}</h3></>}
+                : <><div className="relative" style={{ aspectRatio: "4 / 3" }}><Image src={`/burkina/${i === 1 ? "usine" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "usine" : "fespaco"][lang]} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" /></div><h3 className="big-h3 mt-4">{a.title}</h3></>}
               <p className={i === 0 ? "mt-4" : "mt-2"}>{a.text}</p>
               {i === 0 && <a className="block mt-1 py-1 text-sm underline underline-offset-4" style={{ color: "var(--muted)" }} href={RESIDENTS} target="_blank" rel="noopener noreferrer">{t.source}</a>}
               {i === 0 ? <a href="#plan" className={under}>{a.link}</a> : <Link href={to(i === 1 ? "invest" : "fespaco")} className={under}>{a.link}</Link>}
