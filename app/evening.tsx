@@ -16,6 +16,8 @@ const SQUASH: Page[] = [["Facebook", FB + "squashtimeburkina/"]];
 const BOUNCE: Page[] = [["Facebook", FB + "profile.php?id=100090664488940"]];
 const MASK: Page[] = [["Facebook", FB + "themask2000/"]];
 const ONEXL: Page[] = [["Facebook", FB + "profile.php?id=100083270436083"]];
+const TERRACE: Page[] = [["TikTok", TT + "restolaterrace"]];
+const SUNSET: Page[] = [["TikTok", TT + "sunset_ouaga"]];
 const ETOILE: Page[] = [["Facebook", FB + "Belle.Etoile.BF"], ["TikTok", TT + "la.belle.etoile6"]];
 const CENASA: Page[] = [["Facebook", FB + "CENASABurkinaPageofficielle"]];
 
@@ -29,10 +31,12 @@ const T: Record<Lang, Copy> = {
         { name: "La Terra Cotta", area: "Ouaga 2000", text: "Home cooking from across West Africa, in a large decorated room.", pages: TERRA },
         { name: "La Baguette du Faso", area: "Ouaga 2000", text: "Bakery, pastries and restaurant. The Jazz à Ouaga festival chose it as its venue in November 2026.", pages: BAGUETTE },
         { name: "L'Atelier by Diacfa", area: "ZAD", text: "International dishes, above the boulevard." },
+        { name: "La Terrace", area: "Ouaga 2000", text: "Generous plates and cocktails, on a terrace lit up at night.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Sushi and European plates, for a change of pace.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba and ZAD", text: "Bakery, pastries, ice cream and full meals.", pages: PARIS },
       ] },
       { name: "Bars and nightclubs", items: [
+        { name: "Sunset", area: "Pâte d'Oie", text: "Rooftop bar and restaurant, with DJs, karaoke and parties until late.", pages: SUNSET },
         { name: "Squash Time", area: "Ouaga 2000", text: "Terrace, lounge and restaurant, with concerts and karaoke nights. And yes, you can play squash.", pages: SQUASH },
         { name: "Bounce Ouaga", area: "Ouaga 2000", text: "Cocktails, low light and bands.", pages: BOUNCE },
         { name: "The Mask", area: "Ouaga 2000", text: "Nightclub, for dancing at the weekend.", pages: MASK },
@@ -57,10 +61,12 @@ const T: Record<Lang, Copy> = {
         { name: "La Terra Cotta", area: "Ouaga 2000", text: "La cuisine familiale de toute l'Afrique de l'Ouest, dans une grande salle décorée.", pages: TERRA },
         { name: "La Baguette du Faso", area: "Ouaga 2000", text: "Boulangerie, pâtisserie et restaurant. Le festival Jazz à Ouaga l'a choisie comme lieu en novembre 2026.", pages: BAGUETTE },
         { name: "L'Atelier by Diacfa", area: "ZAD", text: "Des plats du monde, au-dessus du boulevard." },
+        { name: "La Terrace", area: "Ouaga 2000", text: "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Des sushis et des plats européens, pour changer.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba et ZAD", text: "Boulangerie, pâtisserie, glaces et vrais repas.", pages: PARIS },
       ] },
       { name: "Bars et boîtes de nuit", items: [
+        { name: "Sunset", area: "Pâte d'Oie", text: "Bar-restaurant sur le toit, avec DJ, karaoké et fêtes jusque tard.", pages: SUNSET },
         { name: "Squash Time", area: "Ouaga 2000", text: "Terrasse, lounge et restaurant, avec concerts et soirées karaoké. Et oui, on peut y jouer au squash.", pages: SQUASH },
         { name: "Bounce Ouaga", area: "Ouaga 2000", text: "Cocktails, lumière tamisée et groupes de musique.", pages: BOUNCE },
         { name: "The Mask", area: "Ouaga 2000", text: "Boîte de nuit, pour danser le week-end.", pages: MASK },

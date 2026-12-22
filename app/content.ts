@@ -3,7 +3,8 @@ export const WA = "15125768597";
 export const WA_LABEL = "+1 512 576 8597";
 export const CHECKED = { en: "22 December 2026", fr: "22 décembre 2026" };
 
-type Place = { name: string; text: string };
+type Place = { name: string; text: string; /** A clip on its owner's page. */ clip?: string };
+const SAMAO = "https://www.tiktok.com/@adiaexplores/video/7554133408969067787";
 type Copy = {
   tagline: string;
   nav: { label: string; ouaga: string; trips: string; fespaco: string; invest: string; visa: string; plan: string };
@@ -82,7 +83,7 @@ export const copy: Record<Lang, Copy> = {
       ],
       calTitle: "Events worth planning around",
       calNote: "Dates change from one edition to the next. We confirm them before you book.",
-      cal: [{ name: "FESPACO", text: "African cinema. 20–27 March 2027." }, { name: "SIAO", text: "The big African craft fair, every two years. Last held in October and November 2026." }, { name: "Jazz à Ouaga", text: "Concerts by African and visiting musicians. Last held in November 2026." }, { name: "Les Récréâtrales", text: "Theatre performed in the courtyards of a neighbourhood. Last listed for October 2026." }],
+      cal: [{ name: "FESPACO", text: "African cinema. 20–27 March 2027." }, { name: "SIAO", text: "The big African craft fair, every two years. Last held in October and November 2026." }, { name: "Jazz à Ouaga", text: "Concerts by African and visiting musicians. Last held in November 2026." }, { name: "Les Récréâtrales", text: "Theatre performed in the courtyards of a neighbourhood. Last listed for October 2026." }, { name: "SAMAO", text: "West Africa's mining and gold week, with stands to visit. Last held in September 2026.", clip: SAMAO }],
       cta: "Plan my days in Ouaga",
     },
     places: {
@@ -242,7 +243,7 @@ export const copy: Record<Lang, Copy> = {
       ],
       calTitle: "Des événements qui valent le voyage",
       calNote: "Les dates changent d'une édition à l'autre. Nous les confirmons avant votre réservation.",
-      cal: [{ name: "FESPACO", text: "Le cinéma africain. Du 20 au 27 mars 2027." }, { name: "SIAO", text: "Le grand salon africain de l'artisanat, tous les deux ans. Dernière édition : octobre et novembre 2026." }, { name: "Jazz à Ouaga", text: "Des concerts de musiciens africains et invités. Dernière édition : novembre 2026." }, { name: "Les Récréâtrales", text: "Du théâtre joué dans les cours d'un quartier. Dernière édition annoncée : octobre 2026." }],
+      cal: [{ name: "FESPACO", text: "Le cinéma africain. Du 20 au 27 mars 2027." }, { name: "SIAO", text: "Le grand salon africain de l'artisanat, tous les deux ans. Dernière édition : octobre et novembre 2026." }, { name: "Jazz à Ouaga", text: "Des concerts de musiciens africains et invités. Dernière édition : novembre 2026." }, { name: "Les Récréâtrales", text: "Du théâtre joué dans les cours d'un quartier. Dernière édition annoncée : octobre 2026." }, { name: "SAMAO", text: "La semaine des mines et de l'or en Afrique de l'Ouest, avec des stands à visiter. Dernière édition : septembre 2026.", clip: SAMAO }],
       cta: "Préparer mes journées à Ouaga",
     },
     places: {

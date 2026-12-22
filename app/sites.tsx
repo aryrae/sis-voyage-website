@@ -7,6 +7,7 @@ const TT = "https://www.tiktok.com/@";
 type Site = { clip: string; by: string; time: string; en: [name: string, text: string]; fr: [name: string, text: string] };
 
 const CITY: Site[] = [
+  { clip: TT + "gr4ce_6/video/7692180664090840340", by: "gr4ce_6", time: "0:19", en: ["Ouaga, in 19 seconds", "Concerts, festival crowds, pools and food, by someone who loves this city."], fr: ["Ouaga, en 19 secondes", "Concerts, fêtes, piscines et bons plats, par quelqu'un qui aime cette ville."] },
   { clip: "3sdovZGJkTc", by: "RTB", time: "3:53", en: ["Thomas Sankara mausoleum", "A guided visit, with the memorial around it."], fr: ["Mausolée Thomas Sankara", "Une visite guidée, avec le mémorial autour."] },
   { clip: "JBq2gHbBFxw", by: "Azanea", time: "7:44", en: ["National Museum", "Masks, village houses and objects from across the country."], fr: ["Musée national", "Masques, maisons de village et objets de tout le pays."] },
   { clip: "bOQOSl-4PK0", by: "SIAO", time: "2:13", en: ["Village artisanal", "Bronze, weaving, leather and wood, made on site."], fr: ["Village artisanal", "Bronze, tissage, cuir et bois, faits sur place."] },

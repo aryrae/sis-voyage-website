@@ -79,7 +79,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
             <h3 className="text-2xl mt-16">{c.ouaga.calTitle}</h3>
             <p className="lead mt-2">{c.ouaga.calNote}</p>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 mt-5">
-              {c.ouaga.cal.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
+              {c.ouaga.cal.map((p) => (<div key={p.name} className="py-5" style={{ borderTop: "2px solid var(--black)" }}><dt className="font-bold text-lg">{p.clip ? <a className="underline underline-offset-4" href={p.clip} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
             </dl>
             <a href="#plan" className="btn btn-dark mt-6">{c.ouaga.cta}</a>
           </div>

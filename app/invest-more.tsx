@@ -12,6 +12,8 @@ const SHEA = "https://afrive.info/transformation-locale-le-burkina-faso-suspend-
 const CATTLE = "https://www.agenceecofin.com/actualites-agro/1205-138350-le-burkina-faso-suspend-les-exportations-de-betail";
 const GOLD = "https://www.ecofinagency.com/news/0711-60591-burkina-faso-wins-s-p-upgrade-as-interest-bill-heads-to-10-of-revenue";
 const REFINERY = "https://fr.apanews.net/news/burkina-premiere-raffinerie-dor-inauguree-a-ouagadougou/";
+const SAMAO = "https://burkina24.com/?p=451344";
+const SAMAOCLIP = "https://www.tiktok.com/@adiaexplores/video/7554133408969067787";
 const GOLDRULE = "https://www.ecofinagency.com/public-management/2602-45210-burkina-faso-suspends-artisanal-gold-exports-to-tackle-illicit-trade-clean-up-sector";
 const ECOFIN = "https://www.ecofinagency.com/news/0510-59458-world-bank-sets-burkina-faso-priorities-for-2026-2031-around-health-power-and-farming";
 const TEXTILE = "https://allafrica.com/stories/202612070545.html";
@@ -41,6 +43,7 @@ const T: Record<Lang, { moveTitle: string; moveLead: string; move: { name: strin
       ] },
       { name: "Gold, energy and industry", items: [
         { name: "Gold", text: "90.7 tonnes produced in 2025, about 90% of the country's exports. The first national refinery opened in Ouagadougou in September 2026.", src: "Ecofin Agency, November 2026", href: GOLD, src2: "APA News", href2: REFINERY },
+        { name: "SAMAO, the mining week", text: "The region's mining sector meets in Ouagadougou. Last held in September 2026. We can time your visit around the next one.", src: "Burkina24", href: SAMAO, src2: "2025 clip, TikTok", href2: SAMAOCLIP },
         { name: "Electricity and solar", text: "Only about 34% of people had electricity in 2024. The need is large, at home and at work.", src: "Ecofin Agency, October 2026", href: ECOFIN },
         { name: "Cotton and clothing", text: "A 17 billion CFA franc textile factory, owned by the army, opened in Bobo-Dioulasso in September 2026. Most cotton still leaves the country raw.", src: "allAfrica, December 2026", href: TEXTILE },
         { name: "Roads and housing", text: "The government reports 340 km of city roads paved and 1,515 homes built.", src: "Mousso News, October 2026", href: ROADS },
@@ -88,6 +91,7 @@ const T: Record<Lang, { moveTitle: string; moveLead: string; move: { name: strin
       ] },
       { name: "L'or, l'énergie et l'industrie", items: [
         { name: "L'or", text: "90,7 tonnes produites en 2025, soit environ 90 % des exportations du pays. La première raffinerie nationale a ouvert à Ouagadougou en septembre 2026.", src: "Agence Ecofin, novembre 2026", href: GOLD, src2: "APA News", href2: REFINERY },
+        { name: "La SAMAO, semaine des mines", text: "Le secteur minier de la région se retrouve à Ouagadougou. Dernière édition : septembre 2026. Nous pouvons caler votre visite sur la prochaine.", src: "Burkina24", href: SAMAO, src2: "vidéo de 2025, TikTok", href2: SAMAOCLIP },
         { name: "L'électricité et le solaire", text: "Environ 34 % seulement de la population avait l'électricité en 2024. Le besoin est grand, à la maison comme au travail.", src: "Agence Ecofin, octobre 2026", href: ECOFIN },
         { name: "Le coton et l'habillement", text: "Une usine textile de 17 milliards de FCFA, qui appartient à l'armée, a ouvert à Bobo-Dioulasso en septembre 2026. L'essentiel du coton part encore brut.", src: "allAfrica, décembre 2026", href: TEXTILE },
         { name: "Les routes et le logement", text: "Le gouvernement annonce 340 km de voies urbaines bitumées et 1 515 logements construits.", src: "Mousso News, octobre 2026", href: ROADS },
