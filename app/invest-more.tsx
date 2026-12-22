@@ -17,6 +17,8 @@ const SAMAOCLIP = "https://www.tiktok.com/@adiaexplores/video/755413340896906778
 const GOLDRULE = "https://www.ecofinagency.com/public-management/2602-45210-burkina-faso-suspends-artisanal-gold-exports-to-tackle-illicit-trade-clean-up-sector";
 const ECOFIN = "https://www.ecofinagency.com/news/0510-59458-world-bank-sets-burkina-faso-priorities-for-2026-2031-around-health-power-and-farming";
 const TEXTILE = "https://allafrica.com/stories/202612070545.html";
+const ZAFARA = "https://burkina24.com/2025/11/17/burkina-faso-zafara-plazza-le-futur-visage-de-la-sonatur-a-ouaga-2000/";
+const ZAFARACLIP = "https://www.facebook.com/reel/1573603714533513";
 const ROADS = "https://www.moussonews.com/jeppc-2026-routes-logements-ponts-le-bilan-du-ministere-de-la-construction-de-la-patrie/";
 const MEDS = "https://lefaso.net/spip.php?article146948";
 const DATA = "https://lefaso.net/spip.php?article143948";
@@ -47,6 +49,7 @@ const T: Record<Lang, { moveTitle: string; moveLead: string; move: { name: strin
         { name: "Electricity and solar", text: "Only about 34% of people had electricity in 2024. The need is large, at home and at work.", src: "Ecofin Agency, October 2026", href: ECOFIN },
         { name: "Cotton and clothing", text: "A 17 billion CFA franc textile factory, owned by the army, opened in Bobo-Dioulasso in September 2026. Most cotton still leaves the country raw.", src: "allAfrica, December 2026", href: TEXTILE },
         { name: "Roads and housing", text: "The government reports 340 km of city roads paved and 1,515 homes built.", src: "Mousso News, October 2026", href: ROADS },
+        { name: "Zafara Plazza, Ouaga 2000", text: "A 20-floor tower is going up near the National Heroes Monument, with a hotel, apartments, offices and shops. The state land company, SONATUR, is building it with Reliance West Africa. We can plan a site visit.", src: "Burkina24, November 2025", href: ZAFARA, src2: "Clip by INOVE créa, Facebook", href2: ZAFARACLIP },
         { name: "Medicines", text: "A local factory makes paracetamol, ibuprofen and malaria treatments, and plans injectables and vaccines.", src: "leFaso.net, June 2026", href: MEDS },
         { name: "Digital", text: "Two public data centres opened in Ouagadougou in January 2026, to keep the country's data at home.", src: "leFaso.net, January 2026", href: DATA },
       ] },
@@ -95,6 +98,7 @@ const T: Record<Lang, { moveTitle: string; moveLead: string; move: { name: strin
         { name: "L'électricité et le solaire", text: "Environ 34 % seulement de la population avait l'électricité en 2024. Le besoin est grand, à la maison comme au travail.", src: "Agence Ecofin, octobre 2026", href: ECOFIN },
         { name: "Le coton et l'habillement", text: "Une usine textile de 17 milliards de FCFA, qui appartient à l'armée, a ouvert à Bobo-Dioulasso en septembre 2026. L'essentiel du coton part encore brut.", src: "allAfrica, décembre 2026", href: TEXTILE },
         { name: "Les routes et le logement", text: "Le gouvernement annonce 340 km de voies urbaines bitumées et 1 515 logements construits.", src: "Mousso News, octobre 2026", href: ROADS },
+        { name: "Zafara Plazza, Ouaga 2000", text: "Une tour de 20 étages sort de terre près du Monument des héros nationaux, avec un hôtel, des appartements, des bureaux et des commerces. La SONATUR, société publique d'aménagement, la construit avec Reliance West Africa. Nous pouvons prévoir une visite du site.", src: "Burkina24, novembre 2025", href: ZAFARA, src2: "vidéo d'INOVE créa, Facebook", href2: ZAFARACLIP },
         { name: "Les médicaments", text: "Une usine locale fabrique du paracétamol, de l'ibuprofène et des antipaludiques, et prévoit des injectables et des vaccins.", src: "leFaso.net, juin 2026", href: MEDS },
         { name: "Le numérique", text: "Deux centres de données publics ont ouvert à Ouagadougou en janvier 2026, pour garder les données du pays sur place.", src: "leFaso.net, janvier 2026", href: DATA },
       ] },
