@@ -11,7 +11,7 @@ import { path, type PageId } from "./routes";
 type PhotoId = keyof typeof PHOTOS;
 type Day = { title: string; text: string; note?: string };
 type Copy = {
-  play: string; pause: string; video: string; cut: string; seeDays: string;
+  play: string; pause: string; cut: string; seeDays: string;
   weekTitle: string; weekLead: string; day: string; days: Day[]; weekCta: string; weekMore: string;
   careTitle: string; rates: string; care: { when: string; text: string }[]; careMore: string;
   beforeTitle: string; before: string; beforeLink: string;
@@ -26,7 +26,7 @@ const DAY_SPAN = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-spa
 
 const T: Record<Lang, Copy> = {
   en: {
-    play: "Play video", pause: "Pause video", video: "Masks dancing at a festival. Video", cut: "shortened", seeDays: "See the 7 days",
+    play: "Play video", pause: "Pause video", cut: "cropped", seeDays: "See the 7 days",
     weekTitle: "Seven days in Burkina Faso", weekLead: "Come any time of year. This is a first week, and we change it to fit you.", day: "Day",
     days: [
       { title: "Land, and eat well", text: "We meet you at the airport. First dinner outside, straight off the grill." },
@@ -59,7 +59,7 @@ const T: Record<Lang, Copy> = {
     source: "Source: Mousso News", credits: "Photo and video credits",
   },
   fr: {
-    play: "Lire la vidéo", pause: "Mettre en pause", video: "Sortie de masques pendant un festival. Vidéo", cut: "raccourcie", seeDays: "Voir les 7 jours",
+    play: "Lire la vidéo", pause: "Mettre en pause", cut: "recadrée", seeDays: "Voir les 7 jours",
     weekTitle: "Sept jours au Burkina Faso", weekLead: "Venez à tout moment de l'année. Voici une première semaine, que nous adaptons à vous.", day: "Jour",
     days: [
       { title: "Arriver, et bien manger", text: "Nous vous accueillons à l'aéroport. Premier dîner dehors, tout droit de la braise." },
@@ -144,19 +144,14 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
   const t = T[lang];
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
-  const hero = useLoop();
-  const masks = CLIPS[0];
+  const memorial = PHOTOS.memorial;
   const under = "inline-block py-2 font-bold underline underline-offset-4";
   const photos: PhotoId[] = [...DAY_VISUALS.filter((v): v is PhotoId => v !== "cotton"), "zindnaaba", "fespaco"];
 
   return (
     <>
       <section className="hero">
-        <picture><source media="(max-width: 640px)" srcSet="/burkina/clips/hero-tall.jpg" /><img src="/burkina/clips/hero-wide.jpg" alt="" className="hero-media" fetchPriority="high" /></picture>
-        <video ref={hero.ref} {...hero.on} muted loop playsInline preload="none" aria-label={masks[lang]} className="hero-media">
-          <source media="(max-width: 640px)" src="/burkina/clips/hero-tall.mp4" type="video/mp4" />
-          <source src="/burkina/clips/hero-wide.mp4" type="video/mp4" />
-        </video>
+        <picture><source media="(max-width: 640px)" srcSet="/burkina/hero-phone.jpg" /><img src="/burkina/hero-wide.jpg" alt={memorial[lang]} className="hero-media" fetchPriority="high" /></picture>
         <div className="hero-shade" />
         <div className="wrap hero-text">
           <h1 style={{ maxWidth: "13ch" }}>{c.hero.title}</h1>
@@ -164,10 +159,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
             <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
             <a href="#week" className="btn btn-line">{t.seeDays}</a>
           </div>
-          <div className="flex items-center gap-3 mt-7 text-sm">
-            <Toggle playing={hero.playing} toggle={hero.toggle} t={t} what={masks[lang]} />
-            <p>{t.video}{lang === "fr" ? "\u00a0: " : ": "}<a className="underline" href={file(masks.page)} target="_blank" rel="noreferrer">{masks.author}</a>, <a className="underline" href={CC} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, {t.cut}</p>
-          </div>
+          <p className="mt-7 text-sm">{memorial[lang]}. Photo{lang === "fr" ? "\u00a0: " : ": "}<a className="underline" href={file(memorial.page)} target="_blank" rel="noreferrer">{memorial.author}</a>, <a className="underline" href={memorial.url} target="_blank" rel="noreferrer">{memorial.license}</a>, {t.cut}</p>
         </div>
       </section>
       {band}
