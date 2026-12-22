@@ -7,7 +7,7 @@ import { Evening } from "./evening";
 import { InvestMore } from "./invest-more";
 import { Photo } from "./photo";
 import { Home } from "./home";
-import { Week } from "./reasons";
+import { StraightTalk } from "./reasons";
 import { NAME, pages, path, type PageId } from "./routes";
 
 /** Repeating Kasena-style wall motif: triangles, net and diamond, drawn as one tile. */
@@ -88,7 +88,6 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <Clips lang={lang} />
     </>,
     trips: <>
-        <Week lang={lang} />
         <section id="places" className="wrap sec">
           <h2 className="text-2xl">{c.places.near}</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-4">
@@ -134,6 +133,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
             ))}</ol>
           </div>
         </section>
+        <StraightTalk lang={lang} />
     </>,
     fespaco: <>
         <section id="fespaco" style={{ background: "var(--black)", color: "#fff" }}>

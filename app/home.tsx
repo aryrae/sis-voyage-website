@@ -1,18 +1,15 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { copy, type Lang } from "./content";
-import { CLIPS } from "./clips";
 import { Evening } from "./evening";
 import { PHOTOS } from "./photo";
 import { path, type PageId } from "./routes";
 
 type PhotoId = keyof typeof PHOTOS;
-type Day = { title: string; text: string; note?: string };
+type Pick = { id: PhotoId; title: string; text: string; note?: string };
 type Copy = {
-  play: string; pause: string; cut: string; seeDays: string;
-  weekTitle: string; weekLead: string; day: string; days: Day[]; weekCta: string; weekMore: string;
+  cut: string; seePicks: string;
+  picksTitle: string; picksLead: string; picks: Pick[]; picksCta: string; picksMore: string;
   careTitle: string; rates: string; care: { when: string; text: string }[]; careMore: string;
   beforeTitle: string; before: string; beforeLink: string;
   alsoTitle: string; also: { title: string; text: string; link: string }[]; source: string;
@@ -20,24 +17,25 @@ type Copy = {
 };
 
 const RESIDENTS = "https://www.moussonews.com/burkina-20-afrodescendants-recoivent-leur-carte-de-resident-permanent-a-ouagadougou/";
-/** One picture per day, showing what that day's text says. "cotton" is a clip, the rest are photos. */
-const DAY_VISUALS: (PhotoId | "cotton")[] = ["poulet", "mausolee", "mebo", "cotton", "concert", "crocodile", "cathedrale"];
-const DAY_SPAN = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-12"];
+/** Wide and narrow tiles alternate, two per row. */
+const span = (i: number) => (i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5");
+/** Keeps faces and food in frame when a tile crops the picture. */
+const FRAME: Partial<Record<PhotoId, React.CSSProperties>> = {
+  poulet: { transform: "scale(1.45)", transformOrigin: "50% 100%" },
+  concert: { objectPosition: "50% 12%" },
+};
 
 const T: Record<Lang, Copy> = {
   en: {
-    play: "Play video", pause: "Pause video", cut: "cropped", seeDays: "See the 7 days",
-    weekTitle: "Seven days in Burkina Faso", weekLead: "Come any time of year. This is a first week, and we change it to fit you.", day: "Day",
-    days: [
-      { title: "Land, and eat well", text: "We meet you at the airport. First dinner outside, straight off the grill." },
-      { title: "Meet Sankara", text: "His memorial and mausoleum, in the heart of Ouagadougou." },
-      { title: "See a country being built", text: "A street site, then a workshop or factory that agrees to receive us.", note: "Photo: Faso Mêbo launch in Ouahigouya, 2026" },
-      { title: "Wear what they weave", text: "Cotton, weavers, bronze workers, and a tailor for your own outfit." },
-      { title: "Go out in Ouaga", text: "Shopping by day. Dinner and a live band by night, then dancing in Ouaga 2000.", note: "Photo: Zêdess in concert, 2026" },
-      { title: "Sit near a crocodile", text: "Sacred ones, at Bazoulé. Or the carved granite of Laongo." },
-      { title: "One last look", text: "Final fitting, gifts, and a ride to your flight." },
+    cut: "cropped", seePicks: "See what you can do",
+    picksTitle: "What do you want to see?", picksLead: "Pick what speaks to you, and tell us how long you have. We build the trip around it.",
+    picks: [
+      { id: "mausolee", title: "Sankara's Burkina", text: "His memorial and mausoleum in the heart of Ouagadougou, then the roads and building sites changing the city." },
+      { id: "concert", title: "Ouaga at night", text: "Dinner, a live band, then dancing in Ouaga 2000.", note: "Photo: Zêdess in concert, 2026" },
+      { id: "poulet", title: "The food", text: "Chicken straight off the grill, riz gras, and cold bissap." },
+      { id: "crocodile", title: "Out of the city", text: "Sacred crocodiles at Bazoulé, or the carved granite of Laongo." },
     ],
-    weekCta: "Plan my week", weekMore: "Shorter and longer trips",
+    picksCta: "Tell us what you want", picksMore: "Examples of stays",
     careTitle: "You come. We handle the rest.",
     rates: "We have reduced rates at some hotels and furnished residences in Ouagadougou. Tell us your budget, and we book with you.",
     care: [
@@ -59,18 +57,15 @@ const T: Record<Lang, Copy> = {
     source: "Source: Mousso News", credits: "Photo and video credits",
   },
   fr: {
-    play: "Lire la vidéo", pause: "Mettre en pause", cut: "recadrée", seeDays: "Voir les 7 jours",
-    weekTitle: "Sept jours au Burkina Faso", weekLead: "Venez à tout moment de l'année. Voici une première semaine, que nous adaptons à vous.", day: "Jour",
-    days: [
-      { title: "Arriver, et bien manger", text: "Nous vous accueillons à l'aéroport. Premier dîner dehors, tout droit de la braise." },
-      { title: "Rencontrer Sankara", text: "Son mémorial et son mausolée, au cœur de Ouagadougou." },
-      { title: "Voir un pays en chantier", text: "Un chantier de rue, puis un atelier ou une usine qui accepte de nous recevoir.", note: "Photo : lancement de Faso Mêbo à Ouahigouya, 2026" },
-      { title: "Porter ce qui se tisse ici", text: "Le coton, les tisserands, les bronziers, et un tailleur pour votre tenue." },
-      { title: "Sortir à Ouaga", text: "Shopping la journée. Dîner et musique live le soir, puis on danse à Ouaga 2000.", note: "Photo : Zêdess en concert, 2026" },
-      { title: "S'asseoir près d'un crocodile", text: "Ils sont sacrés, à Bazoulé. Ou bien les granits sculptés de Laongo." },
-      { title: "Un dernier regard", text: "Dernier essayage, cadeaux, et la route vers votre vol." },
+    cut: "recadrée", seePicks: "Voir ce qu'on peut faire",
+    picksTitle: "Que voulez-vous voir ?", picksLead: "Choisissez ce qui vous parle, et dites-nous combien de temps vous avez. Nous construisons le voyage autour.",
+    picks: [
+      { id: "mausolee", title: "Le Burkina de Sankara", text: "Son mémorial et son mausolée au cœur de Ouagadougou, puis les routes et les chantiers qui changent la ville." },
+      { id: "concert", title: "Ouaga la nuit", text: "Un dîner, un orchestre, puis on danse à Ouaga 2000.", note: "Photo : Zêdess en concert, 2026" },
+      { id: "poulet", title: "La table", text: "Le poulet tout droit de la braise, le riz gras, et un bissap bien frais." },
+      { id: "crocodile", title: "Hors de la ville", text: "Les crocodiles sacrés de Bazoulé, ou les granits sculptés de Laongo." },
     ],
-    weekCta: "Préparer ma semaine", weekMore: "Séjours plus courts ou plus longs",
+    picksCta: "Dites-nous vos envies", picksMore: "Exemples de séjours",
     careTitle: "Vous venez. Nous faisons le reste.",
     rates: "Nous avons des tarifs réduits dans certains hôtels et résidences meublées de Ouagadougou. Donnez-nous votre budget, et nous réservons avec vous.",
     care: [
@@ -93,51 +88,6 @@ const T: Record<Lang, Copy> = {
   },
 };
 
-/** Plays a silent loop while it is on screen, and never by itself for visitors who asked for less motion. */
-function useLoop() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const stopped = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    stopped.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const o = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !stopped.current) v.play().catch(() => {});
-      else v.pause();
-    }, { threshold: 0.2 });
-    o.observe(v);
-    return () => o.disconnect();
-  }, []);
-  const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    stopped.current = !v.paused;
-    if (v.paused) v.play().catch(() => {}); else v.pause();
-  };
-  return { ref, playing, toggle, on: { onPlay: () => setPlaying(true), onPause: () => setPlaying(false) } };
-}
-
-function Toggle({ playing, toggle, t, what }: { playing: boolean; toggle: () => void; t: Copy; what: string }) {
-  return (
-    <button type="button" onClick={toggle} aria-label={`${playing ? t.pause : t.play}: ${what}`} className="w-11 h-11 flex items-center justify-center shrink-0" style={{ background: "var(--black)", color: "#fff" }}>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{playing ? <path d="M3 2h4v12H3zM9 2h4v12H9z" /> : <path d="M3 1l11 7-11 7z" />}</svg>
-    </button>
-  );
-}
-
-function CottonClip({ lang }: { lang: Lang }) {
-  const loop = useLoop();
-  const clip = CLIPS.find((c) => c.id === "cotton")!;
-  return (
-    <>
-      <video ref={loop.ref} {...loop.on} src="/burkina/clips/cotton.mp4" poster="/burkina/clips/cotton.jpg" muted loop playsInline preload="none" aria-label={clip[lang]} className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute right-3 top-3 z-10"><Toggle playing={loop.playing} toggle={loop.toggle} t={T[lang]} what={clip[lang]} /></div>
-    </>
-  );
-}
-
-const CC = "https://creativecommons.org/licenses/by-sa/4.0/";
 const file = (p: string) => `https://commons.wikimedia.org/wiki/File:${p}`;
 
 export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
@@ -146,7 +96,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
   const to = (id: PageId) => path(lang, id);
   const memorial = PHOTOS.memorial;
   const under = "inline-block py-2 font-bold underline underline-offset-4";
-  const photos: PhotoId[] = [...DAY_VISUALS.filter((v): v is PhotoId => v !== "cotton"), "usine", "fespaco"];
+  const photos: PhotoId[] = [...t.picks.map((p) => p.id), "usine", "fespaco"];
 
   return (
     <>
@@ -157,37 +107,33 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
           <h1 style={{ maxWidth: "13ch" }}>{c.hero.title}</h1>
           <div className="flex flex-wrap gap-3 mt-7">
             <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
-            <a href="#week" className="btn btn-line">{t.seeDays}</a>
+            <a href="#see" className="btn btn-line">{t.seePicks}</a>
           </div>
           <p className="mt-7 text-sm">{memorial[lang]}. Photo{lang === "fr" ? "\u00a0: " : ": "}<a className="underline" href={file(memorial.page)} target="_blank" rel="noreferrer">{memorial.author}</a>, <a className="underline" href={memorial.url} target="_blank" rel="noreferrer">{memorial.license}</a>, {t.cut}</p>
         </div>
       </section>
       {band}
 
-      <section id="week" className="sec">
+      <section id="see" className="sec">
         <div className="wrap">
-          <h2>{t.weekTitle}</h2>
-          <p className="lead text-lg mt-3">{t.weekLead}</p>
+          <h2>{t.picksTitle}</h2>
+          <p className="lead text-lg mt-3">{t.picksLead}</p>
         </div>
-        <ol className="days grid lg:grid-cols-12 gap-2 sm:gap-3 mt-9 px-2 sm:px-3">
-          {t.days.map((d, i) => {
-            const v = DAY_VISUALS[i];
-            return (
-              <li key={d.title} className={`day ${DAY_SPAN[i]}`}>
-                {v === "cotton" ? <CottonClip lang={lang} /> : <Image src={`/burkina/${v}.jpg`} alt={PHOTOS[v][lang]} fill sizes={i === 6 ? "100vw" : "(min-width: 1024px) 58vw, 100vw"} className="object-cover" style={v === "poulet" ? { transform: "scale(1.45)", transformOrigin: "50% 100%" } : v === "concert" ? { objectPosition: "50% 12%" } : undefined} />}
-                <div className="day-text">
-                  <p className="font-bold" style={{ color: "var(--millet)" }}>{t.day} {i + 1}</p>
-                  <h3 className="mt-1">{d.title}</h3>
-                  <p className="mt-2 text-lg max-w-[42ch]">{d.text}</p>
-                  {d.note && <p className="mt-1 text-sm">{d.note}</p>}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <ul className="grid lg:grid-cols-12 gap-2 sm:gap-3 mt-9 px-2 sm:px-3">
+          {t.picks.map((p, i) => (
+            <li key={p.id} className={`pick ${span(i)}`}>
+              <Image src={`/burkina/${p.id}.jpg`} alt={PHOTOS[p.id][lang]} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" style={FRAME[p.id]} />
+              <div className="pick-text">
+                <h3>{p.title}</h3>
+                <p className="mt-2 text-lg max-w-[42ch]">{p.text}</p>
+                {p.note && <p className="mt-1 text-sm">{p.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
         <div className="wrap flex flex-wrap gap-3 mt-8">
-          <a href="#plan" className="btn btn-dark">{t.weekCta}</a>
-          <Link href={to("trips")} className="btn btn-line">{t.weekMore}</Link>
+          <a href="#plan" className="btn btn-dark">{t.picksCta}</a>
+          <Link href={to("trips")} className="btn btn-line">{t.picksMore}</Link>
         </div>
       </section>
 
@@ -241,7 +187,6 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
           <summary className="cursor-pointer py-2 underline underline-offset-4">{t.credits}</summary>
           <ul className="mt-2 space-y-1">
             {photos.map((id) => { const p = PHOTOS[id]; return <li key={id}>{p[lang]}. Photo: <a className="underline" href={file(p.page)} target="_blank" rel="noreferrer">{p.author}</a>, <a className="underline" href={p.url} target="_blank" rel="noreferrer">{p.license}</a>{lang === "fr" ? ", recadrée" : ", cropped"}</li>; })}
-            {CLIPS.filter((x) => x.id === "cotton").map((x) => <li key={x.id}>{x[lang]}. {lang === "fr" ? "Vidéo : " : "Video: "}<a className="underline" href={file(x.page)} target="_blank" rel="noreferrer">{x.author}</a>, <a className="underline" href={CC} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, {lang === "fr" ? "raccourcie et recadrée" : "shortened and cropped"}</li>)}
           </ul>
         </details>
       </section>
