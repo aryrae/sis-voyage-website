@@ -97,7 +97,7 @@ export function Home({ lang }: { lang: Lang }) {
   const to = (id: PageId) => path(lang, id);
   const memorial = PHOTOS.memorial;
   const under = "inline-block py-2 font-bold underline underline-offset-4";
-  const photos: PhotoId[] = [...t.picks.map((p) => p.id), "usine", "fespaco"];
+  const photos: PhotoId[] = [...t.picks.map((p) => p.id), "or", "fespaco"];
 
   return (
     <>
@@ -167,7 +167,7 @@ export function Home({ lang }: { lang: Lang }) {
           {t.also.map((a, i) => (
             <div key={a.title}>
               <div className="relative overflow-hidden" style={{ aspectRatio: "4 / 5" }}>
-                {i === 0 ? <Wall id="wall" /> : <Image src={`/burkina/${i === 1 ? "usine" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "usine" : "fespaco"][lang]} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />}
+                {i === 0 ? <Wall id="wall" /> : <Image src={`/burkina/${i === 1 ? "or" : "fespaco"}.jpg`} alt={PHOTOS[i === 1 ? "or" : "fespaco"][lang]} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />}
               </div>
               <h3 className="big-h3 mt-6">{a.title}</h3>
               <p className="mt-2">{a.text}</p>
