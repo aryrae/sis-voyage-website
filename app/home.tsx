@@ -21,7 +21,7 @@ type Copy = {
 
 const RESIDENTS = "https://www.moussonews.com/burkina-20-afrodescendants-recoivent-leur-carte-de-resident-permanent-a-ouagadougou/";
 /** One picture per day, showing what that day's text says. "cotton" is a clip, the rest are photos. */
-const DAY_VISUALS: (PhotoId | "cotton")[] = ["poulet", "mausolee", "mebo", "cotton", "zindnaaba", "crocodile", "cathedrale"];
+const DAY_VISUALS: (PhotoId | "cotton")[] = ["poulet", "mausolee", "mebo", "cotton", "concert", "crocodile", "cathedrale"];
 const DAY_SPAN = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-12"];
 
 const T: Record<Lang, Copy> = {
@@ -33,8 +33,8 @@ const T: Record<Lang, Copy> = {
       { title: "Meet Sankara", text: "His memorial and mausoleum, in the heart of Ouagadougou." },
       { title: "See a country being built", text: "A street site, then a workshop or factory that agrees to receive us.", note: "Photo: Faso Mêbo launch in Ouahigouya, 2026" },
       { title: "Wear what they weave", text: "Cotton, weavers, bronze workers, and a tailor for your own outfit." },
-      { title: "Go out in Ouaga", text: "Shopping by day. Dinner, drinks and dancing in Ouaga 2000 by night.", note: "Photo: Zind Naaba hotel, Ouagadougou, 2023" },
-      { title: "Sit near a crocodile", text: "Sacred ones, at Bazoulé. Or the carved granite of Laongo. Then a live band." },
+      { title: "Go out in Ouaga", text: "Shopping by day. Dinner and a live band by night, then dancing in Ouaga 2000.", note: "Photo: Zêdess in concert, 2026" },
+      { title: "Sit near a crocodile", text: "Sacred ones, at Bazoulé. Or the carved granite of Laongo." },
       { title: "One last look", text: "Final fitting, gifts, and a ride to your flight." },
     ],
     weekCta: "Plan my week", weekMore: "Shorter and longer trips",
@@ -66,8 +66,8 @@ const T: Record<Lang, Copy> = {
       { title: "Rencontrer Sankara", text: "Son mémorial et son mausolée, au cœur de Ouagadougou." },
       { title: "Voir un pays en chantier", text: "Un chantier de rue, puis un atelier ou une usine qui accepte de nous recevoir.", note: "Photo : lancement de Faso Mêbo à Ouahigouya, 2026" },
       { title: "Porter ce qui se tisse ici", text: "Le coton, les tisserands, les bronziers, et un tailleur pour votre tenue." },
-      { title: "Sortir à Ouaga", text: "Shopping la journée. Dîner, verres et piste de danse à Ouaga 2000 le soir.", note: "Photo : hôtel Zind Naaba, Ouagadougou, 2023" },
-      { title: "S'asseoir près d'un crocodile", text: "Ils sont sacrés, à Bazoulé. Ou bien les granits sculptés de Laongo. Puis un orchestre." },
+      { title: "Sortir à Ouaga", text: "Shopping la journée. Dîner et musique live le soir, puis on danse à Ouaga 2000.", note: "Photo : Zêdess en concert, 2026" },
+      { title: "S'asseoir près d'un crocodile", text: "Ils sont sacrés, à Bazoulé. Ou bien les granits sculptés de Laongo." },
       { title: "Un dernier regard", text: "Dernier essayage, cadeaux, et la route vers votre vol." },
     ],
     weekCta: "Préparer ma semaine", weekMore: "Séjours plus courts ou plus longs",
@@ -174,7 +174,7 @@ export function Home({ lang, band }: { lang: Lang; band: React.ReactNode }) {
             const v = DAY_VISUALS[i];
             return (
               <li key={d.title} className={`day ${DAY_SPAN[i]}`}>
-                {v === "cotton" ? <CottonClip lang={lang} /> : <Image src={`/burkina/${v}.jpg`} alt={PHOTOS[v][lang]} fill sizes={i === 6 ? "100vw" : "(min-width: 1024px) 58vw, 100vw"} className="object-cover" style={v === "poulet" ? { transform: "scale(1.45)", transformOrigin: "50% 100%" } : undefined} />}
+                {v === "cotton" ? <CottonClip lang={lang} /> : <Image src={`/burkina/${v}.jpg`} alt={PHOTOS[v][lang]} fill sizes={i === 6 ? "100vw" : "(min-width: 1024px) 58vw, 100vw"} className="object-cover" style={v === "poulet" ? { transform: "scale(1.45)", transformOrigin: "50% 100%" } : v === "concert" ? { objectPosition: "50% 12%" } : undefined} />}
                 <div className="day-text">
                   <p className="font-bold" style={{ color: "var(--millet)" }}>{t.day} {i + 1}</p>
                   <h3 className="mt-1">{d.title}</h3>

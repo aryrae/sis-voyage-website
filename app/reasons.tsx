@@ -10,7 +10,7 @@ type Copy = {
 
 
 /** Each photo sits under the day whose text it shows. */
-const WEEK_PHOTOS = [{ id: "mausolee", day: 2 }, { id: "echangeur", day: 2 }, { id: "zindnaaba", day: 5 }, { id: "crocodile", day: 6 }] as const;
+const WEEK_PHOTOS = [{ id: "mausolee", day: 2 }, { id: "echangeur", day: 2 }, { id: "concert", day: 5 }, { id: "crocodile", day: 6 }] as const;
 
 const T: Record<Lang, Copy> = {
   en: {
@@ -21,8 +21,8 @@ const T: Record<Lang, Copy> = {
       { name: "Day 2", text: "The Sankara memorial and mausoleum, then a drive along the city's wide avenues and interchanges." },
       { name: "Day 3", text: "What is being built: a street site, then a workshop or factory that agrees to receive us." },
       { name: "Day 4", text: "Village artisanal, central market, and the tailor for your faso dan fani." },
-      { name: "Day 5", text: "A day and a night in the city: shops and markets, a long lunch, then dinner, drinks and dancing in Ouaga 2000." },
-      { name: "Day 6", text: "Laongo or Bazoulé, outside the city, then a live band." },
+      { name: "Day 5", text: "A day and a night in the city: shops and markets, a long lunch, then dinner, a live band, and dancing in Ouaga 2000." },
+      { name: "Day 6", text: "Laongo or Bazoulé, outside the city, then an easy evening." },
       { name: "Day 7", text: "Last fitting, gifts, flight home." },
     ],
     weekNote: "If a Faso Mêbo day is open to visitors on your dates, you can lend a hand.",
@@ -43,8 +43,8 @@ const T: Record<Lang, Copy> = {
       { name: "Jour 2", text: "Le mémorial et le mausolée de Sankara, puis un tour en voiture par les grandes avenues et les échangeurs." },
       { name: "Jour 3", text: "Ce qui se construit : un chantier de rue, puis un atelier ou une usine qui accepte de nous recevoir." },
       { name: "Jour 4", text: "Village artisanal, grand marché, et le tailleur pour votre faso dan fani." },
-      { name: "Jour 5", text: "Une journée et une nuit en ville : boutiques et marchés, un long déjeuner, puis dîner, verres et piste de danse à Ouaga 2000." },
-      { name: "Jour 6", text: "Laongo ou Bazoulé, hors de la ville, puis un orchestre." },
+      { name: "Jour 5", text: "Une journée et une nuit en ville : boutiques et marchés, un long déjeuner, puis dîner, musique live et piste de danse à Ouaga 2000." },
+      { name: "Jour 6", text: "Laongo ou Bazoulé, hors de la ville, puis une soirée tranquille." },
       { name: "Jour 7", text: "Dernier essayage, cadeaux, vol retour." },
     ],
     weekNote: "Si une journée Faso Mêbo est ouverte aux visiteurs à vos dates, vous pouvez donner un coup de main.",
