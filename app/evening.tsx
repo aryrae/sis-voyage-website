@@ -8,6 +8,7 @@ const BAGUETTE = "https://www.facebook.com/labaguettedufaso/";
 const SQUASH = "https://www.facebook.com/squashtimeburkina/";
 const MASK = "https://www.facebook.com/themask2000/";
 const ONEXL = "https://www.facebook.com/profile.php?id=100083270436083";
+const ETOILE = "https://www.facebook.com/Belle.Etoile.BF";
 const TERRA = "https://www.instagram.com/la_terra_cotta_ouaga";
 
 /** Named places: each one was described as open by a 2026 source. The team confirms them before every trip. */
@@ -31,6 +32,7 @@ const T: Record<Lang, Copy> = {
         { name: "The neighbourhood maquis", area: "All over the city", text: "Cold drinks, grilled chicken and plastic chairs under the trees. Our team takes you to the ones they use." },
       ] },
       { name: "Live music", items: [
+        { name: "La Belle Étoile", area: "Wemtenga", text: "Garden bar, restaurant and stage: kora nights, theatre, DJs and a crowd that dances.", href: ETOILE },
         { name: "CENASA", area: "City centre", text: "The national stage for concerts and shows by Burkinabè artists." },
         { name: "Cabaret gardens", area: "Several districts", text: "Dinner outside while a band plays the classics, old and new." },
         { name: "Festival nights", area: "On the right dates", text: "Jazz à Ouaga, FESPACO and album launches fill the city with concerts." },
@@ -57,6 +59,7 @@ const T: Record<Lang, Copy> = {
         { name: "Les maquis de quartier", area: "Partout en ville", text: "Boissons fraîches, poulet braisé et chaises en plastique sous les arbres. Notre équipe vous emmène dans ceux qu'elle fréquente." },
       ] },
       { name: "Musique live", items: [
+        { name: "La Belle Étoile", area: "Wemtenga", text: "Bar-restaurant et scène en plein air : soirées kora, théâtre, DJ et un public qui danse.", href: ETOILE },
         { name: "CENASA", area: "Centre-ville", text: "La scène nationale, pour les concerts et spectacles d'artistes burkinabè." },
         { name: "Les jardins cabarets", area: "Plusieurs quartiers", text: "On dîne dehors pendant qu'un orchestre joue les classiques, anciens et récents." },
         { name: "Les soirs de festival", area: "Aux bonnes dates", text: "Jazz à Ouaga, le FESPACO et les sorties d'albums remplissent la ville de concerts." },
@@ -71,11 +74,9 @@ export function Evening({ lang }: { lang: Lang }) {
   return (
     <section id="evening" style={{ background: "var(--black)", color: "#fff" }}>
       <div className="wrap sec">
-        <h2>{t.title}</h2>
-        <p className="lead text-lg mt-4">{t.lead}</p>
-        <div className="grid sm:grid-cols-2 gap-6 mt-10">
-          <Photo id="poulet" lang={lang} ratio="3 / 2" sizes="(min-width: 640px) 530px, 100vw" dark />
-          <Photo id="maquis" lang={lang} ratio="3 / 2" sizes="(min-width: 640px) 530px, 100vw" dark />
+        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
+          <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p></div>
+          <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
         </div>
         <div className="grid md:grid-cols-3 gap-x-10 gap-y-10 mt-10">
           {t.groups.map((g) => (

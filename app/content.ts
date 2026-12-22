@@ -55,7 +55,7 @@ export const copy: Record<Lang, Copy> = {
           { name: "First-day briefing", text: "Greetings, prices, taxis, photos, checkpoints: what to do and what to avoid." },
         ] },
         { when: "During your stay", items: [
-          { name: "Hotel", text: "A place that fits your budget, chosen and booked with you." },
+          { name: "Hotel or residence", text: "Chosen and booked with you, to fit your budget. We have reduced rates at some hotels and furnished residences." },
           { name: "Car and driver", text: "You don't need to work out the roads or bargain for taxis." },
           { name: "Guide and interpreter", text: "English, French, Mooré and Dioula, so you can really talk with people." },
           { name: "Food, outings, shopping", text: "Where to eat, what to see, and a fair price at the market." },
@@ -215,7 +215,7 @@ export const copy: Record<Lang, Copy> = {
           { name: "Les repères du premier jour", text: "Salutations, prix, taxis, photos, contrôles : ce qu'il faut faire et ce qu'il faut éviter." },
         ] },
         { when: "Pendant le séjour", items: [
-          { name: "Hôtel", text: "Un lieu adapté à votre budget, choisi et réservé avec vous." },
+          { name: "Hôtel ou résidence", text: "Choisi et réservé avec vous, selon votre budget. Nous avons des tarifs réduits dans certains hôtels et résidences meublées." },
           { name: "Voiture et chauffeur", text: "Pas besoin de connaître les routes ni de négocier les taxis." },
           { name: "Guide et interprète", text: "Français, anglais, mooré et dioula, pour parler vraiment avec les gens." },
           { name: "Repas, sorties, achats", text: "Où manger, quoi voir, et le juste prix au marché." },

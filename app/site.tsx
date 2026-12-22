@@ -6,7 +6,8 @@ import { Clips } from "./clips";
 import { Evening } from "./evening";
 import { InvestMore } from "./invest-more";
 import { Photo } from "./photo";
-import { Reasons, Week } from "./reasons";
+import { Home } from "./home";
+import { Week } from "./reasons";
 import { NAME, pages, path, type PageId } from "./routes";
 
 /** Repeating Kasena-style wall motif: triangles, net and diamond, drawn as one tile. */
@@ -52,102 +53,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
   const nav = NAV.map((id) => <Link key={id} href={to(id)} aria-current={id === page ? "page" : undefined}>{c.nav[id]}</Link>);
 
   const body: Record<PageId, React.ReactNode> = {
-    home: <>
-        <section style={{ background: "var(--laterite)", color: "#fff" }}>
-          <div className="wrap" style={{ paddingBlock: "clamp(56px,8.5vw,104px)" }}>
-            <h1 style={{ maxWidth: "16ch" }}>{c.hero.title}</h1>
-            <p className="lead text-lg sm:text-xl mt-7">{c.hero.lead}</p>
-            <div className="flex flex-wrap gap-3 mt-9">
-              <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
-              <Link href={to("invest")} className="btn btn-line">{c.hero.invest}</Link>
-            </div>
-            <Link href={to("visa")} className="inline-block mt-6 py-2 font-bold underline underline-offset-4">{c.hero.second}</Link>
-          </div>
-          <Band id="b1" />
-        </section>
-
-        <Reasons lang={lang} />
-        <Week lang={lang} home />
-
-        <section id="care" style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
-          <div className="wrap sec">
-            <h2>{c.care.title}</h2>
-            <p className="lead text-lg mt-4">{c.care.lead}</p>
-            <div className="mt-10">
-              {c.care.stages.map((s) => (
-                <div key={s.when} className="grid lg:grid-cols-4 gap-x-10 gap-y-5 py-8" style={{ borderTop: "2px solid var(--black)" }}>
-                  <h3 className="text-2xl" style={{ color: "var(--laterite)" }}>{s.when}</h3>
-                  <dl className="lg:col-span-3 grid sm:grid-cols-2 gap-x-10 gap-y-6">
-                    {s.items.map((p) => (<div key={p.name}><dt className="font-bold text-lg">{p.name}</dt><dd className="mt-1" style={{ color: "var(--muted)" }}>{p.text}</dd></div>))}
-                  </dl>
-                </div>
-              ))}
-            </div>
-            <a href="#plan" className="btn btn-dark mt-6">{c.hero.cta}</a>
-          </div>
-        </section>
-
-        <section style={{ background: "#fff", borderBottom: "1px solid var(--line)" }}>
-          <div className="wrap sec">
-            <h2 className="max-w-[18ch]">{c.ouaga.title}</h2>
-            <p className="lead text-lg mt-4">{c.ouaga.lead}</p>
-            <div className="mt-10"><Photo id="cathedrale" lang={lang} ratio="2 / 1" sizes="(min-width: 1140px) 1080px, 100vw" /></div>
-            <div className="mt-12 p-6 sm:p-9" style={{ background: "var(--laterite)", color: "#fff" }}>
-              <h3 className="text-2xl">{c.ouaga.dayTitle}</h3>
-              <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6 mt-6">
-                {c.ouaga.day.map((d) => (<li key={d.name} className="flex gap-4"><span className="font-bold text-lg shrink-0 w-14" style={{ color: "var(--millet)" }}>{d.name}</span><span>{d.text}</span></li>))}
-              </ol>
-            </div>
-            <Link href={to("ouaga")} className="btn btn-dark mt-8">{c.more.ouaga}</Link>
-          </div>
-        </section>
-        <Evening lang={lang} />
-        <Clips lang={lang} />
-        <section id="fespaco" style={{ background: "var(--black)", color: "#fff" }}>
-          <div className="wrap sec grid lg:grid-cols-5 gap-10">
-            <div className="lg:col-span-3">
-              <p className="text-2xl font-bold" style={{ color: "var(--millet)" }}>{c.fespaco.date}</p>
-              <h2 className="mt-3">{c.fespaco.title}</h2>
-              <p className="lead mt-5">{c.fespaco.body}</p>
-              <div className="mt-8"><Photo id="fespaco" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 640px, 100vw" dark /></div>
-            </div>
-            <div className="lg:col-span-2 lg:pt-10">
-              <ul className="list-disc pl-5 space-y-3">{c.fespaco.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <Link href={to("fespaco")} className="btn btn-millet mt-8">{c.more.fespaco}</Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap sec">
-          <h2>{c.invest.title}</h2>
-          <p className="lead text-lg mt-4">{c.invest.lead}</p>
-          <Link href={to("invest")} className="btn btn-dark mt-7">{c.more.invest}</Link>
-        </section>
-        <section id="ready" className="wrap pb-[clamp(56px,9vw,104px)]">
-          <h2>{c.ready.title}</h2>
-          <p className="lead mt-4">{c.ready.lead} <strong>{c.ready.checked} {CHECKED[lang]}.</strong></p>
-          <div className="grid md:grid-cols-2 gap-x-14 gap-y-9 mt-11">
-            {c.ready.items.slice(0, 4).map((i) => (
-              <div key={i.q}><h3>{i.q}</h3><p className="mt-2">{i.a}</p>
-                {i.link && <a className="inline-block mt-2 font-bold underline underline-offset-4" style={{ color: "var(--laterite)" }} href={i.link.href} target="_blank" rel="noopener noreferrer">{i.link.label}</a>}
-              </div>
-            ))}
-          </div>
-          <Link href={to("visa")} className="btn btn-line mt-10">{c.more.visa}</Link>
-        </section>
-
-        <section style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
-          <div className="wrap sec grid lg:grid-cols-5 gap-14">
-            <div className="lg:col-span-3"><h2>{c.how.title}</h2>
-              <ol className="mt-8 space-y-6">{c.how.steps.map((s, n) => (
-                <li key={s.name} className="flex gap-5"><span className="text-3xl font-bold w-8 shrink-0" style={{ color: "var(--laterite)", lineHeight: 1.1 }}>{n + 1}</span><div><h3>{s.name}</h3><p className="mt-1">{s.text}</p></div></li>
-              ))}</ol>
-            </div>
-            <div className="lg:col-span-2"><h2>{c.about.title}</h2>{c.about.body.map((b) => <p key={b} className="mt-5">{b}</p>)}</div>
-          </div>
-        </section>
-
-    </>,
+    home: <Home lang={lang} band={<Band id="b1" />} />,
     ouaga: <>
         <section id="ouaga" style={{ background: "#fff", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           <div className="wrap sec">
@@ -179,7 +85,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
           </div>
         </section>
         <Evening lang={lang} />
-
+        <Clips lang={lang} />
     </>,
     trips: <>
         <Week lang={lang} />
@@ -220,7 +126,14 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
           </div>
           <a href="#plan" className="btn btn-dark mt-8">{c.places.tripsCta}</a>
         </section>
-
+        <section style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
+          <div className="wrap sec">
+            <h2>{c.how.title}</h2>
+            <ol className="grid sm:grid-cols-2 gap-x-14 gap-y-8 mt-8">{c.how.steps.map((s, n) => (
+              <li key={s.name} className="flex gap-5"><span className="text-3xl font-bold w-8 shrink-0" style={{ color: "var(--laterite)", lineHeight: 1.1 }}>{n + 1}</span><div><h3>{s.name}</h3><p className="mt-1">{s.text}</p></div></li>
+            ))}</ol>
+          </div>
+        </section>
     </>,
     fespaco: <>
         <section id="fespaco" style={{ background: "var(--black)", color: "#fff" }}>

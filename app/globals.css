@@ -32,3 +32,15 @@ a { color:inherit; } :focus-visible { outline:3px solid var(--millet); outline-o
 .subnav { display:flex; gap:22px; overflow-x:auto; padding:0 20px; border-top:1px solid #3a322d; scrollbar-width:none; }
 .subnav a { white-space:nowrap; padding:11px 0; min-height:44px; }
 @media (min-width:80rem) { .subnav { display:none; } }
+
+/* Home page: full-screen video, then one big picture per day. */
+.hero { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:calc(100svh - 124px); background:var(--black); color:#fff; overflow:hidden; }
+@media (min-width:80rem) { .hero { min-height:calc(100svh - 76px); } }
+.hero-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero-shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(25,21,19,.92), rgba(25,21,19,.55) 50%, rgba(25,21,19,.12) 85%); }
+.hero-text { position:relative; width:100%; padding-block:80px 28px; }
+.day { position:relative; display:flex; align-items:flex-end; min-height:min(125vw,560px); background:var(--black); color:#fff; overflow:hidden; }
+.day-text { position:relative; width:100%; padding:110px 22px 24px; background:linear-gradient(to top, rgba(25,21,19,.94), rgba(25,21,19,.78) 55%, rgba(25,21,19,0)); }
+.day h3 { font-size:clamp(1.8rem,3vw,2.6rem); letter-spacing:-.02em; }
+.big-h3 { font-size:1.7rem; }
+.venue { font:800 clamp(2rem,6.2vw,4.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif; letter-spacing:-.03em; }

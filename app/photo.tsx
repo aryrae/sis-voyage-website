@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const BY = "https://creativecommons.org/licenses/by/4.0/";
-const PHOTOS = {
+export const PHOTOS = {
   cathedrale: { w: 2000, h: 1125, author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Cathedrale_Ouagadougou.jpg", en: "Ouagadougou cathedral in late light", fr: "La cathédrale de Ouagadougou en fin de journée" },
   memorial: { w: 1400, h: 1050, author: "Yendifa", license: "CC BY 4.0", url: BY, page: "M%C3%A9morial_Thomas_Sankara.jpg", en: "Entrance of the Thomas Sankara memorial", fr: "L'entrée du Mémorial Thomas Sankara" },
   cineastes: { w: 1323, h: 1400, author: "Rikyelle Momo Nguematio", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Place_des_cin%C3%A9astes.jpg", en: "The filmmakers' monument, city centre", fr: "Le monument des cinéastes, au centre-ville" },
@@ -15,7 +15,6 @@ const PHOTOS = {
   poulet: { w: 1050, h: 1400, author: "Lionoor20", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Poulet_brais%C3%A9_au_Burkina_Faso.jpg", en: "Chicken on the grill", fr: "Le poulet braisé sur la grille" },
   toecin: { w: 1050, h: 1400, author: "Ibrahim Somgalia Guitti", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "TOECIN_yaar_%28le_march%C3%A9_de_TOECIN_%C3%A0_Tampouy%29_01.jpg", en: "Toecin market, in the Tampouy district, 2025", fr: "Le marché de Toecin, à Tampouy, 2025" },
   crocodile: { w: 1400, h: 918, author: "Marco Schmidt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Bazoule_sacred_crocodiles_MS_6709cropped.JPG", en: "A sacred crocodile at Bazoulé", fr: "Un crocodile sacré de Bazoulé" },
-  maquis: { w: 1400, h: 790, author: "WILLAV-FR", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "WL-BF-Ouagadougou-2_roues_devant_maquis-resto.jpg", en: "Motorbikes passing a maquis in Ouagadougou, 2019", fr: "Des motos devant un maquis de Ouagadougou, 2019" },
   fespaco: { w: 1400, h: 1050, author: "Yendifa", license: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/", page: "29e_FESPACO.jpg", en: "Opening ceremony of the 29th FESPACO, 2025", fr: "La cérémonie d'ouverture du 29e FESPACO, 2025" },
 };
 
