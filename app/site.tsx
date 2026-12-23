@@ -8,27 +8,38 @@ import { Evening } from "./evening";
 import { InvestMore } from "./invest-more";
 import { Photo } from "./photo";
 import { Home } from "./home";
+import { Sites } from "./sites";
 import { StraightTalk } from "./reasons";
 import { NAME, pages, path, type PageId } from "./routes";
 
 const isUS = (s: string) => /\b(usa?|u\.s\.a?\.?|united states|american?|états[- ]unis|etats[- ]unis|américaine?)\b/i.test(s);
 
 const NAV = ["ouaga", "trips", "fespaco", "invest", "visa"] as const;
-const PRESELECT: Partial<Record<PageId, number[]>> = { fespaco: [0], invest: [5] };
+/** Copy of the private page: people choose here, never on the public pages. */
+const CHOOSE = {
+  en: { lead: "Watch the videos, press + on what you like, then send us your list. We come back to you with a plan and a price.", title: "Send us your list", needName: "Please add your name.", empty: "Press + on the places you like, and they appear here.", list: "My list of places", about: "About" },
+  fr: { lead: "Regardez les vidéos, touchez + sur ce qui vous plaît, puis envoyez-nous votre liste. Nous revenons vers vous avec un programme et un prix.", title: "Envoyez-nous votre liste", needName: "Ajoutez votre nom.", empty: "Touchez + sur les lieux qui vous plaisent : ils apparaissent ici.", list: "Ma liste de lieux", about: "Sujet" },
+};
 
 export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
   const [f, setF] = useState({ name: "", passport: "", from: "", when: "", people: "", sector: "", notes: "" });
-  const [picked, setPicked] = useState<number[]>(PRESELECT[page] ?? []);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [names, setNames] = useState<string[]>([]);
   const [error, setError] = useState(false);
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
-  const lead = { home: "", ouaga: c.ouaga.lead, trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead }[page];
+  const lead = { home: "", ouaga: c.ouaga.lead, trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead, choose: CHOOSE[lang].lead }[page];
+  const choosing = page === "choose";
+  const k = CHOOSE[lang];
 
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setF({ ...f, [k]: e.target.value }); setError(false); };
+  const set = (key: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setF({ ...f, [key]: e.target.value }); setError(false); };
+
+  const toggle = (name: string) => setNames((l) => (l.includes(name) ? l.filter((x) => x !== name) : [...l, name]));
+  const fr = lang === "fr";
 
   function send() {
-    if (!f.name.trim() || !f.passport.trim()) { setError(true); document.getElementById(f.name.trim() ? "f-passport" : "f-name")?.focus(); return; }
-    const rows: [string, string][] = [[c.form.name, f.name], [c.form.passport, f.passport], [c.form.from, f.from], [c.form.when, f.when], [c.form.people, f.people], [c.form.interests, picked.map((i) => c.form.options[i]).join(", ")], [c.form.sector, picked.includes(5) ? f.sector : ""], [c.form.notes, f.notes]];
+    if (!f.name.trim() || (!choosing && !f.passport.trim())) { setError(true); document.getElementById(f.name.trim() ? "f-passport" : "f-name")?.focus(); return; }
+    const rows: [string, string][] = [[k.about, page === "fespaco" || page === "invest" ? c.nav[page] : ""], [c.form.name, f.name], [c.form.passport, f.passport], [c.form.from, f.from], [c.form.when, f.when], [c.form.people, f.people], [c.form.interests, picked.map((i) => c.form.options[i]).join(", ")], [k.list, names.join(", ")], [c.form.sector, f.sector], [c.form.notes, f.notes]];
     const text = `${NAME}\n${rows.filter(([, v]) => v.trim()).map(([k, v]) => `• ${k}: ${v}`).join("\n")}`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
@@ -37,6 +48,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
 
   const body: Record<PageId, React.ReactNode> = {
     home: <Home lang={lang} />,
+    choose: <Sites lang={lang} trip={{ names, toggle }} />,
     ouaga: <>
         <section id="ouaga" style={{ background: "#fff", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           <div className="wrap sec">
@@ -72,7 +84,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
     </>,
     trips: <>
         <section id="places" className="wrap sec">
-          <h2 className="text-2xl">{c.places.near}</h2>
+          <h2>{c.places.near}</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-4">
             {c.places.nearList.map((p) => (
               <div key={p.name} className="py-5" style={{ borderTop: "1px solid var(--rule)" }}>
@@ -179,15 +191,15 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
       <header className="top">
         <div className="wrap flex items-center gap-5 py-3">
           <Link href={to("home")} className="brand">{NAME}</Link>
-          <nav className="hidden xl:flex gap-6 ml-auto whitespace-nowrap" aria-label={c.nav.label}>{nav}</nav>
-          <div className="ml-auto xl:ml-2 flex" role="group" aria-label="Language / Langue">
+          {!choosing && <nav className="hidden xl:flex gap-6 ml-auto whitespace-nowrap" aria-label={c.nav.label}>{nav}</nav>}
+          <div className={choosing ? "ml-auto flex" : "ml-auto xl:ml-2 flex"} role="group" aria-label="Language / Langue">
             {(["en", "fr"] as Lang[]).map((l) => (
               <a key={l} href={path(l, page)} hrefLang={l} aria-current={lang === l ? "true" : undefined} className="min-w-11 min-h-11 flex items-center justify-center" style={{ fontWeight: 600, color: lang === l ? "var(--millet)" : "#fff" }}>{l.toUpperCase()}</a>
             ))}
           </div>
-          <a href="#plan" className="btn btn-millet top-cta whitespace-nowrap">{c.nav.plan}</a>
+          {!choosing && <a href="#plan" className="btn btn-millet top-cta whitespace-nowrap">{c.nav.plan}</a>}
         </div>
-        <nav className="subnav xl:hidden" aria-label={c.nav.label}>{nav}</nav>
+        {!choosing && <nav className="subnav xl:hidden" aria-label={c.nav.label}>{nav}</nav>}
       </header>
 
       <main id="top">
@@ -201,24 +213,38 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
           </section>
         )}
         {body[page]}
+        {names.length > 0 && (
+          <div className="tray">
+            <span role="status">{names.length} {fr ? (names.length > 1 ? "lieux choisis" : "lieu choisi") : (names.length > 1 ? "places chosen" : "place chosen")}</span>
+            <a href="#plan" className="btn btn-millet whitespace-nowrap">{k.title}</a>
+          </div>
+        )}
         <section id="plan" className="wrap sec">
-          <h2>{c.form.title}</h2>
+          <h2>{choosing ? k.title : c.form.title}</h2>
           <p className="lead mt-4">{c.form.lead}</p>
           <form className="mt-9 grid sm:grid-cols-2 gap-6 max-w-3xl" onSubmit={(e) => { e.preventDefault(); send(); }} noValidate>
             <label className="field"><span>{c.form.name} *</span><input id="f-name" autoComplete="name" value={f.name} onChange={set("name")} aria-invalid={error && !f.name.trim()} /></label>
+            {!choosing && <>
             <label className="field"><span>{c.form.passport} *</span><input id="f-passport" placeholder={c.form.passportHint} value={f.passport} onChange={set("passport")} aria-invalid={error && !f.passport.trim()} /></label>
             {isUS(f.passport) && <p role="status" className="sm:col-span-2 p-4 font-bold" style={{ background: "#fbe7bd" }}>{c.form.usWarn}</p>}
             <label className="field"><span>{c.form.from}</span><input autoComplete="country-name" value={f.from} onChange={set("from")} /></label>
+            </>}
             <label className="field"><span>{c.form.when}</span><input value={f.when} onChange={set("when")} /></label>
             <label className="field"><span>{c.form.people}</span><input inputMode="numeric" value={f.people} onChange={set("people")} /></label>
+            {choosing && <>
             <fieldset className="sm:col-span-2"><legend className="font-bold mb-3">{c.form.interests}</legend>
               <div className="flex flex-wrap gap-2">{c.form.options.map((o, i) => (
                 <label key={o} className="chip"><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i])} /><span>{o}</span></label>
               ))}</div>
             </fieldset>
-            {picked.includes(5) && <label className="field sm:col-span-2"><span>{c.form.sector}</span><input id="f-sector" placeholder={c.form.sectorHint} value={f.sector} onChange={set("sector")} /></label>}
+              <div className="sm:col-span-2"><p className="font-bold mb-3">{k.list}</p>
+                {names.length === 0 && <p style={{ color: "var(--muted)" }}>{k.empty}</p>}
+                <ul className="flex flex-wrap gap-2">{names.map((n) => <li key={n}><button type="button" className="chosen" onClick={() => toggle(n)} aria-label={`${fr ? "Retirer" : "Remove"} ${n}`}>{n}<span aria-hidden="true">×</span></button></li>)}</ul>
+              </div>
+            </>}
+            {page === "invest" && <label className="field sm:col-span-2"><span>{c.form.sector}</span><input id="f-sector" placeholder={c.form.sectorHint} value={f.sector} onChange={set("sector")} /></label>}
             <label className="field sm:col-span-2"><span>{c.form.notes}</span><textarea rows={4} value={f.notes} onChange={set("notes")} /></label>
-            {error && <p role="alert" className="sm:col-span-2 font-bold" style={{ color: "var(--laterite)" }}>{c.form.required}</p>}
+            {error && <p role="alert" className="sm:col-span-2 font-bold" style={{ color: "var(--laterite)" }}>{choosing ? k.needName : c.form.required}</p>}
             <div className="sm:col-span-2 flex flex-wrap gap-3">
               <button type="submit" className="btn btn-dark">{c.form.whatsapp}</button>
             </div>

@@ -2,7 +2,9 @@ import type { Lang } from "./content";
 
 export const NAME = "Burkina Faso Trips";
 export const SITE = "https://burkinafasotrips.com";
-export const PAGES = ["home", "ouaga", "trips", "fespaco", "invest", "visa"] as const;
+export const PAGES = ["home", "ouaga", "trips", "fespaco", "invest", "visa", "choose"] as const;
+/** Sent by the team to people who are interested: no menu link, not in the sitemap, not for search engines. */
+export const PRIVATE: readonly string[] = ["choose"];
 export type PageId = (typeof PAGES)[number];
 
 type Info = { slug: string; h1: string; title: string; description: string };
@@ -14,6 +16,7 @@ export const pages: Record<Lang, Record<PageId, Info>> = {
     fespaco: { slug: "fespaco-2027", h1: "FESPACO 2027: plan your trip", title: "FESPACO 2027 travel: dates, hotel, visa, guide", description: "FESPACO 2027 runs from 20 to 27 March in Ouagadougou. Help with the visa, hotel, airport welcome, driver and guide." },
     invest: { slug: "invest-in-burkina-faso", h1: "Invest in Burkina Faso: come and see first", title: "Invest in Burkina Faso: organise a business visit", description: "Meetings, site visits, interpreter and local contacts for a business visit to Burkina Faso, plus what to know about land and company registration." },
     visa: { slug: "burkina-faso-visa-and-safety", h1: "Burkina Faso visa and safety", title: "Burkina Faso visa and safety: what to check first", description: "Burkina Faso e-Visa, US and African passports, travel advice, insurance and yellow fever: what to check before you book." },
+    choose: { slug: "my-trip", h1: "Choose what you want to do", title: "Choose what you want to do", description: "Pick the places you like and send us your list." },
   },
   fr: {
     home: { slug: "", h1: "", title: `${NAME} : votre voyage au Burkina Faso, organisé de A à Z`, description: "Voir le Burkina Faso par vous-même : mémorial Sankara, pays en chantier, racines, culture et festivals. Visa, hôtel, chauffeur et guide avec une équipe à Ouagadougou." },
@@ -22,6 +25,7 @@ export const pages: Record<Lang, Record<PageId, Info>> = {
     fespaco: { slug: "fespaco-2027", h1: "FESPACO 2027 : préparez votre voyage", title: "Voyage FESPACO 2027 : dates, hôtel, visa, guide", description: "Le FESPACO 2027 a lieu du 20 au 27 mars à Ouagadougou. Aide au visa, hôtel, accueil à l'aéroport, chauffeur et guide." },
     invest: { slug: "investir-au-burkina-faso", h1: "Investir au Burkina Faso : venez d'abord voir", title: "Investir au Burkina Faso : organiser une visite d'affaires", description: "Rendez-vous, visites de terrain, interprète et contacts locaux pour une visite d'affaires au Burkina Faso, avec l'essentiel sur le foncier et le CEFORE." },
     visa: { slug: "visa-burkina-faso-securite", h1: "Visa et sécurité au Burkina Faso", title: "Visa Burkina Faso et sécurité : à vérifier avant de partir", description: "e-Visa du Burkina Faso, passeports africains et américains, conseils aux voyageurs, assurance et fièvre jaune : à vérifier avant de réserver." },
+    choose: { slug: "mon-voyage", h1: "Choisissez ce que vous voulez faire", title: "Choisissez ce que vous voulez faire", description: "Choisissez les lieux qui vous plaisent et envoyez-nous votre liste." },
   },
 };
 

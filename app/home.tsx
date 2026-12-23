@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { copy, type Lang } from "./content";
 import { Band, Wall } from "./band";
+import { Panels, type Panel } from "./panels";
+import { Scenes } from "./scenes";
 import { Sites } from "./sites";
 import { PHOTOS } from "./photo";
 import { path, type PageId } from "./routes";
 
 type PhotoId = keyof typeof PHOTOS;
-type Pick = { id: PhotoId; title: string; text: string; note?: string };
 type Copy = {
-  cut: string; seePicks: string;
-  picksTitle: string; picksLead: string; picks: Pick[]; picksCta: string; picksMore: string;
+  seePicks: string;
+  picksTitle: string; picksLead: string; picks: Panel[]; picksCta: string; picksMore: string;
   careTitle: string; rates: string; care: { when: string; text: string }[]; careMore: string;
   beforeTitle: string; before: string; beforeLink: string;
   alsoTitle: string; also: { title: string; text: string; link: string }[]; source: string;
@@ -18,25 +19,18 @@ type Copy = {
 };
 
 const RESIDENTS = "https://www.moussonews.com/burkina-20-afrodescendants-recoivent-leur-carte-de-resident-permanent-a-ouagadougou/";
-/** Wide and narrow tiles alternate, two per row. */
-const span = (i: number) => (i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5");
-/** Keeps faces and food in frame when a tile crops the picture. */
-const FRAME: Partial<Record<PhotoId, React.CSSProperties>> = {
-  poulet: { transform: "scale(1.45)", transformOrigin: "50% 100%" },
-  concert: { objectPosition: "50% 12%" },
-};
 
 const T: Record<Lang, Copy> = {
   en: {
-    cut: "cropped", seePicks: "See what you can do",
-    picksTitle: "What do you want to see?", picksLead: "Pick what speaks to you, and tell us how long you have. We build the trip around it.",
+    seePicks: "See the country",
+    picksTitle: "What there is to see", picksLead: "The memorial, the music, the food, and what lies outside the city. Tell us how long you have, and we build the trip with you.",
     picks: [
       { id: "mausolee", title: "Sankara's Burkina", text: "His memorial and mausoleum in the heart of Ouagadougou, then the roads and building sites changing the city." },
       { id: "concert", title: "Ouaga at night", text: "Dinner, a live band, then dancing in Ouaga 2000.", note: "Photo: Zêdess in concert, 2026" },
       { id: "poulet", title: "The food", text: "Chicken straight off the grill, riz gras, and cold bissap." },
       { id: "crocodile", title: "Out of the city", text: "Sacred crocodiles at Bazoulé, or the carved granite of Laongo." },
     ],
-    picksCta: "Tell us what you want", picksMore: "Examples of stays",
+    picksCta: "Plan my trip", picksMore: "Examples of stays",
     careTitle: "You come. We handle the rest.",
     rates: "We have reduced rates at some hotels and furnished residences in Ouagadougou. Tell us your budget, and we book with you.",
     care: [
@@ -58,15 +52,15 @@ const T: Record<Lang, Copy> = {
     source: "Source: Mousso News", credits: "Photo and video credits",
   },
   fr: {
-    cut: "recadrée", seePicks: "Voir ce qu'on peut faire",
-    picksTitle: "Que voulez-vous voir ?", picksLead: "Choisissez ce qui vous parle, et dites-nous combien de temps vous avez. Nous construisons le voyage autour.",
+    seePicks: "Voir le pays",
+    picksTitle: "Ce qu'il y a à voir", picksLead: "Le mémorial, la musique, la table, et ce qui vous attend hors de la ville. Dites-nous combien de temps vous avez, et nous construisons le voyage avec vous.",
     picks: [
       { id: "mausolee", title: "Le Burkina de Sankara", text: "Son mémorial et son mausolée au cœur de Ouagadougou, puis les routes et les chantiers qui changent la ville." },
       { id: "concert", title: "Ouaga la nuit", text: "Un dîner, un orchestre, puis on danse à Ouaga 2000.", note: "Photo : Zêdess en concert, 2026" },
       { id: "poulet", title: "La table", text: "Le poulet tout droit de la braise, le riz gras, et un bissap bien frais." },
       { id: "crocodile", title: "Hors de la ville", text: "Les crocodiles sacrés de Bazoulé, ou les granits sculptés de Laongo." },
     ],
-    picksCta: "Dites-nous vos envies", picksMore: "Exemples de séjours",
+    picksCta: "Préparer mon voyage", picksMore: "Exemples de séjours",
     careTitle: "Vous venez. Nous faisons le reste.",
     rates: "Nous avons des tarifs réduits dans certains hôtels et résidences meublées de Ouagadougou. Donnez-nous votre budget, et nous réservons avec vous.",
     care: [
@@ -95,24 +89,18 @@ export function Home({ lang }: { lang: Lang }) {
   const t = T[lang];
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
-  const memorial = PHOTOS.memorial;
   const under = "inline-block py-2 font-bold underline underline-offset-4";
   const photos: PhotoId[] = [...t.picks.map((p) => p.id), "or", "fespaco"];
 
   return (
     <>
-      <section className="hero">
-        <picture><source media="(max-width: 640px)" srcSet="/burkina/hero-phone.jpg" /><img src="/burkina/hero-wide.jpg" alt={memorial[lang]} className="hero-media" fetchPriority="high" /></picture>
-        <div className="hero-shade" />
-        <div className="wrap hero-text">
-          <h1 style={{ maxWidth: "15ch" }}>{c.hero.title}</h1>
-          <div className="flex flex-wrap gap-3 mt-7">
-            <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
-            <a href="#see" className="btn btn-line">{t.seePicks}</a>
-          </div>
-          <p className="mt-7 text-sm">{memorial[lang]}. Photo{lang === "fr" ? "\u00a0: " : ": "}<a className="underline" href={file(memorial.page)} target="_blank" rel="noreferrer">{memorial.author}</a>, <a className="underline" href={memorial.url} target="_blank" rel="noreferrer">{memorial.license}</a>, {t.cut}</p>
+      <Scenes lang={lang}>
+        <h1>{c.hero.title.replace("'", "’").split(/(?<=\.)\s+/).map((x) => <span key={x} className="block">{x} </span>)}</h1>
+        <div className="flex flex-wrap gap-3 mt-7">
+          <a href="#plan" className="btn btn-millet">{c.hero.cta}</a>
+          <a href="#see" className="btn btn-line">{t.seePicks}</a>
         </div>
-      </section>
+      </Scenes>
       <Band id="b1" />
 
       <section id="see" className="sec">
@@ -120,17 +108,8 @@ export function Home({ lang }: { lang: Lang }) {
           <h2>{t.picksTitle}</h2>
           <p className="lead text-lg mt-3">{t.picksLead}</p>
         </div>
-        <ul className="wrap grid lg:grid-cols-12 gap-x-8 gap-y-14 lg:gap-y-20 mt-12 lg:mt-16">
-          {t.picks.map((p, i) => (
-            <li key={p.id} className={span(i)}>
-              <div className="pick"><Image src={`/burkina/${p.id}.jpg`} alt={PHOTOS[p.id][lang]} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" style={FRAME[p.id]} /></div>
-              <h3 className="big-h3 mt-6">{p.title}</h3>
-              <p className="mt-2 text-lg max-w-[44ch]">{p.text}</p>
-              {p.note && <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{p.note}</p>}
-            </li>
-          ))}
-        </ul>
-        <div className="wrap flex flex-wrap gap-4 mt-14">
+        <Panels items={t.picks} lang={lang} />
+        <div className="wrap flex flex-wrap gap-4 mt-10">
           <a href="#plan" className="btn btn-dark">{t.picksCta}</a>
           <Link href={to("trips")} className="btn btn-line">{t.picksMore}</Link>
         </div>

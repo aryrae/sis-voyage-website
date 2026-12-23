@@ -1,7 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { useRef, useState } from "react";
 import type { Lang } from "./content";
 import { VENUES, type Venue } from "./evening";
 import { path } from "./routes";
+
+/** The visitor's own list of places. Only the private page we send to interested people passes one. */
+export type Trip = { names: string[]; toggle: (name: string) => void };
 
 /** One clip per site, on its owner's own page: a YouTube id, or a full TikTok address. We link to it, we never copy it. */
 const TT = "https://www.tiktok.com/@";
@@ -54,16 +60,16 @@ const FAR: Site[] = [
 
 const T = {
   en: {
-    title: "Where to go", lead: "Each place links to a video or photos, on their owners' pages. Tell us what you like: we check it is open, keep you a table, and a driver takes you there and back.",
+    title: "Where to go", lead: "Watch a place before you come. We check it is open, keep you a table, and a driver takes you there and back.",
     culture: "History and culture", shops: "Markets and shopping", city: "Around the city", days: "Day trips", hotels: "Hotels with a pool", far: "Further out",
     warn: "Many governments advise against travel to these areas. We only plan them when the road and the area allow it on your dates. Sometimes the answer is no.",
-    safety: "Read about visa and safety", video: "Video on", photos: "Photos on",
+    safety: "Read about visa and safety", watch: "Watch", photos: "Photos on", on: "on", add: "Add to my trip", added: "On my list", prev: "Previous", next: "Next", close: "Close", open: "Open on",
   },
   fr: {
-    title: "Où aller", lead: "Chaque lieu a son lien vers une vidéo ou des photos, sur la page de leurs auteurs. Dites-nous ce qui vous plaît : nous vérifions que c'est ouvert, nous vous gardons une table, et un chauffeur vous emmène et vous ramène.",
+    title: "Où aller", lead: "Regardez un lieu avant de venir. Nous vérifions que c'est ouvert, nous vous gardons une table, et un chauffeur vous emmène et vous ramène.",
     culture: "Histoire et culture", shops: "Marchés et boutiques", city: "Dans la ville", days: "Sorties d'une journée", hotels: "Hôtels avec piscine", far: "Plus loin",
     warn: "Beaucoup de gouvernements déconseillent de voyager dans ces régions. Nous ne les programmons que si la route et la zone le permettent à vos dates. Parfois, la réponse est non.",
-    safety: "Lire la page visa et sécurité", video: "Vidéo sur", photos: "Photos sur",
+    safety: "Lire la page visa et sécurité", watch: "Regarder", photos: "Photos sur", on: "sur", add: "Ajouter à mon voyage", added: "Dans ma liste", prev: "Précédent", next: "Suivant", close: "Fermer", open: "Ouvrir sur",
   },
 };
 
@@ -71,14 +77,20 @@ type Card = { name: string; area?: string; text: string; kind: "video" | "photos
 type Group = { name: string; cards: Card[] };
 
 const GOLD = { color: "var(--millet)" };
-const HEAD = { ...GOLD, borderBottom: "1px solid var(--millet)" };
+const HEAD = { ...GOLD, borderBottom: "2px solid var(--millet)" };
+
+/** YouTube videos play here, in the owner's own player, loaded only once a visitor presses Watch. TikTok plays only on TikTok. */
+const plays = (c: Card) => c.links[0]?.[0] === "YouTube";
+const player = (url: string) => `https://www.youtube.com/embed/${url.split("v=")[1]}?autoplay=1&rel=0`;
 
 /** Everything the home page names: categories side by side, each under its own heading and line. */
-export function Sites({ lang }: { lang: Lang }) {
+export function Sites({ lang, trip }: { lang: Lang; trip?: Trip }) {
   const t = T[lang];
+  const [playing, setPlaying] = useState<number | null>(null);
+  const screen = useRef<HTMLDialogElement>(null);
   const site = (s: Site): Card => {
     const tiktok = s.clip.startsWith(TT);
-    return { name: s[lang][0], text: s[lang][1], kind: "video", credit: `${s.by}, ${s.time}`, links: [[tiktok ? "TikTok" : "YouTube", tiktok ? s.clip : `https://www.youtube.com/watch?v=${s.clip}`]] };
+    return { name: s[lang][0], text: s[lang][1], kind: "video", credit: `${s.by} ${t.on} ${tiktok ? "TikTok" : "YouTube"}, ${s.time}`, links: [[tiktok ? "TikTok" : "YouTube", tiktok ? s.clip : `https://www.youtube.com/watch?v=${s.clip}`]] };
   };
   const venue = (v: Venue): Card => ({ name: v.name, area: v.area, text: v.text, kind: "photos", links: v.pages ?? [] });
   const [food, bars, music] = VENUES[lang].groups.map((g): Group => ({ name: g.name, cards: g.items.map(venue) }));
@@ -88,19 +100,31 @@ export function Sites({ lang }: { lang: Lang }) {
     [[sights(t.culture, CULTURE)], [sights(t.shops, SHOPS), sights(t.city, CITY)], [sights(t.days, DAYS), sights(t.hotels, HOTELS)]],
     [[food], [bars], [music]],
   ];
-  const card = (c: Card) => (
-    <li key={c.name}>
-      <p className="font-bold text-lg">{c.name}</p>
-      {c.area && <p className="text-sm" style={GOLD}>{c.area}</p>}
-      <p>{c.text}</p>
-      {c.links.length > 0 && <p>{t[c.kind]}{c.links.map(([label, url]) => <a key={url} className="inline-block py-2 ml-2 font-bold underline underline-offset-4" style={GOLD} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${c.name}, ${label}`}>{label}</a>)}{c.credit && <span className="ml-2 text-sm" style={{ color: "#c9bfb5" }}>{c.credit}</span>}</p>}
-    </li>
-  );
+  const far = FAR.map(site);
+  const films = [...rows[0].flat(2).flatMap((g) => g.cards), ...far].filter(plays);
+  const film = playing === null ? null : films[playing];
+  const watch = (c: Card) => { setPlaying(films.findIndex((x) => x.name === c.name)); screen.current?.showModal(); };
+  const move = (by: number) => setPlaying((n) => ((n ?? 0) + by + films.length) % films.length);
+  const link = "inline-block py-2 font-bold underline underline-offset-4";
+  const card = (c: Card) => {
+    const on = !!trip?.names.includes(c.name);
+    return (
+      <li key={c.name} className={trip && "place"}>
+        <div>
+          <p className="font-bold text-lg">{c.name}</p>
+          {c.area && <p className="text-sm" style={GOLD}>{c.area}</p>}
+          <p>{c.text}</p>
+          {c.kind === "video" && <p><a className={link} style={GOLD} href={c.links[0][1]} target="_blank" rel="noopener noreferrer" aria-label={`${t.watch}: ${c.name}`} onClick={(e) => { if (!plays(c) || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); watch(c); }}>{t.watch}</a><span className="ml-3 text-sm" style={{ color: "#c9bfb5" }}>{c.credit}</span></p>}
+          {c.kind === "photos" && c.links.length > 0 && <p>{t.photos}{c.links.map(([label, url]) => <a key={url} className={`${link} ml-2`} style={GOLD} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${c.name}, ${label}`}>{label}</a>)}</p>}
+        </div>
+        {trip && <button type="button" className="add" aria-pressed={on} aria-label={`${t.add}: ${c.name}`} title={on ? t.added : t.add} onClick={() => trip.toggle(c.name)}><span aria-hidden="true" /></button>}
+      </li>
+    );
+  };
   return (
     <section id="places" className="on-dark" style={{ background: "var(--black)", color: "#fff" }}>
       <div className="wrap sec">
-        <h2>{t.title}</h2>
-        <p className="lead text-lg mt-4">{t.lead}</p>
+        {!trip && <><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p></>}
         {rows.map((row, i) => (
           <div key={i} className="grid md:grid-cols-3 gap-x-10 gap-y-12 mt-14">
             {row.map((column) => (
@@ -118,8 +142,28 @@ export function Sites({ lang }: { lang: Lang }) {
         <p className="lead mt-10">{VENUES[lang].note}</p>
         <h3 className="pb-3 mt-14" style={HEAD}>{t.far}</h3>
         <p className="mt-5 font-bold max-w-[70ch]">{t.warn} <Link className="underline underline-offset-4" style={GOLD} href={path(lang, "visa")}>{t.safety}</Link></p>
-        <ul className="grid md:grid-cols-3 gap-x-10 gap-y-6 mt-7">{FAR.map(site).map(card)}</ul>
+        <ul className="grid md:grid-cols-3 gap-x-10 gap-y-6 mt-7">{far.map(card)}</ul>
       </div>
+      <dialog ref={screen} className="screen" aria-label={film?.name} onClose={(e) => { if (!e.currentTarget.open) setPlaying(null); }} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        {film && (
+          <div className="screen-in">
+            <div className="screen-film">
+              <iframe key={film.name} title={film.name} src={player(film.links[0][1])} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            </div>
+            <div className="screen-text">
+              <h3>{film.name}</h3>
+              <p className="mt-2">{film.text}</p>
+              <p className="mt-1 text-sm" style={{ color: "#c9bfb5" }}>{film.credit}. <a className="inline-block py-1 underline underline-offset-4" href={film.links[0][1]} target="_blank" rel="noopener noreferrer">{t.open} {film.links[0][0]}</a></p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 items-center">
+                {trip && <button type="button" className="btn btn-millet" aria-pressed={trip.names.includes(film.name)} onClick={() => trip.toggle(film.name)}>{trip.names.includes(film.name) ? t.added : t.add}</button>}
+                <button type="button" className="plain" onClick={() => move(-1)}>{t.prev}</button>
+                <button type="button" className="plain" onClick={() => move(1)}>{t.next}</button>
+                <button type="button" className="plain" onClick={() => screen.current?.close()}>{t.close}</button>
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

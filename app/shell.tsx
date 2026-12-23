@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Lang } from "./content";
-import { NAME, PAGES, SITE, bySlug, pages, path } from "./routes";
+import { NAME, PAGES, PRIVATE, SITE, bySlug, pages, path } from "./routes";
 import Site from "./site";
 
 type Params = { params: Promise<{ slug?: string[] }> };
@@ -13,7 +13,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet" />
       </head>
       <body>{children}</body>
     </html>
@@ -27,7 +27,7 @@ export async function metadataFor(lang: Lang, { params }: Params): Promise<Metad
   if (!id) return {};
   const { title, description } = pages[lang][id];
   return {
-    metadataBase: new URL(SITE), title, description,
+    metadataBase: new URL(SITE), title, description, ...(PRIVATE.includes(id) && { robots: { index: false, follow: false } }),
     alternates: { canonical: path(lang, id), languages: { en: path("en", id), fr: path("fr", id), "x-default": path("en", id) } },
     openGraph: { title, description, url: path(lang, id), type: "website", siteName: NAME, locale: lang === "fr" ? "fr_FR" : "en_GB", images: [{ url: "/burkina/cathedrale.jpg", width: 2000, height: 1125 }] },
   };
