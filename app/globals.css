@@ -112,3 +112,11 @@ fieldset { min-width:0; }
 @media (prefers-reduced-motion:reduce) { .panel,.panel img,.panel-text { transition:none; } }
 /* Titles of notes and single questions stay smaller than the section titles. */
 h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
+
+/* What we take care of, in the first screen under the pictures. */
+.care { background:var(--laterite); color:#fff; }
+.care-in { display:grid; gap:24px clamp(32px,4vw,80px); padding-block:36px; }
+.care h2 { font-size:clamp(2.1rem,2.7vw,3.1rem); max-width:none; }
+.care dl { display:grid; gap:20px 32px; } .care dt { font-weight:700; font-size:1.125rem; color:var(--millet); } .care dd { margin-top:4px; line-height:1.4; }
+@media (min-width:640px) { .care dl { grid-template-columns:1fr 1fr; } }
+@media (min-width:80rem) { .care-in { grid-template-columns:auto 1fr; align-items:center; } .care dl { grid-template-columns:repeat(4,1fr); } .hero:has(+ .care) { min-height:max(560px,calc(100svh - 290px)); } }

@@ -101,6 +101,12 @@ export function Home({ lang }: { lang: Lang }) {
           <a href="#see" className="btn btn-line">{t.seePicks}</a>
         </div>
       </Scenes>
+      <section className="care">
+        <div className="wrap care-in">
+          <h2>{t.careTitle.split(/(?<=\.)\s+/).map((x) => <span key={x} className="block">{x} </span>)}</h2>
+          <dl>{t.care.map((s) => <div key={s.when}><dt>{s.when}</dt><dd>{s.text}</dd></div>)}</dl>
+        </div>
+      </section>
       <Band id="b1" />
 
       <section id="see" className="sec">
@@ -119,11 +125,7 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section style={{ background: "var(--laterite)", color: "#fff" }}>
         <div className="wrap sec">
-          <h2>{t.careTitle}</h2>
-          <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7 mt-9">
-            {t.care.map((s) => <div key={s.when}><dt className="font-bold text-lg" style={{ color: "var(--millet)" }}>{s.when}</dt><dd className="mt-1 text-lg">{s.text}</dd></div>)}
-          </dl>
-          <p className="statement mt-14">{t.rates}</p>
+          <p className="statement">{t.rates}</p>
           <details className="mt-6">
             <summary className="cursor-pointer py-2 font-bold underline underline-offset-4">{t.careMore}</summary>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6 mt-5">
