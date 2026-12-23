@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import type { Lang } from "./content";
 import { VENUES, type Venue } from "./evening";
 import { path } from "./routes";
@@ -57,78 +54,72 @@ const FAR: Site[] = [
 
 const T = {
   en: {
-    title: "Where to go", lead: "Tap a name for a video or photos, on their owners' pages. Tell us what you like: we check it is open, keep you a table, and a driver takes you there and back.",
-    pick: "Show", all: "Everything",
+    title: "Where to go", lead: "Each place links to a video or photos, on their owners' pages. Tell us what you like: we check it is open, keep you a table, and a driver takes you there and back.",
     culture: "History and culture", shops: "Markets and shopping", city: "Around the city", days: "Day trips", hotels: "Hotels with a pool", far: "Further out",
     warn: "Many governments advise against travel to these areas. We only plan them when the road and the area allow it on your dates. Sometimes the answer is no.",
-    safety: "Read about visa and safety", video: "Video:", photos: "Photos:",
+    safety: "Read about visa and safety", video: "Video on", photos: "Photos on",
   },
   fr: {
-    title: "Où aller", lead: "Touchez un nom pour voir une vidéo ou des photos, sur la page de leurs auteurs. Dites-nous ce qui vous plaît : nous vérifions que c'est ouvert, nous vous gardons une table, et un chauffeur vous emmène et vous ramène.",
-    pick: "Afficher", all: "Tout",
+    title: "Où aller", lead: "Chaque lieu a son lien vers une vidéo ou des photos, sur la page de leurs auteurs. Dites-nous ce qui vous plaît : nous vérifions que c'est ouvert, nous vous gardons une table, et un chauffeur vous emmène et vous ramène.",
     culture: "Histoire et culture", shops: "Marchés et boutiques", city: "Dans la ville", days: "Sorties d'une journée", hotels: "Hôtels avec piscine", far: "Plus loin",
     warn: "Beaucoup de gouvernements déconseillent de voyager dans ces régions. Nous ne les programmons que si la route et la zone le permettent à vos dates. Parfois, la réponse est non.",
-    safety: "Lire la page visa et sécurité", video: "Vidéo :", photos: "Photos :",
+    safety: "Lire la page visa et sécurité", video: "Vidéo sur", photos: "Photos sur",
   },
 };
 
-type Card = { name: string; area?: string; text: string; links: [label: string, url: string][]; kind: "video" | "photos" };
+type Card = { name: string; area?: string; text: string; kind: "video" | "photos"; links: [label: string, url: string][]; credit?: string };
+type Group = { name: string; cards: Card[] };
 
-/** Everything the home page names, in one list sorted by category. */
+const GOLD = { color: "var(--millet)" };
+const HEAD = { ...GOLD, borderBottom: "1px solid var(--millet)" };
+
+/** Everything the home page names: categories side by side, each under its own heading and line. */
 export function Sites({ lang }: { lang: Lang }) {
   const t = T[lang];
-  const [only, setOnly] = useState("all");
   const site = (s: Site): Card => {
     const tiktok = s.clip.startsWith(TT);
-    return { name: s[lang][0], text: s[lang][1], kind: "video", links: [[`${s.by}, ${tiktok ? "TikTok" : "YouTube"}, ${s.time}`, tiktok ? s.clip : `https://www.youtube.com/watch?v=${s.clip}`]] };
+    return { name: s[lang][0], text: s[lang][1], kind: "video", credit: `${s.by}, ${s.time}`, links: [[tiktok ? "TikTok" : "YouTube", tiktok ? s.clip : `https://www.youtube.com/watch?v=${s.clip}`]] };
   };
   const venue = (v: Venue): Card => ({ name: v.name, area: v.area, text: v.text, kind: "photos", links: v.pages ?? [] });
-  const [food, bars, music] = VENUES[lang].groups;
-  const groups = [
-    { id: "culture", name: t.culture, cards: CULTURE.map(site) },
-    { id: "food", name: food.name, cards: food.items.map(venue) },
-    { id: "bars", name: bars.name, cards: bars.items.map(venue) },
-    { id: "music", name: music.name, cards: music.items.map(venue) },
-    { id: "shops", name: t.shops, cards: SHOPS.map(site) },
-    { id: "city", name: t.city, cards: CITY.map(site) },
-    { id: "days", name: t.days, cards: DAYS.map(site) },
-    { id: "hotels", name: t.hotels, cards: HOTELS.map(site) },
-    { id: "far", name: t.far, cards: FAR.map(site) },
+  const [food, bars, music] = VENUES[lang].groups.map((g): Group => ({ name: g.name, cards: g.items.map(venue) }));
+  const sights = (name: string, list: Site[]): Group => ({ name, cards: list.map(site) });
+  // Two rows of three columns; short categories share a column so the rows stay even.
+  const rows: Group[][][] = [
+    [[sights(t.culture, CULTURE)], [sights(t.shops, SHOPS), sights(t.city, CITY)], [sights(t.days, DAYS), sights(t.hotels, HOTELS)]],
+    [[food], [bars], [music]],
   ];
-  const under = "underline underline-offset-4";
+  const card = (c: Card) => (
+    <li key={c.name}>
+      <p className="font-bold text-lg">{c.name}</p>
+      {c.area && <p className="text-sm" style={GOLD}>{c.area}</p>}
+      <p>{c.text}</p>
+      {c.links.length > 0 && <p>{t[c.kind]}{c.links.map(([label, url]) => <a key={url} className="inline-block py-2 ml-2 font-bold underline underline-offset-4" style={GOLD} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${c.name}, ${label}`}>{label}</a>)}{c.credit && <span className="ml-2 text-sm" style={{ color: "#c9bfb5" }}>{c.credit}</span>}</p>}
+    </li>
+  );
   return (
-    <section id="places" className="wrap sec" style={{ paddingTop: 0 }}>
-      <h2>{t.title}</h2>
-      <p className="lead text-lg mt-3">{t.lead}</p>
-      <fieldset className="mt-10">
-        <legend className="sr-only">{t.pick}</legend>
-        <div className="tabs">
-          {[{ id: "all", name: t.all }, ...groups].map((g) => (
-            <label key={g.id} className="tab"><input type="radio" name="places" value={g.id} checked={only === g.id} onChange={() => setOnly(g.id)} /><span>{g.name}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      {groups.map((g) => (
-        <div key={g.id} hidden={only !== "all" && only !== g.id} className="mt-12 pt-7" style={{ borderTop: "1px solid var(--rule)" }}>
-          <div className="grid lg:grid-cols-4 gap-x-8 gap-y-5">
-            <h3 className="text-2xl">{g.name}</h3>
-            <div className="lg:col-span-3">
-              {g.id === "far" && <p className="mb-5 font-bold max-w-[70ch]" style={{ color: "var(--laterite)" }}>{t.warn} <Link className={under} href={path(lang, "visa")}>{t.safety}</Link></p>}
-              <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-                {g.cards.map((c) => (
-                  <li key={c.name}>
-                    <p className="font-bold text-lg">{c.links[0] ? <a className={`inline-block py-1 ${under}`} href={c.links[0][1]} target="_blank" rel="noopener noreferrer">{c.name}</a> : <span className="inline-block py-1">{c.name}</span>}</p>
-                    {c.area && <p className="text-sm font-bold" style={{ color: "var(--laterite)" }}>{c.area}</p>}
-                    <p>{c.text}</p>
-                    {c.links.length > 0 && <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{c.kind === "video" ? <>{t.video} {c.links[0][0]}</> : <>{t.photos} {c.links.map(([label, url], i) => <span key={url}>{i > 0 && ", "}<a className={`inline-block py-1 ${under}`} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${c.name}, ${label}`}>{label}</a></span>)}</>}</p>}
-                  </li>
+    <section id="places" className="on-dark" style={{ background: "var(--black)", color: "#fff" }}>
+      <div className="wrap sec">
+        <h2>{t.title}</h2>
+        <p className="lead text-lg mt-4">{t.lead}</p>
+        {rows.map((row, i) => (
+          <div key={i} className="grid md:grid-cols-3 gap-x-10 gap-y-12 mt-14">
+            {row.map((column) => (
+              <div key={column[0].name} className="space-y-12">
+                {column.map((g) => (
+                  <div key={g.name}>
+                    <h3 className="pb-3" style={HEAD}>{g.name}</h3>
+                    <ul className="mt-5 space-y-5">{g.cards.map(card)}</ul>
+                  </div>
                 ))}
-              </ul>
-            </div>
+              </div>
+            ))}
           </div>
-        </div>
-      ))}
-      <p className="lead mt-10">{VENUES[lang].note}</p>
+        ))}
+        <p className="lead mt-10">{VENUES[lang].note}</p>
+        <h3 className="pb-3 mt-14" style={HEAD}>{t.far}</h3>
+        <p className="mt-5 font-bold max-w-[70ch]">{t.warn} <Link className="underline underline-offset-4" style={GOLD} href={path(lang, "visa")}>{t.safety}</Link></p>
+        <ul className="grid md:grid-cols-3 gap-x-10 gap-y-6 mt-7">{FAR.map(site).map(card)}</ul>
+      </div>
     </section>
   );
 }

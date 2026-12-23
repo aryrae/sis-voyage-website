@@ -26,17 +26,15 @@ a { color:inherit; text-decoration-thickness:1px; } :focus-visible { outline:2px
 .field { display:block; } .field > span { display:block; font-weight:500; margin-bottom:4px; }
 .field input,.field textarea { width:100%; min-height:48px; padding:10px 0; font:inherit; color:inherit; background:transparent; border:0; border-bottom:1px solid #857970; border-radius:0; }
 .field input::placeholder { color:#6f655e; } .field input:focus,.field textarea:focus { outline:0; border-bottom-color:var(--laterite); box-shadow:0 1px 0 var(--laterite); }
-.chip,.tab { position:relative; display:inline-flex; } .chip input,.tab input { position:absolute; opacity:0; inset:0; cursor:pointer; }
+.chip { position:relative; display:inline-flex; } .chip input { position:absolute; opacity:0; inset:0; cursor:pointer; }
 .chip span { padding:10px 18px; border:1px solid #857970; }
 .chip input:checked + span { background:var(--black); color:var(--white); border-color:var(--black); }
-.chip input:focus-visible + span,.tab input:focus-visible + span { outline:2px solid var(--laterite); outline-offset:3px; }
+.chip input:focus-visible + span { outline:2px solid var(--laterite); outline-offset:3px; }
 fieldset { min-width:0; }
-.tabs { display:flex; flex-wrap:wrap; gap:4px 28px; }
-.tab span { padding:10px 0; color:var(--muted); border-bottom:1px solid transparent; transition:color .2s ease-out; } .tab:hover span { color:var(--black); }
-.tab input:checked + span { color:var(--laterite); border-bottom-color:var(--laterite); }
+.on-dark :focus-visible { outline-color:var(--millet); }
 .foot { background:var(--black); color:#fff; }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn,.tab span { transition:none; } }
-@media (max-width:640px) { .top-cta { display:none; } .tabs { flex-wrap:nowrap; overflow-x:auto; margin-inline:-20px; padding-inline:20px; scrollbar-width:none; } .tab span { white-space:nowrap; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
+@media (max-width:640px) { .top-cta { display:none; } }
 
 .page-head { padding-block:clamp(56px,9vw,128px); }
 .page-h1 { font-size:clamp(2.4rem,5.4vw,4.6rem); max-width:20ch; }
