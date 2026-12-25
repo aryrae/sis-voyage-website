@@ -208,7 +208,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
   .city-list { flex:none; display:flex; gap:26px; overflow:auto hidden; padding:4px 20px 8px; scrollbar-width:none; } .city-row { width:auto; min-height:48px; white-space:nowrap; } .city-row:hover,.city-row[aria-pressed="true"] { translate:none; } .city-more { padding:12px 0; white-space:nowrap; }
   .city-card,.city[data-mode="day"] .city-card { left:12px; right:12px; top:auto; bottom:174px; translate:none; width:auto; max-width:480px; } .city[data-mode="day"] .city-card { bottom:146px; }
   .city-every { display:block; } .city-every button { min-height:48px; padding:0; font:inherit; font-weight:650; white-space:nowrap; text-decoration:underline; text-underline-offset:4px; background:none; border:0; cursor:pointer; } .city-list li { flex:none; }
-  .city-thumb,.city-hotel small,.city-more .city-credit { display:none; } .city-rate { margin-top:4px; } .city-rate .city-stars { font-size:1rem; } .city-rate strong { font-size:1rem; } .city-card[data-hotel="true"] .city-text > .plain { display:none; } .city-card .city-km { margin-top:0; }
+  .city-thumb,.city-hotel small,.city-more .city-credit { display:none; } .city-rate { margin-top:4px; } .city-rate .city-stars { font-size:1rem; } .city-rate strong { font-size:1rem; } .city-card .city-km { margin-top:0; }
   .city-card[data-trip="true"] :is(.city-media,.city-rate,.city-room,.city-credit,[role="status"] p,.city-text > .plain) { display:none; } .city-card[data-hotel="true"] .city-room { min-height:44px; margin:8px 0; padding:8px 16px; font-size:.95rem; } .city-card[data-hotel="true"] .city-watch { padding:10px; font-size:.9rem; } .city-card[data-hotel="true"] div.city-media { aspect-ratio:3; }
   .city-text { padding:12px 16px 8px; } .city-card h2,.city[data-mode="day"] .city-card h2 { font-size:1.25rem; } .city-card p { margin-top:4px; font-size:.95rem; line-height:1.4; } .city-km strong { font-size:1.15rem; } .city-card .city-credit { margin:2px 0 4px; font-size:.75rem; }
   .city[data-mode="explore"] div.city-media { aspect-ratio:5/2; }
@@ -221,3 +221,10 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 .logo { flex:none; width:20px; height:20px; margin-right:9px; }
 .city img[src*="Rond-Point_Nations"] { object-position:50% 34%; } .city img[src*="Ouaga_grande_mosquee"] { object-position:50% 22%; } .city img[src*="I5Rg9cBu5T4"] { object-view-box:inset(0 24%); }
 #more { scroll-margin-top:72px; }
+.city-head .city-acts { column-gap:13px; } @media (min-width:64rem) { .city-head .city-acts > * { font-size:.92rem; } .city-head .city-acts .btn { padding-inline:13px; } } .city-head .city-acts .plain { white-space:nowrap; }
+/* Phones: only the logos, on the picture, so the card leaves room for the map. */
+@media (max-width:63.99rem) {
+  .city-text > a.plain { position:absolute; z-index:1; top:0; left:0; justify-content:center; width:44px; height:44px; min-height:0; margin:0; font-size:0; background:#fff; text-decoration:none; border:0; }
+  .city-text > a.plain ~ a.plain { left:44px; } .city-text > a.plain .logo { width:24px; height:24px; margin:0; }
+  .city-card:has(.city-reel) .city-text > a.plain { position:static; display:inline-flex; background:none; }
+}
