@@ -461,8 +461,8 @@ export function CityMap({ lang }: { lang: Lang }) {
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
           <div className="city-acts">
-            <button type="button" className="btn btn-dark" onClick={begin}>{t.start}</button>
-            <button type="button" className="plain" onClick={explore}>{t.explore}</button>
+            <button type="button" className="btn btn-dark" onClick={explore}>{t.explore}</button>
+            <button type="button" className="plain" onClick={begin}>{t.start}</button>
           </div>
         </div>
       )}
