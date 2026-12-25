@@ -20,6 +20,30 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   3.3,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@DLFPFTJ\\Dd@Ft@Fn@X|BPnAX~BBPBRJr@L~@TtB^`CNfAZ`CXvBFZPb@\\n@Zh@PVj@l@VXLLRJNFNDD?R@NBB@B@D@DABABE@C@EAGAA"
  ],
+ "Airport > Martyrs' Monument": [
+  8.3,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?KFQLi@Fa@Fa@FWHYH[N[N]NWl@w@d@o@h@u@tAcC~@iBNQTQTKTE\\GTA\\Ep@G|FBfF@T?\\?b@?`EAlD@pD@jHAT?T?`E@pA?zB?bHBnG?P?Z?dEAf@@R?X?bBA^@PBVF\\JPJ\\T\\`@ZVBPDPDNDPFNFPFNHNHLHNHLJLJLJLJLLJLJLJLHNHLHNHLFNFNDNFNDNBPDNBNBP@PBN@P?J@L?J?LAN?PANCPANCPCNCNENENENGJEc@eEQsCC_A"
+ ],
+ "Airport > Place de la Nation": [
+  3.8,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@DLFPFTJ\\Dd@Ft@Fn@X|BPnAX~BBPBRJr@L~@TtB^`CNfAZ`CXvBFZPb@\\n@Zh@PVj@l@VXLLRJNFNDD?R@NBB@B@BTBVDXHb@Lb@Fl@PtADPBt@Ff@Fl@?b@mBLkBL}CPW_C"
+ ],
+ "Airport > United Nations roundabout": [
+  2.3,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@B?B?@A"
+ ],
+ "Airport > Grand Mosque": [
+  2,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP@JFj@J~@RdBBNf@tEg@LO@}CZaALD^PbBCDGB[DUB"
+ ],
+ "Airport > Maison du Peuple": [
+  2.8,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@DLFPFTJ\\Dd@Ft@Fn@X|BPnAX~BBPBRJr@L~@_@Fk@H}@LaB@WGB^"
+ ],
+ "Airport > Music Museum": [
+  2.6,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@IKIGKIQKs@_Ae@m@iDwEi@q@_@sC"
+ ],
  "Airport > FESPACO": [
   4.3,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@DLFPFTJ\\Dd@Ft@Fn@X|BPnAX~BBPBRJr@L~@TtB^`CNfAZ`CXvBFZPb@\\n@Zh@PVj@l@VXLLRJNFNDD?R@NBB@B@BTBVDXHb@Lb@Fl@PtADPBt@Ff@Fl@?b@Dd@R|B@H?HA@?@?@?@A@?@@@?@?@??@@@@?@@?@@@?@@@?@?@?@?FHHLPPZR@B\\Zf@n@j@f@b@f@|DfEfAlAFF|@`AHLPV@D@DBBBBD@PJHDJLNTdAbBHLt@tAUNOLYLAA"
@@ -144,13 +168,29 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   20.8,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@IKIGKIQKs@_Ae@m@iDwEi@q@eCeD_DmE[c@wAiBiEyF]g@wB}CgAwAo@}@mC_DqCyDMWc@o@GIIUYk@BE?E?EAECEEAEASQuC_EwBkCoCmD{D}Fo@_AU]iA}AyCgEy@kAWi@y@oBUk@Ia@Kk@aAyGu@kFmAgHOw@OuABG@GAEAGEEEQ_@uBSoAg@gDKu@k@aEoA_Jk@cEBEBG?EAGAEEEGAw@_Fs@mFWcBa@kCi@kDYgBwA}Iq@eFi@{D_@cCCU?U@EBE?GAEAEAEECCCMYG_@h@bMyCg[UeBCSDE@EBG?EAE?CCCCEECCAGOkAkHm@aE[eBMy@_@cCw@wE{DkWAKgBkKKkACQs@qEUwAw@aFkAiHy@}E[yBYoBG_@E][oBQoAa@aCKg@YsBYgBE[Ga@w@iFq@gEWgBFEBI@GAGEGEEGAKi@S{@{@iG]{B_@}BOaAOu@gBaIgBmH[qAW}@Us@Yy@EKEKUm@KYOa@Q]Yi@M[Uk@_@gAGMM_@Uo@ISi@{AEMi@uAGOi@wAIWk@aBq@kBq@qBq@gBCGQc@Yy@KWEOCGaBqEOc@MYa@iA}@cCQc@w@yBe@qAo@gBGMa@iAOa@O]aAgC]_Ac@qAc@kAKWiCaHGQ_@gACIs@iBM[_AeCi@uACIKYIW]{@aCsGeAsCgAuCgDeJmBiFWo@i@yAEIACK]Yy@iB}EaAiCaAiCeEaLeAuCO]CIg@sAK]a@cAk@_Bu@wBG_@a@uA_AaCIQ_@gAc@oAy@{BcGaPsAeDg@mAUo@Uq@q@iBoAeDsAwDsAoD_@}@a@eAgA{CkA{C{@aCsAiDWq@[}@Oe@{A{D{AgE{A}DSi@iDmJe@kAmBgFiAwCQc@M_@_@eAiEmLo@aBoAgDc@eAwA_E{@}B]_A]}@mAcDc@iAOi@cAiCM]Oa@g@uAKUuAoDoAiDsAoDIYKY}@cC{@sBoEwLq@oBKWgAsC}AoEe@yAj@ElDS?w@DeAVw@Zk@D]Ne@@SAyA?A"
  ],
+ "Airport > Club Chahifad": [
+  24,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAh@FdC\\TDj@F`ANdFt@`BVrARdK`B`@FTDdBRnDh@pBVj@FzD`@XB|Fj@B?xAJlAHv@F~@BjA@pA@zB@jC?bA?bB?tAAh@?B?L@ZAP?vB?dA@T@nB@`DFtABbKJxBBL?hA?rBB~HJV@b@@nB@`DDxA@bABnFDL?^@nCDt@?hFFfBBnBBxABdDHlDDjDDbBB\\?xB@~@BF?`GD~CHL?b@@P?p@@bFJjCB~@?f@@dBB|A@tDDfABfABf@?fDF|EF|A@fA@|BDfA?^BdCBvBBdADnHHzGLnEJrA@hCHzBDt@BnBF`A@j@@bBBlADh@@j@BbA@z@@jDJp@@|@BpDHnFHb@@D?L@X?nHRX@dC@P@rB@X@hE?nA@tHCH?xHMRAn@AVANAxAEpAEnBIH???jG]xAIzDU`BMF?LARAnFYdBKjESN?JCh@InEUfAGnG_@b@CxCQXAZCf@CrAIlCOpAGr@EdF[jAGxCObAGjAExBMbDQTAt@ELANAvAInBKlBMv@CdAG|BGb@?~@@|@BV@h@Dv@DXBVBbBRb@FhB\\nAZzC|@n@Rp@Rl@P~C~@`Bd@vA`@`Cr@tCz@hCv@`HpBlCv@zBn@XJ|Ad@jBh@LBFBTF|@VxA`@`AZfA\\fEjARH|Bz@bA`@hAb@fBr@bDzA`DtAf@R^DJBXBRB@HFJFFHDJBJ?LCJEFPJPJLJLh@TxCnAfJlD|D~AnChAXNdAf@x@`@fAh@x@`@lAl@dAf@~DjBNH`DzAxAt@DBzAr@hAj@n@Xp@ZNHr@\\r@ZB@|@b@^PXPZN`@PHDf@Tn@ZzAr@RJ`@{@f@aAFKJUJSXm@R[PWPYFOHQDIFKHMHQFOLUTu@Na@\\aAJa@Na@Lc@L]JYL[NYJMHGJEJELCPCNAPGTIPIPQn@s@JOFIJM\\]JA\\D^BVDTDP?HCFCJGJKHKDCPIFONc@FKFQFMHSNUPYVa@BCJOHKNMFIHIJKJIRSZUJI|CmB|HqFnBqA^WrBuAvAgAPKPOb@[j@a@TOTQXQd@]nAw@JIhDeCJIvA}@|Ay@bB{@PIbBy@lBy@TKZK~@YbBm@RInCeAnCaAfAe@VK^Oh@SrBq@rCcApAe@f@OnE_BjCaA`A]lBw@xDwAjBo@xBy@r@YfAWfA_@PIb@QfBy@PGzBy@PIrAq@\\O|@i@NI|A_AvAeAhAy@|AcApA}@jBeA`Au@x@q@pAcAvAoAhAcAvDiDjGyFnCeCpCgC~DsDhF_FjBcBtBqBfNmMTWjAgAhB}AdByAfBuATQSQGI_@{@_@U_AbAg@ZM\\Gv@q@n@Qd@g@r@"
+ ],
+ "Airport > Le Paradisier": [
+  15,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAZr@FRFRBRBPANC`@_@xCKz@_@tCQ~AKz@SlBS|AGl@Ed@Gd@Eb@Gj@QnAQxA[xCIt@K|@SbB_@~CK~@UfBYtCADALMlAKfAElAAf@A`A?`A@bALvCH`BHdC@v@?x@E~@KbAM|@Kj@Oj@Oh@Sj@Q^Sb@c@t@g@t@mAjBsCrE}BpD}BpDVDZFdB\\rAXbCd@t@NpB^xAZTD`ARpDr@bBZpAXdBZNDLBbARNBF@nAVn@Np@h@JRVDTIRCPA\\AHBr@NfATvAVfB\\zAXtAX|AZvAXPBjAT`B^|@P`@HzAZxAXxAZfFdAfBZjBZj@L~@P~AZl@Ln@LHBr@Ld@J~@RxAZ`ARj@Jj@Lr@Nh@JfB\\bARp@Lv@Nx@Pl@Lf@Jr@Ll@LxBb@hAVbAPf@J|@Pp@NVDzAZjAT~@TLBl@LbAXdBj@t@XLDfA`@l@Tp@V^N\\Ht@ZXJbBl@xAf@`Bp@xAh@t@VtAh@|@Z`A\\NDZLXJ^LFBzBv@dC|@d@Pr@XXHZLh@R`@PhAl@f@\\x@t@l@f@\\X\\Xb@`@|@z@~@v@nAhA|AvAtAlAdB~A|@x@b@`@^\\HHZVLLrAjAJJ\\ZNNb@^fAdAnBbBjAbAnDdDlCbCLNPVHTFRBb@EVCV@V@HBRHTJRNPXR\\L`@D^A^Gb@?V?VFPF\\Tp@n@TPh@h@NNRT^d@n@vAn@jAz@fBh@fAlAlC@BzAbDf@v@n@z@f@h@v@n@zAbAhAl@lChBv@d@|@j@RLLHrGdEvA~@b@XfDrBZTp@b@bAl@h@`@l@^bBdAdB`AZTTPf@ZXV^\\n@r@RTd@h@`@f@VZNPHHDHTVTTVXFDHFHDHDFDJHf@p@~@x@RRZZHHbAv@jAdAXPp@j@jAz@j@f@`Az@JJp@l@TT`@`@JJr@r@\\ZnAlAdA`ApAfAfAz@fCrBPNfBtAx@r@tCdCf@`@zDpDfDpDJHpAtA"
+ ],
+ "Airport > Espace Komi": [
+  10.2,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?K?iAB}@@k@Bg@Dm@J}@Jw@P}@N{@`@cBBKZaAL_@BEl@cBbAmCp@yAb@m@^i@HILONOPURSdAiAp@o@LMPSxBcCZ]lAsADGPSJKZ]^a@r@o@LMt@o@FG\\U~@q@^W`BoAlAaAfAaA`DeCxAoAlB_BtBeBPORO~@s@dEqDdAw@NKRITED?D?B?FCDABCDEBE@E@E?EAGAEAGCEECECECG?E?G?WKUOsAqAmEgEgA{@}@m@aAk@cAe@}FuBqHqC}@c@}AaAUMoAs@wAu@aAm@kAu@uA}@iAq@qAs@qA}@uAq@mAs@oAw@oAu@oAs@aDmBiAq@uAu@mAu@sAu@iAs@qAw@mAs@oAu@g@Ye@Yi@Wk@_@c@Uk@_@qAw@m@a@_@UkDwBVKZMFCx@]hAe@b@S"
+ ],
+ "Airport > Kambs Land": [
+  19.2,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAZr@FRFRBRBPANC`@_@xCKz@_@tCQ~AKz@SlBS|AGl@Ed@Gd@Eb@Gj@QnAQxA[xCIt@K|@SbB_@~CK~@UfBYtCADALMlAKfAElAAf@A`A?`A@bALvCH`BHdC@v@?x@E~@KbAM|@Kj@Oj@Oh@Sj@Q^Sb@c@t@g@t@mAjBsCrE}BpD}BpDgAdB_D~EiBxCaA|AmAhBk@~@aAlA[\\}@x@gAv@oAt@iCrAiCxAgCrAoBbAqC|AmCnAwCnAu@Zs@Za@RsBdA}DtBoBbAKBG@K@GCK?I?GBIDEFCHCH?HBHBHDFFDLJHHFHrCxF~A~CPTRRJN`BxCZl@\\l@\\p@p@tA~@dBNZPZnAdCPZp@nAfAxBHL`DpGP\\hBzDd@`Ab@~@`@jAn@jAb@jAZbA^tA\\nAV`AJh@TbAZ~ABPPhAXhBDb@LlAThCDbAFvARrGHzABd@J`BPxBBRTbBf@|Cn@bD^xAt@|Cj@zBv@zCxBxIT`Ab@`BFZJ`@jAbG\\zAlFpWl@xCNj@Pt@bAlDb@|AnDzKvB`HNh@^xA~@~D\\~Ah@|BBLj@hCt@jDl@nCnA`GFXzAfHRz@Pt@^fBRdAh@nCtAjH~@rENr@Nv@jAdG\\fBLj@zBxLPfARdAz@hEF\\nFlYDTFXr@|DHd@`@tBd@pCb@lCv@dFLbAJv@vApIXbBj@fDBRtAbJz@|EFXFR?B@@?@@HBFJf@LTRzAPbAJj@`AnGF\\d@dCZvBf@~C@@Jn@Hf@Jh@`@pBb@bCRx@Nt@@DRz@\\tA\\rAPl@Tz@Rp@Rp@Ld@Rl@d@~Ar@~BN\\f@pAJVJZlAtCXv@x@hBj@pAbCaAbB|DXj@b@z@NV`@f@pBpCf@p@rAdBjBjCDa@Ag@Gq@?[JU^u@p@u@b@e@h@U^Ct@BtALlAJD?d@D`ALTAJJFLt@jAX`@DHTnAJXh@jAHLr@r@@HOb@Mh@E\\ITIR_@ZONDNa@fAK~@KT?@"
+ ],
  "Airport > Bangr-Weoogo park": [
   7.4,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@IKIGKIQKs@_Ae@m@iDwEi@q@eCeD_DmE[c@wAiBiEyF]g@wB}CgAwAo@}@mC_DqCyDMWc@o@GIIUYk@BE?E?EAECEEAEASQuC_EwBkCoCmD{D}Fo@_AU]iA}AyCgEy@kAWi@y@oBUk@Ia@Kk@aAyGu@kFmAgHOw@OuABG@GAEAGEEEQ_@uBSoAg@gDKu@k@aEoA_Jk@cEBEBG?EAGAEEEGAw@_Fs@mFYVgAXe@wAaMfGe@TcIhEeGxCq@b@KJWb@qDxB[TQVQNSF_B\\?_@Gk@SoA"
  ],
- "Airport > Ouaga 2000": [
-  8.8,
-  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?KFQLi@Fa@Fa@FWHYH[N[N]NWl@w@d@o@h@u@tAcC~@iBNQTQTKTE\\GTA\\Ep@G|FBfF@T?\\?b@?`EAlD@pD@jHAT?T?`E@pA?zB?bHBnG?P?Z?dEAf@@R?X?bBA^@PBVF\\JPJ\\T\\`@ZVBPDPDNDPFNFPFNHNHLHNHLJLJLJLJLLJLJLJLHNHLHNHLFNFNDNFNDNBPDNBNBP@PBN@P?J@L?J?LAN?PANCPANCPCNCNENENENGJEBALGNGHGJGJGJGHIHGJIHIHIJMLOJMJOHQHOHQHOFQDQFSDQDQBQBS@QBQ@S?QdD?hDBV?V?fAAnG?F?H?B??LMAK?"
+ "Airport > Northern interchange": [
+  7.5,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@uHt@kAN{JfA_E`@o@HqCZcBPyAPuALOB}AP}D`@UB]DuD`@qBRm@Fe@FsD^oBTiFh@c@Do@FQ@S?CACAC?C?C@A?C@ABCB?D?B?DBBBBB@B@DLFPFTJ\\Dd@Ft@Fn@X|BPnAX~BBPBRJr@L~@TtB^`CNfAZ`CXvBFZPb@\\n@Zh@PVj@l@VXLLRJNFNDD?R@NBB@B@BTBVDXHb@Lb@Fl@PtADPBt@Ff@Fl@?b@Dd@R|B@H?HA@?@?@?@A@?@IPOXSp@O^U\\KRuA~B{A~BAFw@tAiB~C{@tAc@t@{@vAi@|@a@h@y@pAOXGHyAbCi@|@]l@MPMTGJINg@z@QXs@fA]l@e@x@_@h@{@zA]j@e@t@_@p@_@l@wAbCMR_@j@W`@KP{@tA]p@c@n@cAdBKNkAnBIL_BnCUVa@v@e@v@Q\\w@jAMHGFMTIL[j@EH{@vA_AzAk@~@o@~@EJqCjEiBnCwAnByApBMT]b@}AzBi@t@y@dAy@v@_A`AgAxA_@`@W\\[d@_@t@Yn@Un@Qr@UdAQdAg@jDg@tAQ^OTOFUBgEe@RkBPiBD_@Fy@?MCMd@QRv@?B"
  ],
  "Thomas Sankara memorial > Ouagadougou Cathedral": [
   3.7,
@@ -168,13 +208,13 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   8.7,
   "ytjjAbfbH]W}@i@JUbCrAvAx@r@d@FBbEdCfFzCNHhC|AfCxADBjGtDlBhAbGlDPJv@d@lAv@JHrDrBzD`C~A|@vAz@hAv@XNh@^TP`@VTRXVn@v@X\\V\\j@v@v@pAd@~@b@dAVp@Vl@\\tAn@zDHjAHfADrD@`CBlADfA?d@@dB@Z@NAj@ClEA|@AlF?fA@zR?fA?D?d@AFAF@D@D@l@@z@?fC@N?Z?L@p@?dB?bA?NBfF?d@?tE@pBAT@tB@jB@|E?Z?R?`@@pA@dEA`@AVCREVGVM^S`@Q\\_@n@GDy@b@WLWFQDSBSDSDeAJyDBS@gJJwFLiEJ}@BW@wCDeDFcCF{DJgA@{ADg@@aABwABU@_@@[@w@@c@@cCFS@U?kCFkCFuDHuADuABsDHoAB_CFoENqENsBHuADkABgCJy@BaDFwCJaADmG\\uBNmBLaFZy@DwAJiCPgDVeBJoJt@eDTgDRGm@Ce@Cc@A[Gq@@C@EAGAA"
  ],
- "Filmmakers' monument > Ouaga 2000": [
-  9.9,
-  "}unjAxiiHCCAAAAC?E?G@ABA@ADAD@DBDB@B@BTBVDXHb@Lb@Fl@PtADPBt@Ff@Fl@?b@H?hHg@LAHAC[I_AAOt@GrAKjBIrBMnBM~CQpAGlBMv@Gr@ChCOhAIdAEDAFADCNId@[PIt@a@`GwC`AEvCK`DGx@CfCKjACtAErBIpEOnEO~BGnACrDItACtAEtDIjCGjCGT?RAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?KFQLi@Fa@Fa@FWHYH[N[N]NWl@w@d@o@h@u@tAcC~@iBNQTQTKTE\\GTA\\Ep@G|FBfF@T?\\?b@?`EAlD@pD@jHAT?T?`E@pA?zB?bHBnG?P?Z?dEAf@@R?X?bBA^@PBVF\\JPJ\\T\\`@ZVBPDPDNDPFNFPFNHNHLHNHLJLJLJLJLLJLJLJLHNHLHNHLFNFNDNFNDNBPDNBNBP@PBN@P?J@L?J?LAN?PANCPANCPCNCNENENENGJEBALGNGHGJGJGJGHIHGJIHIHIJMLOJMJOHQHOHQHOFQDQFSDQDQBQBS@QBQ@S?QdD?hDBV?V?fAAnG?F?H?B??LMAK?"
+ "Filmmakers' monument > Martyrs' Monument": [
+  9.4,
+  "}unjAxiiHCCAAAAC?E?G@ABA@ADAD@DBDB@B@BTBVDXHb@Lb@Fl@PtADPBt@Ff@Fl@?b@H?hHg@LAHAC[I_AAOt@GrAKjBIrBMnBM~CQpAGlBMv@Gr@ChCOhAIdAEDAFADCNId@[PIt@a@`GwC`AEvCK`DGx@CfCKjACtAErBIpEOnEO~BGnACrDItACtAEtDIjCGjCGT?RAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?KFQLi@Fa@Fa@FWHYH[N[N]NWl@w@d@o@h@u@tAcC~@iBNQTQTKTE\\GTA\\Ep@G|FBfF@T?\\?b@?`EAlD@pD@jHAT?T?`E@pA?zB?bHBnG?P?Z?dEAf@@R?X?bBA^@PBVF\\JPJ\\T\\`@ZVBPDPDNDPFNFPFNHNHLHNHLJLJLJLJLLJLJLJLHNHLHNHLFNFNDNFNDNBPDNBNBP@PBN@P?J@L?J?LAN?PANCPANCPCNCNENENENGJEc@eEQsCC_A"
  ],
- "Ouaga 2000 > La Terra Cotta": [
-  0.9,
-  "}objAnodHJ?L@P??M?]?GCoFA_G?M?cA?_FAuB?oFO?mCAA{AAICEgCiD"
+ "Martyrs' Monument > La Terra Cotta": [
+  1.9,
+  "{pcjAtodHB~@PrCb@dEBALGNGHGJGJGJGHIHGJIHIHIJMLOJMJOHQHOHQHOFQDQFSDQDQBQBS@QBQ@S?QdD?hDBV?V?fAAnG?F?H?B?P??]?GCoFA_G?M?cA?_FAuB?oFO?mCAA{AAICEgCiD"
  ],
  "La Terra Cotta > La Belle Étoile": [
   9.4,

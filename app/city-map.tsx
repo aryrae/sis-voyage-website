@@ -9,7 +9,7 @@ import { ROADS } from "./city-roads";
 import { cityStyle, setLight, type Light } from "./city-style";
 import { WA, type Lang } from "./content";
 import { PHOTOS } from "./photo";
-import { pages } from "./routes";
+import { Logo, siteOf } from "./logo";
 
 const YT = "https://www.youtube.com/watch?v=";
 const FB = "https://www.facebook.com/";
@@ -34,6 +34,12 @@ const GROUPS: Group[] = [
     { at: [-1.52701, 12.36197], url: YT + "X1_palPE8H4", photo: "cathedrale", en: ["Ouagadougou Cathedral", "A large earth-brick church from the 1930s, with two uneven towers."], fr: ["Cathédrale de Ouagadougou", "Une grande église en briques de terre des années 1930, aux deux tours inégales."] },
     { at: [-1.52874, 12.35788], url: YT + "daoXv1dpQEA", cover: COMMONS + "BF-Ouaga-Entr%C3%A9e_du_Palais_du_Mogho_Naaba_(Roi)_(cropped).jpg", credit: { author: "WILLAV-FR", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "BF-Ouaga-Entr%C3%A9e_du_Palais_du_Mogho_Naaba_(Roi)_(cropped).jpg" }, en: ["Palace of the Moro-Naba", "The Mossi king's palace, with a short ritual early on Friday morning."], fr: ["Palais du Moro-Naba", "Le palais du roi des Mossi, avec un court rituel tôt le vendredi matin."] },
     { at: [-1.52753, 12.36853], photo: "cineastes", en: ["Filmmakers' monument", "On its roundabout in the city centre, for Africa's film capital."], fr: ["Place des Cinéastes", "Le monument au centre-ville, dans la capitale du cinéma africain."] },
+    { at: [-1.50262, 12.31219], url: YT + "1O-1Te4Ia2M", cover: COMMONS + "DSC_0597-3.jpg", credit: { author: "The black photographer", license: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/", page: "DSC_0597-3.jpg" }, en: ["Martyrs' Monument", "The great tower of Ouaga 2000, officially the Monument to the National Heroes. Renovation started in August 2025: we check whether you can go inside."], fr: ["Monument des Martyrs", "La grande tour de Ouaga 2000, officiellement Monument des Héros nationaux. Des travaux ont commencé en août 2025 : nous vérifions si l'intérieur se visite."] },
+    { at: [-1.52949, 12.36975], cover: COMMONS + "Place_de_la_nation_Ouagadougou.jpg", credit: { author: "IdealCom", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Place_de_la_nation_Ouagadougou.jpg" }, en: ["Place de la Nation", "The square of the great rallies, with its flame of the Revolution."], fr: ["Place de la Nation", "La place des grands rassemblements, avec son flambeau de la Révolution."] },
+    { at: [-1.51963, 12.3714], url: YT + "UU8ChPsBW4Y", cover: COMMONS + "Rond-Point_Nations_Unies_de_Ouagadougou_au_Burkina_Faso_01.jpg", credit: { author: "Barke11", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Rond-Point_Nations_Unies_de_Ouagadougou_au_Burkina_Faso_01.jpg" }, en: ["United Nations roundabout", "The globe in the middle of the city centre traffic, lit up at night."], fr: ["Rond-point des Nations Unies", "Le globe au milieu de la circulation du centre-ville, éclairé la nuit."] },
+    { at: [-1.52139, 12.36622], cover: COMMONS + "Ouaga_grande_mosquee.jpg", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Ouaga_grande_mosquee.jpg" }, en: ["Grand Mosque", "Its tall minarets rise above the streets near the central market."], fr: ["Grande Mosquée", "Ses hauts minarets dominent les rues, près du grand marché."] },
+    { at: [-1.5236, 12.37219], cover: COMMONS + "Ouagadougou_Maison_du_peuple.jpg", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Ouagadougou_Maison_du_peuple.jpg" }, en: ["Maison du Peuple", "A 1965 theatre by René Faublée, inspired by village architecture. Seen from outside."], fr: ["Maison du Peuple", "Un théâtre de 1965 dessiné par René Faublée, inspiré de l'architecture des villages. À voir de l'extérieur."] },
+    { at: [-1.51675, 12.37356], url: TT + "lamine_ot/video/7644308868750757127", cover: "https://i.ytimg.com/vi/I5Rg9cBu5T4/mq2.jpg", page: YT + "I5Rg9cBu5T4", en: ["Music Museum", "Drums, balafons and koras: over 300 traditional instruments."], fr: ["Musée de la Musique", "Tambours, balafons et koras : plus de 300 instruments traditionnels."] },
     { at: [-1.53568, 12.36429], photo: "fespaco", en: ["FESPACO", "The home of the film festival. Next edition: 20 to 27 March 2027."], fr: ["FESPACO", "La maison du festival de cinéma. Prochaine édition : du 20 au 27 mars 2027."] },
   ] },
   { color: "#c4177c", short: { en: "Shopping", fr: "Achats" }, en: "Markets and shopping", fr: "Marchés et boutiques", places: [
@@ -77,9 +83,16 @@ const GROUPS: Group[] = [
     { at: [-1.49535, 12.3681], price: [24000, 35000], en: ["AG Hotel", "In the 1200 Logements district, east of the centre."], fr: ["AG Hotel", "Dans le quartier des 1200 Logements, à l'est du centre."] },
     { at: [-1.3694, 12.43251], url: TT + "riim.palace.gampela/video/7713514453353975041", en: ["RiiM Palace, Gampéla", "East of the city: pool, garden, restaurant and a resident tortoise."], fr: ["RiiM Palace, Gampéla", "À l'est de la ville : piscine, jardin, restaurant et une tortue à demeure."] },
   ] },
+  // Outings people show most on TikTok, found again on Google Maps, 25 December 2026.
+  { color: "#8a5a2b", short: { en: "Outings", fr: "Sorties" }, en: "Outings", fr: "Sorties", places: [
+    { at: [-1.50955, 12.1654], url: YT + "izfISye-RAQ", cover: "3", page: TT + "clubchahifad", en: ["Club Chahifad", "A large pool with palm trees and islands, south of the city."], fr: ["Club Chahifad", "Une grande piscine avec palmiers et îlots, au sud de la ville."] },
+    { at: [-1.59169, 12.26906], url: TT + "adiaexplores/video/7331083810248936710", en: ["Le Paradisier", "Restaurant in a green garden, on the Komsilga road."], fr: ["Le Paradisier", "Un restaurant dans un jardin verdoyant, sur la route de Komsilga."] },
+    { at: [-1.47808, 12.33891], url: YT + "oDvM3kO1Ldo", cover: "3", page: TT + "ld.lobis/video/7629270396985937174", en: ["Espace Komi", "A former rubbish dump in Karpala, turned into a garden of rocks and sculpted animals."], fr: ["Espace Komi", "Un ancien dépotoir de Karpala, devenu un jardin de rochers et d'animaux sculptés."] },
+    { at: [-1.65219, 12.31438], url: TT + "kambs.land.officiel/video/7695732787017469204", en: ["Kambs Land", "Pool, games and food under the trees, west of the city."], fr: ["Kambs Land", "Piscine, jeux et repas sous les arbres, à l'ouest de la ville."] },
+  ] },
   { color: "#1c8548", short: { en: "City", fr: "Ville" }, en: "Around the city", fr: "Dans la ville", places: [
     { at: [-1.49214, 12.39702], url: YT + "MaJiZc2-s58", cover: "maxres1", en: ["Bangr-Weoogo park", "The city's forest. Renovation work started in August 2026."], fr: ["Parc Bangr-Weoogo", "La forêt de la ville. Des travaux ont commencé en août 2026."] },
-    { at: [-1.50286, 12.30607], url: YT + "1O-1Te4Ia2M", cover: "maxres1", en: ["Ouaga 2000", "Wide avenues, cafés and restaurants on the south side."], fr: ["Ouaga 2000", "Grandes avenues, cafés et restaurants, au sud de la ville."] },
+    { at: [-1.5562, 12.3865], photo: "echangeur", en: ["Northern interchange", "The city's great crossroads. In December 2026 it took the name of Princess Nabi Poaka Pabré."], fr: ["Échangeur du Nord", "Le grand carrefour de la ville. En décembre 2026, il a pris le nom de la princesse Nabi Poaka Pabré."] },
     { at: [-1.51396, 12.3551], url: YT + "YcdpgD0omZY", cover: "oar3", en: ["Airport", "Where our team waits for you."], fr: ["Aéroport", "Là où notre équipe vous attend."] },
   ] },
 ];
@@ -97,14 +110,14 @@ const DAY: { light: Light; place: number; from?: number }[] = [
   { light: "midday", place: at("Rood Woko"), from: 12 },
   { light: "midday", place: at("Village artisanal"), from: 43 },
   { light: "sunset", place: at("Filmmakers' monument") },
-  { light: "sunset", place: at("Ouaga 2000") },
+  { light: "sunset", place: at("Martyrs' Monument") },
   { light: "night", place: at("La Terra Cotta") },
   { light: "night", place: at("La Belle Étoile") },
   { light: "night", place: at("The Mask") },
 ];
 const PARTS: Light[] = ["morning", "midday", "sunset", "night"];
 /** Time of day for each group while people explore by themselves. */
-const GROUP_LIGHT: Light[] = ["midday", "midday", "sunset", "night", "midday", "midday"];
+const GROUP_LIGHT: Light[] = ["midday", "midday", "sunset", "night", "midday", "midday", "midday"];
 const HOTELS = GROUPS.findIndex((g) => g.en === "Hotels");
 const FOOD = GROUPS.findIndex((g) => g.en === "Restaurants");
 const NIGHTS = GROUPS.findIndex((g) => g.short.en === "Nights");
@@ -123,8 +136,8 @@ const price = (p: Place, lang: Lang) => !p.price ? null : p.price[1] ? `${fcfa(p
 const stay = (p: Place) => (isVideo(p) ? 17000 : p.photo ? 10000 : 8500);
 
 const T = {
-  en: { map: "Map of Ouagadougou", title: "A day in Ouagadougou", intro: "Morning at the Sankara memorial, midday at the market, the clubs after dark. See the city in two minutes.", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", tiktok: "Watch on TikTok", all: "All", every: "Show all", tick: "Show on the map:", city: "Whole city", close: "Close", failed: "The map can't load here. The list of places still works.", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", wheel: (key: string) => `Hold ${key} and scroll to zoom the map`, zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
-  fr: { map: "Carte de Ouagadougou", title: "Une journée à\u00a0Ouagadougou", intro: "Le matin au mémorial Sankara, midi au marché, les boîtes de nuit le soir. La ville en deux minutes.", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", tiktok: "Voir sur TikTok", all: "Tout", every: "Tout afficher", tick: "Montrer sur la carte :", city: "Toute la ville", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", wheel: (key: string) => `Maintenez ${key} et faites défiler pour zoomer`, zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
+  en: { map: "Map of Ouagadougou", title: "A day in Ouagadougou", intro: "Morning at the Sankara memorial, midday at the market, the clubs after dark. See the city in two minutes.", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", tiktok: "Watch on TikTok", all: "All", every: "Show all", tick: "Show on the map:", city: "Whole city", below: "More below", close: "Close", failed: "The map can't load here. The list of places still works.", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
+  fr: { map: "Carte de Ouagadougou", title: "Une journée à\u00a0Ouagadougou", intro: "Le matin au mémorial Sankara, midi au marché, les boîtes de nuit le soir. La ville en deux minutes.", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", tiktok: "Voir sur TikTok", all: "Tout", every: "Tout afficher", tick: "Montrer sur la carte :", city: "Toute la ville", below: "La suite en bas", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
 };
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -259,8 +272,10 @@ function Media({ place, lang, auto, from, onWatch }: { place: Place; lang: Lang;
 
 type Mode = "intro" | "day" | "end" | "explore";
 
-/** `within`: inside another page. It opens on the restaurants, with the list, and the wheel keeps scrolling the page. */
-export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean }) {
+/** Opens the map on the restaurants, from a button further down the page. */
+export const FOOD_EVENT = "city:food";
+
+export function CityMap({ lang }: { lang: Lang }) {
   const t = T[lang];
   const root = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -268,11 +283,11 @@ export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean
   const map = useRef<LibreMap | null>(null);
   const pins = useRef<HTMLButtonElement[]>([]);
   const drawing = useRef(0);
-  const [mode, setMode] = useState<Mode>(within ? "explore" : "intro");
+  const [mode, setMode] = useState<Mode>("intro");
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [picked, setPicked] = useState<number | null>(null);
-  const [group, setGroup] = useState<number | null>(within ? FOOD : null);
+  const [group, setGroup] = useState<number | null>(null);
   const [chosen, setChosen] = useState<number[]>([]); // ticked in the list: the map then shows only these
   const [trip, setTrip] = useState(0); // 1: the whole drive from the airport; 0: the place itself
   const [ready, setReady] = useState(false);
@@ -290,8 +305,8 @@ export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean
         const m = new lib.Map({
           container: box.current, style: cityStyle(still() ? 0 : 2600), attributionControl: false, minZoom: 2, maxZoom: 18, maxPitch: 70,
           ...(still() ? { bounds: CITY, fitBoundsOptions: { padding: 40 } } : { center: [-1.52, 12.35] as Point, zoom: 3.4 }),
-          cooperativeGestures: within || window.matchMedia("(pointer: coarse)").matches, // phones: one finger scrolls the page, two move the map
-          locale: { "CooperativeGesturesHandler.MobileHelpText": t.touch, "CooperativeGesturesHandler.WindowsHelpText": t.wheel("Ctrl"), "CooperativeGesturesHandler.MacHelpText": t.wheel("⌘"), "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut, "Map.Title": t.map },
+          cooperativeGestures: window.matchMedia("(pointer: coarse)").matches, // phones: one finger scrolls the page, two move the map
+          locale: { "CooperativeGesturesHandler.MobileHelpText": t.touch, "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut, "Map.Title": t.map },
         });
         map.current = m;
         m.addControl(new lib.AttributionControl({ compact: true }), "top-left");
@@ -333,14 +348,21 @@ export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean
         m.once("load", () => {
           if (gone) return;
           setReady(true);
-          if (!still() && !within) m.flyTo({ center: [-1.512, 12.352], zoom: wide() ? 12.9 : 11.9, pitch: 58, bearing: -24, padding: wide() ? { left: 420 } : { bottom: 260 }, duration: 6500, curve: 1.2 });
+          if (!still()) m.flyTo({ center: [-1.512, 12.352], zoom: wide() ? 12.9 : 11.9, pitch: 58, bearing: -24, padding: wide() ? { left: 420 } : { bottom: 260 }, duration: 6500, curve: 1.2 });
         });
       } catch { if (!gone) setFailed(true); }
     })();
     return () => { gone = true; cancelAnimationFrame(drawing.current); map.current?.remove(); map.current = null; pins.current = []; setReady(false); };
-  }, [lang, t, within]);
+  }, [lang, t]);
 
   useEffect(() => { if (ready && map.current) setLight(map.current, light); }, [light, ready]);
+  // The wheel zooms only once someone explores the map; before that it scrolls the page.
+  useEffect(() => { const wheel = map.current?.scrollZoom; if (mode === "explore") wheel?.enable(); else wheel?.disable(); }, [mode, ready]);
+  useEffect(() => {
+    const food = () => { setPicked(null); setChosen([]); setGroup(FOOD); setMode("explore"); root.current?.scrollIntoView({ behavior: still() ? "auto" : "smooth" }); };
+    window.addEventListener(FOOD_EVENT, food);
+    return () => window.removeEventListener(FOOD_EVENT, food);
+  }, []);
 
   // Which places show: none at first, the stops during the day, one group or all while exploring.
   useEffect(() => {
@@ -427,10 +449,10 @@ export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean
   const place = open === null ? null : PLACES[open];
   const photo = place?.photo && PHOTOS[place.photo];
   const distance = mode === "explore" && place && place !== AIRPORT ? road(AIRPORT, place)?.[0].toLocaleString(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : null;
-  const site = (url: string) => `${t.see} ${url.startsWith(YT) ? "YouTube" : url.startsWith(FB) ? "Facebook" : url.startsWith(TT) ? "TikTok" : "Instagram"}`;
+  const site = (url: string) => <><Logo url={url} />{t.see} {siteOf(url)}</>;
 
   return (
-    <section ref={root} id={within ? undefined : "map"} className="city" data-mode={mode} data-light={light}>
+    <section ref={root} id="map" className="city" data-mode={mode} data-light={light}>
       <div ref={box} className="city-canvas" />
       {failed && <p role="status" className="city-card p-5">{t.failed}</p>}
 
@@ -517,10 +539,11 @@ export function CityMap({ lang, within = false }: { lang: Lang; within?: boolean
       {mode === "explore" && (
         <div className="city-panel">
           <div className="city-head">
-            <h2>{pages[lang].map.h1}</h2>
+            <h2>{t.map}</h2>
             <div className="city-acts">
               <button data-first type="button" className="btn btn-millet" onClick={begin}>{t.start}</button>
               {chosen.length ? <button type="button" className="plain" onClick={every}>{t.every}</button> : <button type="button" className="plain" onClick={() => filter(null)}>{t.city}</button>}
+              <a className="plain inline-flex items-center" href="#more">{t.below}</a>
             </div>
             <div className="city-tabs" role="group" aria-label={t.map}>
               <button type="button" aria-pressed={group === null} onClick={() => filter(null)}>{t.all}</button>

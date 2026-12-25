@@ -15,10 +15,10 @@ import { NAME, pages, path, type PageId } from "./routes";
 
 const isUS = (s: string) => /\b(usa?|u\.s\.a?\.?|united states|american?|états[- ]unis|etats[- ]unis|américaine?)\b/i.test(s);
 
-/** The map library loads only on the map page. */
+/** The map library loads only on the Ouagadougou page. */
 const CityMap = dynamic(() => import("./city-map").then((m) => m.CityMap));
 
-const NAV = ["ouaga", "map", "trips", "fespaco", "invest", "visa"] as const;
+const NAV = ["ouaga", "trips", "fespaco", "invest", "visa"] as const;
 /** Copy of the private page: people choose here, never on the public pages. */
 const CHOOSE = {
   en: { lead: "Watch the videos, press + on what you like, then send us your list. We come back to you with a plan and a price.", title: "Send us your list", needName: "Please add your name.", empty: "Press + on the places you like, and they appear here.", list: "My list of places", about: "About" },
@@ -32,7 +32,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
   const [error, setError] = useState(false);
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
-  const lead = { home: "", ouaga: c.ouaga.lead, map: "", trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead, choose: CHOOSE[lang].lead }[page];
+  const lead = { home: "", ouaga: c.ouaga.lead, trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead, choose: CHOOSE[lang].lead }[page];
   const choosing = page === "choose";
   const k = CHOOSE[lang];
 
@@ -86,7 +86,6 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <Evening lang={lang} />
         <Clips lang={lang} />
     </>,
-    map: <CityMap lang={lang} />,
     trips: <>
         <section id="places" className="wrap sec">
           <h2>{c.places.near}</h2>
@@ -208,10 +207,11 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
       </header>
 
       <main id="top">
-        {page !== "home" && page !== "map" && (
-          <section style={{ background: "var(--laterite)", color: "#fff" }}>
+        {page === "ouaga" && <CityMap lang={lang} />}
+        {page !== "home" && (
+          <section id="more" style={{ background: "var(--laterite)", color: "#fff" }}>
             <div className="wrap page-head">
-              <h1 className="page-h1">{pages[lang][page].h1}</h1>
+              {page === "ouaga" ? <h2 className="page-h1">{pages[lang][page].h1}</h2> : <h1 className="page-h1">{pages[lang][page].h1}</h1>}
               <p className="lead text-lg sm:text-xl mt-5">{lead}</p>
             </div>
             <Band id="b1" />

@@ -1,6 +1,4 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
 import type { Lang } from "./content";
 import { Photo } from "./photo";
 
@@ -86,27 +84,17 @@ export const VENUES: Record<Lang, Copy> = {
   },
 };
 
-/** The map library loads only when the map comes near the screen. */
-const CityMap = dynamic(() => import("./city-map").then((m) => m.CityMap));
-
 export function Evening({ lang }: { lang: Lang }) {
   const t = VENUES[lang];
-  const spot = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); watch.disconnect(); } }, { rootMargin: "600px" });
-    if (spot.current) watch.observe(spot.current);
-    return () => watch.disconnect();
-  }, []);
   return (
     <section id="evening" style={{ background: "var(--black)", color: "#fff" }}>
-      <div className="wrap sec">
-        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
-          <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p><p className="mt-4">{t.note}</p></div>
-          <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
+      <div className="wrap sec grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
+        <div>
+          <h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p><p className="mt-4">{t.note}</p>
+          <button type="button" className="btn btn-millet mt-8" onClick={() => window.dispatchEvent(new Event("city:food"))}>{lang === "fr" ? "Les voir sur la carte" : "See them on the map"}</button>
         </div>
+        <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
       </div>
-      <div ref={spot} className="city-spot">{near && <CityMap lang={lang} within />}</div>
     </section>
   );
 }

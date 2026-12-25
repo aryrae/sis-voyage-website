@@ -217,4 +217,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
   .city-day { flex-direction:column; align-items:stretch; gap:4px; padding:12px 20px 8px; } .city-parts { gap:10px; } .city-parts button { min-height:44px; font-size:.85rem; overflow:hidden; text-overflow:ellipsis; } .city-bars { margin-bottom:6px; } .city-keys { justify-content:space-between; gap:10px; } .city-keys .btn { min-width:92px; min-height:44px; padding:8px 14px; } .city-leave { margin-left:0; }
 }
 @media (prefers-reduced-motion:reduce) { .city-bars i[data-state="now"] b,.city-intro,.city-end { animation:none !important; } .city-card,.pin[aria-pressed="true"]::after { animation:none; } .pin,.city-row { transition:none; } }
-.city-spot { min-height:max(560px,calc(100svh - 123px)); background:#bfe3f4; } @media (min-width:80rem) { .city-spot { min-height:max(560px,calc(100svh - 72px)); } }
+
+.logo { flex:none; width:20px; height:20px; margin-right:9px; }
+.city img[src*="Rond-Point_Nations"] { object-position:50% 34%; } .city img[src*="Ouaga_grande_mosquee"] { object-position:50% 22%; } .city img[src*="I5Rg9cBu5T4"] { object-view-box:inset(0 24%); }
+#more { scroll-margin-top:72px; }
