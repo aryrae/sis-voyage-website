@@ -1,9 +1,12 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import type { Lang } from "./content";
 import { Photo } from "./photo";
 
 type Page = [site: string, url: string];
 export type Venue = { name: string; area: string; text: string; pages?: Page[] };
-type Copy = { title: string; lead: string; groups: { name: string; items: Venue[] }[]; note: string; see: string };
+type Copy = { title: string; lead: string; groups: { name: string; items: Venue[] }[]; note: string };
 
 /** Each venue's own pages, so visitors see its photos and what is on. */
 const FB = "https://www.facebook.com/";
@@ -51,7 +54,6 @@ export const VENUES: Record<Lang, Copy> = {
       ] },
     ],
     note: "Places open, close and change programme. We confirm each one before your evening.",
-    see: "Photos on",
   },
   fr: {
     title: "Restaurants, bars et musique live",
@@ -81,38 +83,30 @@ export const VENUES: Record<Lang, Copy> = {
       ] },
     ],
     note: "Des lieux ouvrent, ferment et changent de programme. Nous confirmons chacun d'eux avant votre soirée.",
-    see: "Photos sur",
   },
 };
 
+/** The map library loads only when the map comes near the screen. */
+const CityMap = dynamic(() => import("./city-map").then((m) => m.CityMap));
+
 export function Evening({ lang }: { lang: Lang }) {
   const t = VENUES[lang];
+  const spot = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); watch.disconnect(); } }, { rootMargin: "600px" });
+    if (spot.current) watch.observe(spot.current);
+    return () => watch.disconnect();
+  }, []);
   return (
     <section id="evening" style={{ background: "var(--black)", color: "#fff" }}>
       <div className="wrap sec">
         <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8 items-center">
-          <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p></div>
+          <div><h2>{t.title}</h2><p className="lead text-lg mt-4">{t.lead}</p><p className="mt-4">{t.note}</p></div>
           <Photo id="poulet" lang={lang} ratio="16 / 9" sizes="(min-width: 1024px) 530px, 100vw" dark />
         </div>
-        <div className="grid md:grid-cols-3 gap-x-10 gap-y-10 mt-10">
-          {t.groups.map((g) => (
-            <div key={g.name}>
-              <h3 className="text-2xl pb-3" style={{ color: "var(--millet)", borderBottom: "1px solid var(--millet)" }}>{g.name}</h3>
-              <dl className="mt-5 space-y-5">
-                {g.items.map((p) => (
-                  <div key={p.name}>
-                    <dt className="font-bold text-lg">{p.name}</dt>
-                    <dd>{p.area && <span className="block text-sm" style={{ color: "var(--millet)" }}>{p.area}</span>}{p.text}
-                      {p.pages && <span className="block">{t.see}{p.pages.map(([site, url]) => <a key={site} className="inline-block py-2 ml-2 font-bold underline underline-offset-4" style={{ color: "var(--millet)" }} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}, ${site}`}>{site}</a>)}</span>}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </div>
-        <p className="lead mt-10">{t.note}</p>
       </div>
+      <div ref={spot} className="city-spot">{near && <CityMap lang={lang} within />}</div>
     </section>
   );
 }

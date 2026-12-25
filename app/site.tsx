@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { CHECKED, WA, WA_LABEL, copy, type Lang } from "./content";
+import { CHECKED, WA, WA_BF, WA_BF_LABEL, WA_LABEL, copy, type Lang } from "./content";
 import { Band } from "./band";
 import { Clips } from "./clips";
 import { Evening } from "./evening";
@@ -261,7 +261,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <Band id="b2" />
         <div className="wrap py-14 flex flex-wrap gap-x-10 gap-y-3 justify-between">
           <div><p className="brand">{NAME}</p><p className="mt-2">{c.footer}</p></div>
-          <div><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp {WA_LABEL}</a></div>
+          <div>{[[WA, WA_LABEL], [WA_BF, WA_BF_LABEL]].map(([number, label]) => <p key={number}><a className="inline-block py-2" href={`https://wa.me/${number}`} target="_blank" rel="noopener noreferrer">WhatsApp {label}</a></p>)}</div>
         </div>
       </footer>
     </>

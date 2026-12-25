@@ -1,6 +1,9 @@
 export type Lang = "en" | "fr";
 export const WA = "15125768597";
 export const WA_LABEL = "+1 512 576 8597";
+/** The Ouagadougou number, shown beside the first one in the footer. Forms and buttons write to WA. */
+export const WA_BF = "22605040096";
+export const WA_BF_LABEL = "+226 05 04 00 96";
 export const CHECKED = { en: "22 December 2026", fr: "22 décembre 2026" };
 
 type Place = { name: string; text: string; /** A clip on its owner's page. */ clip?: string };
