@@ -149,10 +149,15 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 .city-tabs button { min-height:44px; padding:0; font:inherit; font-size:.95rem; color:var(--muted); background:none; border:0; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap; }
 .city-tabs button:hover { color:var(--black); } .city-tabs button[aria-pressed="true"] { color:var(--black); border-bottom-color:var(--c,var(--black)); font-weight:650; }
 .city-list { position:relative; flex:1; min-height:0; overflow-y:auto; padding:8px 24px 20px; scrollbar-width:thin; scrollbar-color:rgba(0,0,0,.25) transparent; }
-.city-row { width:100%; min-height:44px; padding:8px 0; font:inherit; font-weight:550; color:var(--black); text-align:left; background:none; border:0; cursor:pointer; transition:translate .25s ease-out,color .2s ease-out; }
+.city-row { flex:1; width:100%; min-height:44px; padding:8px 0; font:inherit; font-weight:550; color:var(--black); text-align:left; background:none; border:0; cursor:pointer; transition:translate .25s ease-out,color .2s ease-out; }
 .city-row:hover { color:var(--laterite); translate:6px 0; } .city-row[aria-pressed="true"] { color:var(--laterite); font-weight:700; translate:6px 0; }
 @media (min-width:64rem) { .city-tabs { flex-wrap:wrap; gap:0 18px; } .city-tabs button,.city-tabs button[aria-pressed="true"] { min-height:40px; font-weight:550; } }
 .city-tint::before { content:""; display:inline-block; width:9px; height:9px; margin:0 8px 1px 2px; rotate:45deg; background:var(--c); }
+.city-list li:has(.city-tick) { display:flex; align-items:center; } .city-every { display:none; }
+.city-tick { flex:none; display:grid; place-items:center; width:44px; height:44px; margin-left:-12px; padding:0; background:none; border:0; cursor:pointer; }
+.city-tick::before { content:""; width:20px; height:20px; border:2px solid var(--c); background:#fff center/14px no-repeat; transition:background-color .15s ease-out; }
+.city-tick:hover::before { background-color:color-mix(in srgb,var(--c) 22%,#fff); }
+.city-tick[aria-checked="true"]::before { background-color:var(--c); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6'%3E%3Cpath d='M2.5 8.5 6.5 12.5 13.5 4'/%3E%3C/svg%3E"); }
 .city-more { padding-top:14px; } .city-more a { font-weight:650; text-underline-offset:4px; }
 
 .city-card { position:absolute; z-index:4; left:20px; bottom:20px; width:400px; background:rgba(255,255,255,.92); backdrop-filter:blur(18px); box-shadow:0 18px 50px rgba(80,40,15,.28); animation:card .5s cubic-bezier(.2,.8,.2,1) both; }
@@ -202,6 +207,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
   .city-tabs { margin-top:4px; }
   .city-list { flex:none; display:flex; gap:26px; overflow:auto hidden; padding:4px 20px 8px; scrollbar-width:none; } .city-row { width:auto; min-height:48px; white-space:nowrap; } .city-row:hover,.city-row[aria-pressed="true"] { translate:none; } .city-more { padding:12px 0; white-space:nowrap; }
   .city-card,.city[data-mode="day"] .city-card { left:12px; right:12px; top:auto; bottom:174px; translate:none; width:auto; max-width:480px; } .city[data-mode="day"] .city-card { bottom:146px; }
+  .city-every { display:block; } .city-every button { min-height:48px; padding:0; font:inherit; font-weight:650; white-space:nowrap; text-decoration:underline; text-underline-offset:4px; background:none; border:0; cursor:pointer; } .city-list li { flex:none; }
   .city-thumb,.city-hotel small,.city-more .city-credit { display:none; } .city-rate { margin-top:4px; } .city-rate .city-stars { font-size:1rem; } .city-rate strong { font-size:1rem; } .city-card[data-hotel="true"] .city-text > .plain { display:none; } .city-card .city-km { margin-top:0; }
   .city-card[data-trip="true"] :is(.city-media,.city-rate,.city-room,.city-credit,[role="status"] p,.city-text > .plain) { display:none; } .city-card[data-hotel="true"] .city-room { min-height:44px; margin:8px 0; padding:8px 16px; font-size:.95rem; } .city-card[data-hotel="true"] .city-watch { padding:10px; font-size:.9rem; } .city-card[data-hotel="true"] div.city-media { aspect-ratio:3; }
   .city-text { padding:12px 16px 8px; } .city-card h2,.city[data-mode="day"] .city-card h2 { font-size:1.25rem; } .city-card p { margin-top:4px; font-size:.95rem; line-height:1.4; } .city-km strong { font-size:1.15rem; } .city-card .city-credit { margin:2px 0 4px; font-size:.75rem; }

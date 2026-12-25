@@ -119,8 +119,8 @@ const price = (p: Place, lang: Lang) => !p.price ? null : p.price[1] ? `${fcfa(p
 const stay = (p: Place) => (isVideo(p) ? 17000 : p.photo ? 10000 : 8500);
 
 const T = {
-  en: { map: "Map of Ouagadougou", title: "A day in Ouagadougou", intro: "Morning at the Sankara memorial, midday at the market, the clubs after dark. See the city in two minutes.", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", all: "All", city: "Whole city", close: "Close", failed: "The map can't load here. The list of places still works.", more: "More restaurants, bars and live music", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
-  fr: { map: "Carte de Ouagadougou", title: "Une journée à\u00a0Ouagadougou", intro: "Le matin au mémorial Sankara, midi au marché, les boîtes de nuit le soir. La ville en deux minutes.", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", all: "Tout", city: "Toute la ville", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", more: "Plus de restaurants, de bars et de musique live", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
+  en: { map: "Map of Ouagadougou", title: "A day in Ouagadougou", intro: "Morning at the Sankara memorial, midday at the market, the clubs after dark. See the city in two minutes.", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", all: "All", every: "Show all", tick: "Show on the map:", city: "Whole city", close: "Close", failed: "The map can't load here. The list of places still works.", more: "More restaurants, bars and live music", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
+  fr: { map: "Carte de Ouagadougou", title: "Une journée à\u00a0Ouagadougou", intro: "Le matin au mémorial Sankara, midi au marché, les boîtes de nuit le soir. La ville en deux minutes.", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", all: "Tout", every: "Tout afficher", tick: "Montrer sur la carte :", city: "Toute la ville", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", more: "Plus de restaurants, de bars et de musique live", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
 };
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -249,6 +249,7 @@ export function CityMap({ lang }: { lang: Lang }) {
   const [playing, setPlaying] = useState(true);
   const [picked, setPicked] = useState<number | null>(null);
   const [group, setGroup] = useState<number | null>(null);
+  const [chosen, setChosen] = useState<number[]>([]); // ticked in the list: the map then shows only these
   const [trip, setTrip] = useState(0); // 1: the whole drive from the airport; 0: the place itself
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -320,13 +321,13 @@ export function CityMap({ lang }: { lang: Lang }) {
   // Which places show: none at first, the stops during the day, one group or all while exploring.
   useEffect(() => {
     pins.current.forEach((el, i) => {
-      el.hidden = mode === "intro" || mode === "end" || (mode === "day" ? !DAY.some((d) => d.place === i) : group !== null && !inGroup(i, group));
+      el.hidden = mode === "intro" || mode === "end" || (mode === "day" ? !DAY.some((d) => d.place === i) : chosen.length ? !chosen.includes(i) && i !== open : group !== null && !inGroup(i, group));
       el.setAttribute("aria-pressed", String(i === open));
     });
     if (map.current) placeNames(map.current, pins.current);
     const row = list.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.parentElement;
     if (row && list.current) list.current.scrollTo({ left: row.offsetLeft - 20, top: row.offsetTop - 120, behavior: still() ? "auto" : "smooth" });
-  }, [mode, group, open, ready]);
+  }, [mode, group, chosen, open, ready]);
 
   // Fly to the place and draw the way there: from the stop before during the day, from the airport while exploring.
   useEffect(() => {
@@ -379,10 +380,10 @@ export function CityMap({ lang }: { lang: Lang }) {
   const seen = useRef<Mode>("intro");
   useEffect(() => { if (seen.current !== mode) { seen.current = mode; root.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true }); } }, [mode]);
 
-  const whole = useCallback((g: number | null) => {
+  const whole = useCallback((g: number | null, only: number[] = []) => {
     const m = map.current;
     if (!m) return;
-    const all = g === null ? CITY.flat() : GROUPS[g].places.filter((p) => p.at[0] < -1.4).flatMap((p) => p.at);
+    const all = only.length ? only.flatMap((i) => PLACES[i].at) : g === null ? CITY.flat() : GROUPS[g].places.filter((p) => p.at[0] < -1.4).flatMap((p) => p.at);
     const xs = all.filter((_, i) => i % 2 === 0), ys = all.filter((_, i) => i % 2 === 1);
     // The map adds its current padding to the one we ask for, so ask only for the difference.
     const want = room(), now = m.getPadding();
@@ -390,11 +391,13 @@ export function CityMap({ lang }: { lang: Lang }) {
     m.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding, pitch: 48, bearing: -14, maxZoom: 14, duration: still() ? 0 : 2200 });
   }, []);
   // The whole city, or a whole group, whenever no place is chosen.
-  useEffect(() => { if (ready && ((mode === "explore" && picked === null) || mode === "end")) whole(mode === "end" ? null : group); }, [mode, picked, group, ready, whole]);
+  useEffect(() => { if (ready && ((mode === "explore" && picked === null) || mode === "end")) whole(mode === "end" ? null : group, mode === "end" ? [] : chosen); }, [mode, picked, group, chosen, ready, whole]);
 
   const begin = () => { setStep(0); setPlaying(true); setMode("day"); };
   const explore = () => { setPicked(null); setGroup(null); setMode("explore"); };
-  const filter = (g: number | null) => { setPicked(null); setGroup(g); if (g === group && picked === null) whole(g); };
+  const filter = (g: number | null) => { setPicked(null); setGroup(g); if (g === group && picked === null) whole(g, chosen); };
+  const tick = (i: number) => { setPicked(null); setChosen(chosen.includes(i) ? chosen.filter((c) => c !== i) : [...chosen, i]); };
+  const every = () => { setPicked(null); setChosen([]); };
   const go = (n: number) => { if (n >= DAY.length) setMode("end"); else setStep(Math.max(0, n)); };
 
   const place = open === null ? null : PLACES[open];
@@ -493,7 +496,7 @@ export function CityMap({ lang }: { lang: Lang }) {
             <h2>{pages[lang].map.h1}</h2>
             <div className="city-acts">
               <button data-first type="button" className="btn btn-millet" onClick={begin}>{t.start}</button>
-              <button type="button" className="plain" onClick={() => filter(null)}>{t.city}</button>
+              {chosen.length ? <button type="button" className="plain" onClick={every}>{t.every}</button> : <button type="button" className="plain" onClick={() => filter(null)}>{t.city}</button>}
             </div>
             <div className="city-tabs" role="group" aria-label={t.map}>
               <button type="button" aria-pressed={group === null} onClick={() => filter(null)}>{t.all}</button>
@@ -501,8 +504,9 @@ export function CityMap({ lang }: { lang: Lang }) {
             </div>
           </div>
           <ul ref={list} className="city-list">
+            {chosen.length > 0 && <li className="city-every"><button type="button" onClick={every}>{t.every}</button></li>}
             {PLACES.map((p, i) => (group === null || inGroup(i, group)) && (
-              <li key={p.en[0]}><button type="button" className={`city-row${group === null ? " city-tint" : ""}`} style={tint(GROUP_OF[i])} aria-pressed={i === open} onClick={() => setPicked(i)}>
+              <li key={p.en[0]} style={tint(GROUP_OF[i])}><button type="button" role="checkbox" className="city-tick" aria-checked={chosen.includes(i)} aria-label={`${t.tick} ${p[lang][0]}`} onClick={() => tick(i)} /><button type="button" className="city-row" aria-pressed={i === open} onClick={() => setPicked(i)}>
                 {group === HOTELS || group === NIGHTS || group === FOOD ? (
                   <span className="city-hotel">
                     <span className="city-thumb">{p.cover && <img src={cover(p, "mq")!} alt="" loading="lazy" />}</span>
