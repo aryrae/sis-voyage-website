@@ -15,6 +15,7 @@ import { pages, path } from "./routes";
 const YT = "https://www.youtube.com/watch?v=";
 const FB = "https://www.facebook.com/";
 const REEL = FB + "reel/";
+const COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 const TT = "https://www.tiktok.com/@";
 type Text = [name: string, text: string];
 type Point = [lng: number, lat: number];
@@ -30,16 +31,16 @@ type Group = { color: string; short: Record<Lang, string>; en: string; fr: strin
 const GROUPS: Group[] = [
   { color: "#b92f15", short: { en: "History", fr: "Histoire" }, en: "History and culture", fr: "Histoire et culture", places: [
     { at: [-1.5079, 12.37688], url: YT + "3sdovZGJkTc", photo: "mausolee", en: ["Thomas Sankara memorial", "His statue, and the mausoleum opened in 2025, designed by Francis Kéré."], fr: ["Mémorial Thomas Sankara", "Sa statue, et le mausolée ouvert en 2025, dessiné par Francis Kéré."] },
-    { at: [-1.47322, 12.37568], url: YT + "JBq2gHbBFxw", en: ["National Museum", "Masks, village houses and objects from across the country."], fr: ["Musée national", "Masques, maisons de village et objets de tout le pays."] },
+    { at: [-1.47322, 12.37568], url: YT + "JBq2gHbBFxw", cover: COMMONS + "Ouagadougou-Mus%C3%A9e_national_du_Burkina_Faso_(3).jpg", credit: { author: "Ji-Elle", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Ouagadougou-Mus%C3%A9e_national_du_Burkina_Faso_(3).jpg" }, en: ["National Museum", "Masks, village houses and objects from across the country."], fr: ["Musée national", "Masques, maisons de village et objets de tout le pays."] },
     { at: [-1.52701, 12.36197], url: YT + "X1_palPE8H4", photo: "cathedrale", en: ["Ouagadougou Cathedral", "A large earth-brick church from the 1930s, with two uneven towers."], fr: ["Cathédrale de Ouagadougou", "Une grande église en briques de terre des années 1930, aux deux tours inégales."] },
-    { at: [-1.52874, 12.35788], url: YT + "daoXv1dpQEA", en: ["Palace of the Moro-Naba", "The Mossi king's palace, with a short ritual early on Friday morning."], fr: ["Palais du Moro-Naba", "Le palais du roi des Mossi, avec un court rituel tôt le vendredi matin."] },
+    { at: [-1.52874, 12.35788], url: YT + "daoXv1dpQEA", cover: COMMONS + "BF-Ouaga-Entr%C3%A9e_du_Palais_du_Mogho_Naaba_(Roi)_(cropped).jpg", credit: { author: "WILLAV-FR", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "BF-Ouaga-Entr%C3%A9e_du_Palais_du_Mogho_Naaba_(Roi)_(cropped).jpg" }, en: ["Palace of the Moro-Naba", "The Mossi king's palace, with a short ritual early on Friday morning."], fr: ["Palais du Moro-Naba", "Le palais du roi des Mossi, avec un court rituel tôt le vendredi matin."] },
     { at: [-1.52753, 12.36853], photo: "cineastes", en: ["Filmmakers' monument", "On its roundabout in the city centre, for Africa's film capital."], fr: ["Place des Cinéastes", "Le monument au centre-ville, dans la capitale du cinéma africain."] },
     { at: [-1.53568, 12.36429], photo: "fespaco", en: ["FESPACO", "The home of the film festival. Next edition: 20 to 27 March 2027."], fr: ["FESPACO", "La maison du festival de cinéma. Prochaine édition : du 20 au 27 mars 2027."] },
   ] },
   { color: "#c4177c", short: { en: "Shopping", fr: "Achats" }, en: "Markets and shopping", fr: "Marchés et boutiques", places: [
-    { at: [-1.5235, 12.36829], url: YT + "SPekvMzCmF8", en: ["Rood Woko", "The central market: fabric, spices, shoes, everything."], fr: ["Rood Woko", "Le grand marché : tissus, épices, chaussures, tout."] },
-    { at: [-1.49132, 12.348], url: YT + "bOQOSl-4PK0", en: ["Village artisanal", "Bronze, weaving, leather and wood, made on site."], fr: ["Village artisanal", "Bronze, tissage, cuir et bois, faits sur place."] },
-    { at: [-1.52706, 12.30648], url: TT + "lifeasyaci/video/7537455545565842701", en: ["Ouaga Mall", "Shops, cafés and burgers under one roof."], fr: ["Ouaga Mall", "Boutiques, cafés et burgers sous un même toit."] },
+    { at: [-1.5235, 12.36829], url: YT + "SPekvMzCmF8", cover: COMMONS + "Rood_Woko_Ouagadougou_2013b.jpg", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Rood_Woko_Ouagadougou_2013b.jpg" }, en: ["Rood Woko", "The central market: fabric, spices, shoes, everything."], fr: ["Rood Woko", "Le grand marché : tissus, épices, chaussures, tout."] },
+    { at: [-1.49132, 12.348], url: YT + "bOQOSl-4PK0", cover: COMMONS + "Village_artisanal.jpg", credit: { author: "Yendifa", license: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/", page: "Village_artisanal.jpg" }, en: ["Village artisanal", "Bronze, weaving, leather and wood, made on site."], fr: ["Village artisanal", "Bronze, tissage, cuir et bois, faits sur place."] },
+    { at: [-1.52706, 12.30648], url: YT + "RP6M0o3RXds", cover: "oardefault", en: ["Ouaga Mall", "Shops, cafés and burgers under one roof."], fr: ["Ouaga Mall", "Boutiques, cafés et burgers sous un même toit."] },
   ] },
   { color: "#e08a00", short: { en: "Food", fr: "Manger" }, en: "Restaurants", fr: "Restaurants", places: [
     { at: [-1.49529, 12.30733], url: "https://www.instagram.com/la_terra_cotta_ouaga", hours: { en: "Every day from 10 AM to midnight, Monday to 6 PM", fr: "Tous les jours de 10 h à minuit, le lundi jusqu'à 18 h" }, best: { en: "Sunday from noon", fr: "dimanche dès 12 h" }, en: ["La Terra Cotta", "Home cooking from across West Africa, in a large decorated room."], fr: ["La Terra Cotta", "La cuisine familiale de toute l'Afrique de l'Ouest, dans une grande salle décorée."] },
@@ -48,9 +49,9 @@ const GROUPS: Group[] = [
     { at: [-1.52329, 12.31511], url: TT + "restolaterrace", hours: { en: "Every day from 11 AM to 3 AM", fr: "Tous les jours de 11 h à 3 h" }, best: { en: "Saturday from 9 PM", fr: "samedi dès 21 h" }, en: ["La Terrace", "Generous plates and cocktails, on a terrace lit up at night."], fr: ["La Terrace", "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir."] },
     { at: [-1.54089, 12.35829], url: FB + "infoptitparis", hours: { en: "Every day from 6:30 AM; to 11:30 PM Friday to Sunday, 10:30 PM on Monday, 11 PM otherwise", fr: "Tous les jours dès 6 h 30 ; jusqu'à 23 h 30 du vendredi au dimanche, 22 h 30 le lundi, 23 h sinon" }, best: { en: "Noon to 5 PM", fr: "de 12 h à 17 h" }, en: ["Le P'tit Paris, Gounghin", "Bakery, pastries, ice cream and full meals. There is another one in Koulouba."], fr: ["Le P'tit Paris, Gounghin", "Boulangerie, pâtisserie, glaces et vrais repas. Il y en a un autre à Koulouba."] },
   ] },
-  // Hours and busiest times, here and for the restaurants: Google Maps, 25 December 2026. Pictures: frames of videos filmed in the place itself. None found for Sunset and Bounce Ouaga.
+  // Hours and busiest times, here and for the restaurants: Google Maps, 25 December 2026. Pictures: frames of videos filmed in the place itself. None found for Bounce Ouaga; for Le P'tit Paris, none that says which of the two it shows.
   { color: "#7440d6", short: { en: "Nights", fr: "Soirées" }, en: "Bars, clubs and live music", fr: "Bars, boîtes de nuit et musique live", places: [
-    { at: [-1.5281, 12.31981], url: TT + "sunset_ouaga/video/7687750775908388104", hours: { en: "Every day from 5 PM to 4 AM, Saturday to 5 AM", fr: "Tous les jours de 17 h à 4 h, le samedi jusqu'à 5 h" }, best: { en: "Friday from 9 PM", fr: "vendredi dès 21 h" }, en: ["Sunset", "Rooftop bar and restaurant, with DJs and karaoke until late."], fr: ["Sunset", "Bar-restaurant sur le toit, avec DJ et karaoké jusque tard."] },
+    { at: [-1.5281, 12.31981], url: TT + "sunset_ouaga/video/7687750775908388104", cover: "https://i.ytimg.com/vi/ng8wiRBKTEQ/oardefault.jpg", hours: { en: "Every day from 5 PM to 4 AM, Saturday to 5 AM", fr: "Tous les jours de 17 h à 4 h, le samedi jusqu'à 5 h" }, best: { en: "Friday from 9 PM", fr: "vendredi dès 21 h" }, en: ["Sunset", "Rooftop bar and restaurant, with DJs and karaoke until late."], fr: ["Sunset", "Bar-restaurant sur le toit, avec DJ et karaoké jusque tard."] },
     { at: [-1.49934, 12.32462], url: YT + "pyx4qAZOqlg", cover: "default", page: FB + "squashtimeburkina/", hours: { en: "Every day from 9 AM; to 3 AM on Friday and Saturday, 2 AM on Sunday, midnight otherwise", fr: "Tous les jours dès 9 h ; jusqu'à 3 h vendredi et samedi, 2 h dimanche, minuit sinon" }, best: { en: "Saturday from 10 PM", fr: "samedi dès 22 h" }, en: ["Squash Time", "Terrace, lounge and restaurant, with concerts and karaoke nights."], fr: ["Squash Time", "Terrasse, lounge et restaurant, avec concerts et soirées karaoké."] },
     { at: [-1.51938, 12.3174], url: TT + "bounceouaga2000/video/7352249479384370437", hours: { en: "Every day from 6 PM to 4 AM", fr: "Tous les jours de 18 h à 4 h" }, best: { en: "Friday from 10 PM", fr: "vendredi dès 22 h" }, en: ["Bounce Ouaga", "Cocktails, low light and bands."], fr: ["Bounce Ouaga", "Cocktails, lumière tamisée et groupes de musique."] },
     { at: [-1.52587, 12.30701], url: YT + "EmtoW5Numrc", cover: "oardefault", page: FB + "themask2000/", hours: { en: "hours not published. Ask us and we will check", fr: "non publiés. Demandez-nous, nous vérifions" }, en: ["The Mask", "Nightclub, for dancing at the weekend."], fr: ["The Mask", "Boîte de nuit, pour danser le week-end."] },
@@ -66,7 +67,7 @@ const GROUPS: Group[] = [
     { at: [-1.5196, 12.35233], url: YT + "5DpPYfjlrRw", stars: 4, price: [67000, 94000], en: ["Sonia Hotels", "In Kamsonghin, close to the centre: pool, spa and breakfast."], fr: ["Sonia Hotels", "À Kamsonghin, près du centre : piscine, spa et petit déjeuner."] },
     { at: [-1.51667, 12.35959], url: YT + "NJrfEgb2kpA", cover: "2", stars: 4, price: [69000, 99000], en: ["Bravia Hotel", "In Koulouba, in the business centre, with a pool."], fr: ["Bravia Hotel", "À Koulouba, dans le centre des affaires, avec piscine."] },
     { at: [-1.52524, 12.30625], url: YT + "WZ8Az1IacSc", cover: "default", stars: 5, price: [100000, 154000], en: ["Lancaster Ouaga 2000", "The former Laico, next to Ouaga Mall, with a pool and spa."], fr: ["Lancaster Ouaga 2000", "L'ancien Laico, à côté de Ouaga Mall, avec piscine et spa."] },
-    { at: [-1.50179, 12.39201], url: YT + "Z8Lg3TCPLfw", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Silmand%C3%A93.JPG", credit: { author: "Zenman", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Silmand%C3%A93.JPG" }, stars: 4, price: [67000, 99000], en: ["Sopatel Silmandé", "North of the centre, near the reservoir and Bangr-Weoogo park, with a pool and spa."], fr: ["Sopatel Silmandé", "Au nord du centre, près du barrage et du parc Bangr-Weoogo, avec piscine et spa."] },
+    { at: [-1.50179, 12.39201], url: YT + "Z8Lg3TCPLfw", cover: COMMONS + "Silmand%C3%A93.JPG", credit: { author: "Zenman", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Silmand%C3%A93.JPG" }, stars: 4, price: [67000, 99000], en: ["Sopatel Silmandé", "North of the centre, near the reservoir and Bangr-Weoogo park, with a pool and spa."], fr: ["Sopatel Silmandé", "Au nord du centre, près du barrage et du parc Bangr-Weoogo, avec piscine et spa."] },
     { at: [-1.51618, 12.35549], stars: 4, price: [56000, 68000], en: ["Hôtel L'Hacienda", "Between the centre and the airport, with a pool and breakfast."], fr: ["Hôtel L'Hacienda", "Entre le centre et l'aéroport, avec piscine et petit déjeuner."] },
     { at: [-1.4738, 12.39098], url: YT + "CY393kqDQKo", cover: "3", stars: 5, price: [144000], en: ["Royal Beach Hotel", "In Dassasgho, on the National Museum side: a pool, and another for children."], fr: ["Royal Beach Hotel", "À Dassasgho, du côté du Musée national : une piscine, et une autre pour les enfants."] },
     { at: [-1.51709, 12.36417], url: YT + "VSuN9HEsTGk", cover: "2", stars: 4, price: [53000, 62000], en: ["Ramada Pearl Hotel", "In Koulouba, a short ride from the central market and the cathedral."], fr: ["Ramada Pearl Hotel", "À Koulouba, à quelques minutes du grand marché et de la cathédrale."] },
@@ -78,9 +79,9 @@ const GROUPS: Group[] = [
     { at: [-1.3694, 12.43251], url: TT + "riim.palace.gampela/video/7713514453353975041", en: ["RiiM Palace, Gampéla", "East of the city: pool, garden, restaurant and a resident tortoise."], fr: ["RiiM Palace, Gampéla", "À l'est de la ville : piscine, jardin, restaurant et une tortue à demeure."] },
   ] },
   { color: "#1c8548", short: { en: "City", fr: "Ville" }, en: "Around the city", fr: "Dans la ville", places: [
-    { at: [-1.49214, 12.39702], url: YT + "MaJiZc2-s58", en: ["Bangr-Weoogo park", "The city's forest. Renovation work started in August 2026."], fr: ["Parc Bangr-Weoogo", "La forêt de la ville. Des travaux ont commencé en août 2026."] },
-    { at: [-1.50286, 12.30607], url: YT + "fb-grYuEMoY", en: ["Ouaga 2000", "Wide avenues, cafés and restaurants on the south side."], fr: ["Ouaga 2000", "Grandes avenues, cafés et restaurants, au sud de la ville."] },
-    { at: [-1.51396, 12.3551], en: ["Airport", "Where our team waits for you."], fr: ["Aéroport", "Là où notre équipe vous attend."] },
+    { at: [-1.49214, 12.39702], url: YT + "MaJiZc2-s58", cover: COMMONS + "Parc_Urbain_Bangr-Weoogo_entrance,_Burkina_Faso,_2008.jpg", credit: { author: "Jeff Attaway", license: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/", page: "Parc_Urbain_Bangr-Weoogo_entrance,_Burkina_Faso,_2008.jpg" }, en: ["Bangr-Weoogo park", "The city's forest. Renovation work started in August 2026."], fr: ["Parc Bangr-Weoogo", "La forêt de la ville. Des travaux ont commencé en août 2026."] },
+    { at: [-1.50286, 12.30607], url: YT + "fb-grYuEMoY", cover: COMMONS + "Ouaga2000.JPG", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Ouaga2000.JPG" }, en: ["Ouaga 2000", "Wide avenues, cafés and restaurants on the south side."], fr: ["Ouaga 2000", "Grandes avenues, cafés et restaurants, au sud de la ville."] },
+    { at: [-1.51396, 12.3551], cover: COMMONS + "Plane_in_Ouagadougou.jpg", credit: { author: "Roman Bonnefoy (Romanceor)", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", page: "Plane_in_Ouagadougou.jpg" }, en: ["Airport", "Where our team waits for you."], fr: ["Aéroport", "Là où notre équipe vous attend."] },
   ] },
 ];
 const PLACES = GROUPS.flatMap((g) => g.places);
@@ -107,7 +108,6 @@ const PARTS: Light[] = ["morning", "midday", "sunset", "night"];
 const GROUP_LIGHT: Light[] = ["midday", "midday", "sunset", "night", "midday", "midday"];
 const HOTELS = GROUPS.findIndex((g) => g.en === "Hotels");
 const NIGHTS = GROUPS.findIndex((g) => g.short.en === "Nights");
-const FOOD = GROUPS.findIndex((g) => g.short.en === "Food");
 const inGroup = (i: number, group: number) => GROUP_OF[i] === group || (group === NIGHTS && !!PLACES[i].nights);
 const whatsapp = (text: string) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const FLIGHT = 3400;
@@ -224,7 +224,7 @@ function Media({ place, lang, auto, from, onWatch }: { place: Place; lang: Lang;
     <div className="city-media">
       {photo && place.photo && <Image src={`/burkina/${place.photo}.jpg`} alt={photo[lang]} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />}
       {!photo && <Wall id="city-wall" />}
-      {picture && <img src={picture} alt={place[lang][0]} className="city-cover" data-tall={place.cover?.startsWith("oar")} onError={(e) => { e.currentTarget.hidden = true; }} />}
+      {picture && <img src={picture} alt={place[lang][0]} className="city-cover" data-tall={place.cover?.includes("oar")} onError={(e) => { e.currentTarget.hidden = true; }} />}
       {video && playing !== "no" && (
         <iframe key={playing} ref={player} data-visible={visible} tabIndex={visible ? undefined : -1} title={place[lang][0]} src={`https://www.youtube.com/embed/${video}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${from ? `&start=${from}` : ""}&origin=${encodeURIComponent(window.location.origin)}${playing === "muted" ? "&mute=1" : ""}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"
           onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube.com")} />
@@ -507,12 +507,10 @@ export function CityMap({ lang }: { lang: Lang }) {
             {chosen.length > 0 && <li className="city-every"><button type="button" onClick={every}>{t.every}</button></li>}
             {PLACES.map((p, i) => (group === null || inGroup(i, group)) && (
               <li key={p.en[0]} style={tint(GROUP_OF[i])}><button type="button" role="checkbox" className="city-tick" aria-checked={chosen.includes(i)} aria-label={`${t.tick} ${p[lang][0]}`} onClick={() => tick(i)} /><button type="button" className="city-row" aria-pressed={i === open} onClick={() => setPicked(i)}>
-                {group === HOTELS || group === NIGHTS || group === FOOD ? (
-                  <span className="city-hotel">
-                    <span className="city-thumb">{p.cover && <img src={cover(p, "mq")!} alt="" loading="lazy" />}</span>
-                    <span>{p[lang][0]}{(p.stars || p.price) && <small>{p.stars && <><span aria-hidden="true" className="city-stars">{"★".repeat(p.stars)}</span><span className="sr-only">{t.stars(p.stars)}</span> </>}{price(p, lang)}</small>}{p.best && <small>{t.go} {p.best[lang]}</small>}</span>
-                  </span>
-                ) : p[lang][0]}
+                <span className="city-hotel">
+                  <span className="city-thumb">{p.photo ? <Image src={`/burkina/${p.photo}.jpg`} alt="" width={84} height={56} /> : p.cover && <img src={cover(p, "mq")!} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}</span>
+                  <span>{p[lang][0]}{(p.stars || p.price) && <small>{p.stars && <><span aria-hidden="true" className="city-stars">{"★".repeat(p.stars)}</span><span className="sr-only">{t.stars(p.stars)}</span> </>}{price(p, lang)}</small>}{p.best && <small>{t.go} {p.best[lang]}</small>}{!p.stars && !p.price && !p.best && <small>{p[lang][1]}</small>}</span>
+                </span>
               </button></li>
             ))}
             {group === HOTELS

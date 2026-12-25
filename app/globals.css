@@ -169,11 +169,11 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 .city-text { padding:20px 22px 12px; } .city-card h2 { font-size:1.6rem; max-width:none; }
 .city-text .city-room { display:flex; width:fit-content; min-height:48px; margin:14px 0 6px; padding:10px 20px; } .city-room:hover { background:var(--black); color:#fff; }
 .city-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.city-cover[data-tall="true"] { object-position:50% 36%; }
+.city-cover[data-tall="true"],:is(.city-thumb,.pin) img[src*="/oar"] { object-position:50% 36%; }
 .city-rate { margin-top:12px; } .city-rate .city-stars { font-size:1.25rem; } .city-card .city-rate p { margin-top:0; } .city-rate strong { font-size:1.15rem; } .city-euro { white-space:nowrap; }
 @media (min-width:64rem) and (max-height:860px) { .city-card[data-hotel="true"] div.city-media { aspect-ratio:5/2; } .city-card[data-hotel="true"] .city-text { padding-top:14px; } }
 .city-when p { font-size:.95rem; line-height:1.45; } .city-page { margin-left:18px; }
-.city-hotel { display:flex; align-items:center; gap:14px; } .city-thumb { flex:none; display:grid; place-items:center; width:84px; height:56px; background:#f6e3cf; overflow:hidden; } .city-thumb:empty::before { content:""; width:15px; height:15px; rotate:45deg; background:var(--c); } .city-thumb img { width:100%; height:100%; object-fit:cover; } .city-hotel small { display:block; margin-top:3px; font-size:.88rem; font-weight:500; color:var(--muted); }
+.city-hotel { display:flex; align-items:center; gap:14px; } .city-thumb { flex:none; display:grid; grid-template-rows:100%; place-items:center; width:84px; height:56px; background:#f6e3cf; overflow:hidden; } .city-thumb:empty::before { content:""; width:15px; height:15px; rotate:45deg; background:var(--c); } .city-thumb img { width:100%; height:100%; object-fit:cover; } .city-hotel small { display:block; margin-top:3px; font-size:.88rem; font-weight:500; color:var(--muted); }
 .city-card:has(.city-reel) { display:grid; grid-template-columns:154px 1fr; } @media (min-width:64rem) { .city-card:has(.city-reel) { width:460px; } } .city-card:has(.city-reel) h2 { padding-right:36px; } .city-card:has(.city-reel) .city-page { margin-left:0; }
 .city .city-card div.city-media.city-reel { aspect-ratio:auto; height:274px; min-height:0; background:none; }
 .city img[src*="fTHw7YbFhsU"] { object-view-box:inset(15% 0); } /* this frame has black bars */ .city-media.city-reel iframe { width:220px; height:391px; scale:.7; transform-origin:0 0; }
