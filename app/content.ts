@@ -7,7 +7,7 @@ type Place = { name: string; text: string; /** A clip on its owner's page. */ cl
 const SAMAO = "https://www.tiktok.com/@adiaexplores/video/7554133408969067787";
 type Copy = {
   tagline: string;
-  nav: { label: string; ouaga: string; trips: string; fespaco: string; invest: string; visa: string; plan: string };
+  nav: { label: string; ouaga: string; map: string; trips: string; fespaco: string; invest: string; visa: string; plan: string };
   more: { ouaga: string; trips: string; fespaco: string; invest: string; visa: string };
   hero: { title: string; lead: string; cta: string; second: string; invest: string };
   ouaga: { title: string; lead: string; dayTitle: string; day: Place[]; groups: { name: string; items: Place[] }[]; calTitle: string; calNote: string; cal: Place[]; cta: string };
@@ -32,7 +32,7 @@ const FRDIPLO = "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/consei
 export const copy: Record<Lang, Copy> = {
   en: {
     tagline: "Burkina Faso, planned by Burkinabè",
-    nav: { label: "Main menu", ouaga: "Ouagadougou", trips: "Itineraries", fespaco: "FESPACO 2027", invest: "Invest", visa: "Visa & safety", plan: "Plan my trip" },
+    nav: { label: "Main menu", ouaga: "Ouagadougou", map: "Map", trips: "Itineraries", fespaco: "FESPACO 2027", invest: "Invest", visa: "Visa & safety", plan: "Plan my trip" },
     more: { ouaga: "Things to do in Ouagadougou", trips: "See all places and itineraries", fespaco: "Plan a FESPACO trip", invest: "See how an investor visit works", visa: "Visa, safety and health in detail" },
     hero: {
       title: "You've seen the videos. Come and see for yourself.",
@@ -192,7 +192,7 @@ export const copy: Record<Lang, Copy> = {
   },
   fr: {
     tagline: "Le Burkina Faso, préparé par des Burkinabè",
-    nav: { label: "Menu principal", ouaga: "Ouagadougou", trips: "Circuits", fespaco: "FESPACO 2027", invest: "Investir", visa: "Visa et sécurité", plan: "Préparer mon voyage" },
+    nav: { label: "Menu principal", ouaga: "Ouagadougou", map: "Carte", trips: "Circuits", fespaco: "FESPACO 2027", invest: "Investir", visa: "Visa et sécurité", plan: "Préparer mon voyage" },
     more: { ouaga: "Que faire à Ouagadougou", trips: "Voir tous les lieux et circuits", fespaco: "Préparer un voyage au FESPACO", invest: "Voir comment se passe une visite d'investisseur", visa: "Visa, sécurité et santé en détail" },
     hero: {
       title: "Vous avez vu les vidéos. Venez voir par vous-même.",

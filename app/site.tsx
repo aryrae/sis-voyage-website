@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
 import { CHECKED, WA, WA_LABEL, copy, type Lang } from "./content";
@@ -14,7 +15,10 @@ import { NAME, pages, path, type PageId } from "./routes";
 
 const isUS = (s: string) => /\b(usa?|u\.s\.a?\.?|united states|american?|états[- ]unis|etats[- ]unis|américaine?)\b/i.test(s);
 
-const NAV = ["ouaga", "trips", "fespaco", "invest", "visa"] as const;
+/** The map library loads only on the map page. */
+const CityMap = dynamic(() => import("./city-map").then((m) => m.CityMap));
+
+const NAV = ["ouaga", "map", "trips", "fespaco", "invest", "visa"] as const;
 /** Copy of the private page: people choose here, never on the public pages. */
 const CHOOSE = {
   en: { lead: "Watch the videos, press + on what you like, then send us your list. We come back to you with a plan and a price.", title: "Send us your list", needName: "Please add your name.", empty: "Press + on the places you like, and they appear here.", list: "My list of places", about: "About" },
@@ -28,7 +32,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
   const [error, setError] = useState(false);
   const c = copy[lang];
   const to = (id: PageId) => path(lang, id);
-  const lead = { home: "", ouaga: c.ouaga.lead, trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead, choose: CHOOSE[lang].lead }[page];
+  const lead = { home: "", ouaga: c.ouaga.lead, map: "", trips: c.places.lead, fespaco: c.care.lead, invest: c.invest.lead, visa: c.ready.lead, choose: CHOOSE[lang].lead }[page];
   const choosing = page === "choose";
   const k = CHOOSE[lang];
 
@@ -82,6 +86,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
         <Evening lang={lang} />
         <Clips lang={lang} />
     </>,
+    map: <CityMap lang={lang} />,
     trips: <>
         <section id="places" className="wrap sec">
           <h2>{c.places.near}</h2>
@@ -191,7 +196,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
       <header className="top">
         <div className="wrap flex items-center gap-5 py-3">
           <Link href={to("home")} className="brand">{NAME}</Link>
-          {!choosing && <nav className="hidden xl:flex gap-6 ml-auto whitespace-nowrap" aria-label={c.nav.label}>{nav}</nav>}
+          {!choosing && <nav className="hidden xl:flex gap-5 2xl:gap-6 ml-auto whitespace-nowrap" aria-label={c.nav.label}>{nav}</nav>}
           <div className={choosing ? "ml-auto flex" : "ml-auto xl:ml-2 flex"} role="group" aria-label="Language / Langue">
             {(["en", "fr"] as Lang[]).map((l) => (
               <a key={l} href={path(l, page)} hrefLang={l} aria-current={lang === l ? "true" : undefined} className="min-w-11 min-h-11 flex items-center justify-center" style={{ fontWeight: 600, color: lang === l ? "var(--millet)" : "#fff" }}>{l.toUpperCase()}</a>
@@ -203,7 +208,7 @@ export default function Site({ lang, page }: { lang: Lang; page: PageId }) {
       </header>
 
       <main id="top">
-        {page !== "home" && (
+        {page !== "home" && page !== "map" && (
           <section style={{ background: "var(--laterite)", color: "#fff" }}>
             <div className="wrap page-head">
               <h1 className="page-h1">{pages[lang][page].h1}</h1>
