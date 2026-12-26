@@ -84,6 +84,10 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   3.4,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JL?NCNCLGLgALuCZkANiANqHv@@NNdBNhBBNTfBNjBBNL|APdBBp@BVBj@@n@?BDpA?N@LD`B@NFlB?FDlB@NFjB?LDfA@`@@LFjB?LFlBFlBDtB@J@N?NHzBFnB@f@BdAB~@Bn@RxFHpCF~C?R@PHdB@XHdC?JBv@@f@@VFvBFnABdAJxCDzA@f@DlB@|BANCTERGJGHOJ]Ta@VsA|@eBbAcBdAaBbA[PaAn@GDNZ"
  ],
+ "Airport > La Cantine de l'Aéroport": [
+  0.7,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dALO{@sAMQ"
+ ],
  "Airport > Sunset": [
   5.2,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAh@FdC\\TDj@F`ANdFt@`BVrARdK`B`@FTDdBRnDh@pBVj@FzD`@XB|Fj@B?xAJlAHv@F~@BjA@pA@zB@jC?bA?bB?tAAh@?B?L@ZAP??SQ@U?Y?k@?_A?uB@_A?a@?_B?Ae@?c@"

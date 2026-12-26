@@ -55,6 +55,7 @@ const GROUPS: Group[] = [
     { at: [-1.50279, 12.3334], url: TT + "tounsidarania/video/7320596452684827909", page: TT + "latelierbydiacfa", hours: { en: "Noon to 3 PM and 7 to 11 PM, closed on Tuesday", fr: "De 12 h à 15 h et de 19 h à 23 h, fermé le mardi" }, best: { en: "Saturday from 8 PM", fr: "samedi dès 20 h" }, en: ["L'Atelier by Diacfa", "International dishes, above the boulevard."], fr: ["L'Atelier by Diacfa", "Des plats du monde, au-dessus du boulevard."] },
     { at: [-1.52329, 12.31511], url: TT + "restolaterrace/video/7671689725777923346", hours: { en: "Every day from 11 AM to 3 AM", fr: "Tous les jours de 11 h à 3 h" }, best: { en: "Saturday from 9 PM", fr: "samedi dès 21 h" }, en: ["La Terrace", "Generous plates and cocktails, on a terrace lit up at night."], fr: ["La Terrace", "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir."] },
     { at: [-1.54089, 12.35829], url: TT + "ptit_paris_official/video/7285780529302048006", page: FB + "infoptitparis", hours: { en: "Every day from 6:30 AM; to 11:30 PM Friday to Sunday, 10:30 PM on Monday, 11 PM otherwise", fr: "Tous les jours dès 6 h 30 ; jusqu'à 23 h 30 du vendredi au dimanche, 22 h 30 le lundi, 23 h sinon" }, best: { en: "Noon to 5 PM", fr: "de 12 h à 17 h" }, en: ["Le P'tit Paris, Gounghin", "Bakery, pastries, ice cream and full meals. There is another one in Koulouba."], fr: ["Le P'tit Paris, Gounghin", "Boulangerie, pâtisserie, glaces et vrais repas. Il y en a un autre à Koulouba."] },
+    { at: [-1.5182, 12.35256], url: YT + "kcej2QSixj4", cover: "oar1", hours: { en: "Every day from 9 AM to 10 PM", fr: "Tous les jours de 9 h à 22 h" }, best: { en: "Sunday, noon to 2 PM or 6 to 8 PM", fr: "dimanche, de 12 h à 14 h ou de 18 h à 20 h" }, en: ["La Cantine de l'Aéroport", "Flambéed chicken, grilled meats and local dishes at outdoor tables, close to the terminal."], fr: ["La Cantine de l'Aéroport", "Poulet flambé, grillades et plats du pays, sur des tables en plein air, tout près de l'aérogare."] },
   ] },
   // Hours and busiest times, here and for the restaurants: Google Maps, 25 December 2026. Pictures: frames of videos filmed in the place itself. None found for Bounce Ouaga; for Le P'tit Paris, none that says which of the two it shows.
   { color: "#7440d6", short: { en: "Nights", fr: "Soirées" }, en: "Bars, clubs and live music", fr: "Bars, boîtes de nuit et musique live", places: [
@@ -331,10 +332,6 @@ export function CityMap({ lang }: { lang: Lang }) {
             const more = document.createElement("span"), stars = document.createElement("i");
             stars.textContent = "★".repeat(p.stars ?? 0); more.className = "pin-price"; more.append(stars, ` ${price(p, lang) ?? ""}`); name.append(more);
             el.setAttribute("aria-label", [p[lang][0], p.stars && t.stars(p.stars), p.price && `${price(p, lang)} ${t.night}`].filter(Boolean).join(", "));
-          }
-          if (p.best) {
-            const when = document.createElement("span"); when.className = "pin-price"; when.textContent = p.best[lang]; name.append(when);
-            el.setAttribute("aria-label", `${p[lang][0]}. ${t.best} ${p.best[lang]}`);
           }
           el.append(name);
           el.addEventListener("click", () => {

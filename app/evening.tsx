@@ -35,6 +35,7 @@ export const VENUES: Record<Lang, Copy> = {
         { name: "La Terrace", area: "Ouaga 2000", text: "Generous plates and cocktails, on a terrace lit up at night.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Sushi and European plates, for a change of pace.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba and ZAD", text: "Bakery, pastries, ice cream and full meals.", pages: PARIS },
+        { name: "La Cantine de l'Aéroport", area: "By the airport", text: "Flambéed chicken, grilled meats and local dishes at outdoor tables." },
       ] },
       { name: "Bars and nightclubs", items: [
         { name: "Sunset", area: "Pâte d'Oie", text: "Rooftop bar and restaurant, with DJs, karaoke and parties until late.", pages: SUNSET },
@@ -64,6 +65,7 @@ export const VENUES: Record<Lang, Copy> = {
         { name: "La Terrace", area: "Ouaga 2000", text: "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Des sushis et des plats européens, pour changer.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba et ZAD", text: "Boulangerie, pâtisserie, glaces et vrais repas.", pages: PARIS },
+        { name: "La Cantine de l'Aéroport", area: "Près de l'aéroport", text: "Poulet flambé, grillades et plats du pays, sur des tables en plein air." },
       ] },
       { name: "Bars et boîtes de nuit", items: [
         { name: "Sunset", area: "Pâte d'Oie", text: "Bar-restaurant sur le toit, avec DJ, karaoké et fêtes jusque tard.", pages: SUNSET },
