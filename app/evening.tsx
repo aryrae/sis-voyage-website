@@ -13,6 +13,7 @@ const TERRA: Page[] = [["Instagram", "https://www.instagram.com/la_terra_cotta_o
 const BAGUETTE: Page[] = [["Facebook", FB + "labaguettedufaso/"], ["TikTok", TT + "la.baguette.du.faso"]];
 const CITY: Page[] = [["Facebook", FB + "profile.php?id=100057109884103"]];
 const PARIS: Page[] = [["Facebook", FB + "infoptitparis"]];
+const CONTINENTAL: Page[] = [["TikTok", TT + "fabriceguenguere"]];
 const SQUASH: Page[] = [["Facebook", FB + "squashtimeburkina/"]];
 const BOUNCE: Page[] = [["Facebook", FB + "profile.php?id=100090664488940"]];
 const MASK: Page[] = [["Facebook", FB + "themask2000/"]];
@@ -36,6 +37,7 @@ export const VENUES: Record<Lang, Copy> = {
         { name: "City Resto Bar", area: "", text: "Sushi and European plates, for a change of pace.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba and ZAD", text: "Bakery, pastries, ice cream and full meals.", pages: PARIS },
         { name: "La Cantine de l'Aéroport", area: "By the airport", text: "Flambéed chicken, grilled meats and local dishes at outdoor tables." },
+        { name: "Le Continental chez Fabrice", area: "Ouaga 2000", text: "Grilled chicken, soumbala rice and spaghetti, outside or in an air-conditioned room.", pages: CONTINENTAL },
       ] },
       { name: "Bars and nightclubs", items: [
         { name: "Sunset", area: "Pâte d'Oie", text: "Rooftop bar and restaurant, with DJs, karaoke and parties until late.", pages: SUNSET },
@@ -66,6 +68,7 @@ export const VENUES: Record<Lang, Copy> = {
         { name: "City Resto Bar", area: "", text: "Des sushis et des plats européens, pour changer.", pages: CITY },
         { name: "Le P'tit Paris", area: "Gounghin, Koulouba et ZAD", text: "Boulangerie, pâtisserie, glaces et vrais repas.", pages: PARIS },
         { name: "La Cantine de l'Aéroport", area: "Près de l'aéroport", text: "Poulet flambé, grillades et plats du pays, sur des tables en plein air." },
+        { name: "Le Continental chez Fabrice", area: "Ouaga 2000", text: "Poulet grillé, riz au soumbala et spaghettis, dehors ou en salle climatisée.", pages: CONTINENTAL },
       ] },
       { name: "Bars et boîtes de nuit", items: [
         { name: "Sunset", area: "Pâte d'Oie", text: "Bar-restaurant sur le toit, avec DJ, karaoké et fêtes jusque tard.", pages: SUNSET },

@@ -88,6 +88,10 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   0.7,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dALO{@sAMQ"
  ],
+ "Airport > Le Continental chez Fabrice": [
+  7.4,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAh@FdC\\TDj@F`ANdFt@`BVrARdK`B`@FTDdBRnDh@pBVj@FzD`@XB|Fj@B?xAJlAHv@F~@BjA@pA@zB@jC?bA?bB?tAAh@?B?L@ZAP??SAc@C{DAwD?eBA_CA_I?eB@iJAkBAoD?yDA_BAcB@SAaBAsC?MAgB?y@?{@A{B?{B?sB?Q?oA?U?aEAcC?OAgB|G?pB?dA?jB?lAAj@DdC??O?gCJADE"
+ ],
  "Airport > Sunset": [
   5.2,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAh@FdC\\TDj@F`ANdFt@`BVrARdK`B`@FTDdBRnDh@pBVj@FzD`@XB|Fj@B?xAJlAHv@F~@BjA@pA@zB@jC?bA?bB?tAAh@?B?L@ZAP??SQ@U?Y?k@?_A?uB@_A?a@?_B?Ae@?c@"
