@@ -64,7 +64,11 @@ export const ROADS: Record<string, [km: number, line: string]> = {
   9.7,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?K?iAB}@@k@Bg@Dm@J}@Jw@P}@N{@`@cBBKZaAL_@BEl@cBbAmCp@yAb@m@^i@HILONOPURSdAiAp@o@LMPSxBcCZ]lAsADGPSJKZ]^a@r@o@LMt@o@FG\\U~@q@^W`BoAlAaAfAaA`DeCxAoAlB_BtBeBPORO~@s@dEqDdAw@NKRITED?D?B?FCDABCDEBE@E@E?EHWJOJMbJsH^[rJ_I`@[xCeCjAaAnAcA\\Y~@u@RGR?PBLBLBNPBBX^xDbFZ\\pAbB\\b@jBfCVXb@l@\\b@`CzCf@n@h@r@`ApA~@jAHJn@v@`C`DfArAzArB?N@t@?J?~@nBhC"
  ],
- "Airport > La Baguette du Faso": [
+ "Airport > La Baguette du Faso, Martyrs' Monument": [
+  8,
+  "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAHAFCFEFEDGDGBG@I@IFa@B[DwA?q@Ak@CeDA{A@gCAgD?{H?WAWCgK@[GoD?Q@aA@q@?y@Am@?M?Y?SAW?mA?_@?Y@OBODOFYBEBE?E?GAECEEEIWCYAQ?Q?QA{BEiUDuDBmD?qB@s@?q@?KFQLi@Fa@Fa@FWHYH[N[N]NWl@w@d@o@h@u@tAcC~@iBNQTQTKTE\\GTA\\Ep@G|FBfF@T?\\?b@?`EAlD@pD@jHAT?T?`E@pA?zB?bHBnG?P?Z?dEAf@@R?X?bBA^@PBVF\\JPJ\\T\\`@ZVBPDPDNDPFNFPFNHNHLHNHLJLJLJLJLLJLJLJLHNHLHNHLFNFNDNFNDNBPDNBNBP@PBN@P??P?|@"
+ ],
+ "Airport > La Baguette du Faso, Azimmo": [
   5.2,
   "mbljAhwfHt@`@nA~@Xl@fAjCDHDf@JLJRNZHRp@`Bp@`BBFBHp@zAFP|@tAr@dAV`@z@dAHLj@v@j@t@X^fB|BNRLRhBbChB`C`ApADDlCnDf@r@JJZb@HL\\b@j@x@JLNXPZN\\Xz@T`ANbAFn@BR?J@F@LRAbCGb@Av@AZA^ATAvAC`ACf@AzAEfAAzDKbCGdDGvCEVA|@ChEKvFMfJKRAxDC`BF~BNJ?F?LAFBFBF@F@F?@?D?FAh@FdC\\TDj@F`ANdFt@`BVrARdK`B`@FTDdBRnDh@pBVj@FzD`@XB|Fj@B?xAJlAHv@F~@BjA@pA@zB@jC?bA?bB?tAAh@?B?L@ZAP?vB?dA@T@nB@?`@s@A"
  ],

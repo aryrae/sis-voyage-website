@@ -30,7 +30,7 @@ export const VENUES: Record<Lang, Copy> = {
     groups: [
       { name: "Restaurants", items: [
         { name: "La Terra Cotta", area: "Ouaga 2000", text: "Home cooking from across West Africa, in a large decorated room.", pages: TERRA },
-        { name: "La Baguette du Faso", area: "Ouaga 2000", text: "Bakery, pastries and restaurant. The Jazz à Ouaga festival chose it as its venue in November 2026.", pages: BAGUETTE },
+        { name: "La Baguette du Faso", area: "Ouaga 2000, two addresses", text: "Bakery, pastries and restaurant. By the Martyrs' Monument, live bands play in the evening.", pages: BAGUETTE },
         { name: "L'Atelier by Diacfa", area: "ZAD", text: "International dishes, above the boulevard." },
         { name: "La Terrace", area: "Ouaga 2000", text: "Generous plates and cocktails, on a terrace lit up at night.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Sushi and European plates, for a change of pace.", pages: CITY },
@@ -59,7 +59,7 @@ export const VENUES: Record<Lang, Copy> = {
     groups: [
       { name: "Restaurants", items: [
         { name: "La Terra Cotta", area: "Ouaga 2000", text: "La cuisine familiale de toute l'Afrique de l'Ouest, dans une grande salle décorée.", pages: TERRA },
-        { name: "La Baguette du Faso", area: "Ouaga 2000", text: "Boulangerie, pâtisserie et restaurant. Le festival Jazz à Ouaga l'a choisie comme lieu en novembre 2026.", pages: BAGUETTE },
+        { name: "La Baguette du Faso", area: "Ouaga 2000, deux adresses", text: "Boulangerie, pâtisserie et restaurant. Près du monument des Martyrs, des groupes jouent le soir.", pages: BAGUETTE },
         { name: "L'Atelier by Diacfa", area: "ZAD", text: "Des plats du monde, au-dessus du boulevard." },
         { name: "La Terrace", area: "Ouaga 2000", text: "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir.", pages: TERRACE },
         { name: "City Resto Bar", area: "", text: "Des sushis et des plats européens, pour changer.", pages: CITY },

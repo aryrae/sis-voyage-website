@@ -143,7 +143,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 .pin:hover .pin-name,.pin[aria-pressed="true"] .pin-name { color:var(--c); }
 
 .city-panel { position:absolute; z-index:5; right:20px; top:20px; bottom:20px; width:440px; display:flex; flex-direction:column; background:rgba(255,255,255,.86); backdrop-filter:blur(18px) saturate(1.4); box-shadow:0 18px 50px rgba(80,40,15,.22); }
-.city-head { padding:24px 24px 0; } .city-panel .city-acts .btn { padding-inline:16px; white-space:nowrap; } .city-panel .city-acts .plain { white-space:nowrap; } .city-panel .city-acts { gap:16px; } .city-panel h2 { font-size:1.9rem; line-height:1.05; max-width:none; }
+.city-head { padding:24px 24px 0; } .city-panel .city-acts .btn { padding-inline:16px; white-space:nowrap; } .city-panel .city-acts .plain { white-space:nowrap; } .city-panel .city-acts { gap:16px; } .city-panel h1 { font-size:1.9rem; line-height:1.05; max-width:none; }
 .city-acts { display:flex; align-items:center; gap:20px; margin-top:18px; } .city-acts .btn { min-height:48px; padding:10px 20px; }
 .city-tabs { display:flex; gap:11px; margin-top:16px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
 .city-tabs button { min-height:44px; padding:0; font:inherit; font-size:.95rem; color:var(--muted); background:none; border:0; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap; }
@@ -186,9 +186,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 /* A day in Ouaga: the opening, the four times of day, the ending. */
 .city[data-light="night"] { background:#171230; } .city[data-light="night"] .pin-name { color:#fff; -webkit-text-stroke-color:#1a1426; } .city[data-light="night"] .pin::before { box-shadow:0 0 0 2.5px #fff,0 0 20px 6px rgba(255,190,70,.6); }
 .city[data-light="night"] .pin:hover .pin-name,.city[data-light="night"] .pin[aria-pressed="true"] .pin-name { color:var(--millet); } .city[data-light="night"] .pin[aria-pressed="true"]::after { border-color:var(--millet); }
-.city-intro { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:0 clamp(20px,3vw,56px) 4vh; pointer-events:none; background:linear-gradient(90deg,#fbeadb 22%,rgba(251,234,219,.82) 42%,rgba(251,234,219,0) 68%); animation:fade 1.2s ease-out both; }
-.city-intro > * { pointer-events:auto; } .city-intro h1 { max-width:9ch; font-size:clamp(3rem,min(7.6vw,15svh),8.4rem); } .city-intro p { margin-top:28px; max-width:36ch; font-size:1.25rem; line-height:1.5; }
-.city-intro .city-acts,.city-end .city-acts { flex-wrap:wrap; gap:12px 28px; margin-top:32px; } .city-intro .btn,.city-end .btn { min-height:60px; padding:14px 34px; font-size:1.1rem; } .city-acts .plain { font-weight:600; }
+.city-end .city-acts { flex-wrap:wrap; gap:12px 28px; margin-top:32px; } .city-end .btn { min-height:60px; padding:14px 34px; font-size:1.1rem; } .city-acts .plain { font-weight:600; }
 @keyframes fade { from { opacity:0; } }
 .city-end { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:0 clamp(20px,3vw,56px) 4vh; color:#fff; pointer-events:none; background:linear-gradient(90deg,rgba(23,18,48,.94) 25%,rgba(23,18,48,.66) 50%,rgba(23,18,48,0) 80%); animation:fade 1.6s ease-out both; }
 .city-end > * { pointer-events:auto; } .city-end h2 { max-width:11ch; font-size:clamp(2.6rem,min(6.4vw,13svh),7rem); } .city-end p { margin-top:24px; max-width:38ch; font-size:1.2rem; line-height:1.5; }
@@ -203,7 +201,7 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 .city-day :focus-visible,.city-end :focus-visible { outline-color:var(--millet); }
 @media (max-width:1023px) {
   .city-panel { left:0; right:0; top:auto; bottom:0; width:auto; } .city-head { padding:12px 20px 0; }
-  .city-panel h2 { font-size:1.2rem; min-height:44px; display:flex; align-items:center; max-width:46vw; } .city-panel .city-acts .plain { display:none; } .city-panel .city-acts { position:absolute; right:20px; top:10px; margin:0; } .city-panel .city-acts .btn { min-height:44px; padding:8px 14px; font-size:.9rem; }
+  .city-panel h1 { font-size:1.2rem; min-height:44px; display:flex; align-items:center; max-width:46vw; } .city-panel .city-acts .plain { display:none; } .city-panel .city-acts { position:absolute; right:20px; top:10px; margin:0; } .city-panel .city-acts .btn { min-height:44px; padding:8px 14px; font-size:.9rem; }
   .city-tabs { margin-top:4px; }
   .city-list { flex:none; display:flex; gap:26px; overflow:auto hidden; padding:4px 20px 8px; scrollbar-width:none; } .city-row { width:auto; min-height:48px; white-space:nowrap; } .city-row:hover,.city-row[aria-pressed="true"] { translate:none; } .city-more { padding:12px 0; white-space:nowrap; }
   .city-card,.city[data-mode="day"] .city-card { left:12px; right:12px; top:auto; bottom:174px; translate:none; width:auto; max-width:480px; } .city[data-mode="day"] .city-card { bottom:146px; }
@@ -212,11 +210,11 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
   .city-card[data-trip="true"] :is(.city-media,.city-rate,.city-room,.city-credit,[role="status"] p,.city-text > .plain) { display:none; } .city-card[data-hotel="true"] .city-room { min-height:44px; margin:8px 0; padding:8px 16px; font-size:.95rem; } .city-card[data-hotel="true"] .city-watch { padding:10px; font-size:.9rem; } .city-card[data-hotel="true"] div.city-media { aspect-ratio:3; }
   .city-text { padding:12px 16px 8px; } .city-card h2,.city[data-mode="day"] .city-card h2 { font-size:1.25rem; } .city-card p { margin-top:4px; font-size:.95rem; line-height:1.4; } .city-km strong { font-size:1.15rem; } .city-card .city-credit { margin:2px 0 4px; font-size:.75rem; }
   .city[data-mode="explore"] div.city-media { aspect-ratio:5/2; }
-  .city-intro { justify-content:flex-end; padding-bottom:28px; background:linear-gradient(0deg,#fbeadb 38%,rgba(251,234,219,.85) 54%,rgba(251,234,219,0) 76%); } .city-intro h1 { font-size:clamp(2.2rem,10.4vw,5rem); } .city-intro p,.city-end p { margin-top:16px; font-size:1.05rem; } .city-intro .city-acts,.city-end .city-acts { margin-top:20px; }
+  .city-end p { margin-top:16px; font-size:1.05rem; } .city-end .city-acts { margin-top:20px; }
   .city-end { justify-content:flex-end; padding-bottom:28px; background:linear-gradient(0deg,rgba(23,18,48,.96) 40%,rgba(23,18,48,.7) 58%,rgba(23,18,48,0) 82%); }
   .city-day { flex-direction:column; align-items:stretch; gap:4px; padding:12px 20px 8px; } .city-parts { gap:10px; } .city-parts button { min-height:44px; font-size:.85rem; overflow:hidden; text-overflow:ellipsis; } .city-bars { margin-bottom:6px; } .city-keys { justify-content:space-between; gap:10px; } .city-keys .btn { min-width:92px; min-height:44px; padding:8px 14px; } .city-leave { margin-left:0; }
 }
-@media (prefers-reduced-motion:reduce) { .city-bars i[data-state="now"] b,.city-intro,.city-end { animation:none !important; } .city-card,.pin[aria-pressed="true"]::after { animation:none; } .pin,.city-row { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .city-bars i[data-state="now"] b,.city-end { animation:none !important; } .city-card,.pin[aria-pressed="true"]::after { animation:none; } .pin,.city-row { transition:none; } }
 
 .logo { flex:none; width:20px; height:20px; margin-right:9px; }
 .city img[src*="Rond-Point_Nations"] { object-position:50% 34%; } .city img[src*="Ouaga_grande_mosquee"] { object-position:50% 22%; } .city img[src*="I5Rg9cBu5T4"] { object-view-box:inset(0 24%); }
@@ -225,6 +223,15 @@ h2.text-2xl { font-size:clamp(1.6rem,2.2vw,2.4rem); }
 /* Phones: only the logos, on the picture, so the card leaves room for the map. */
 @media (max-width:63.99rem) {
   .city-text > a.plain { position:absolute; z-index:1; top:0; left:0; justify-content:center; width:44px; height:44px; min-height:0; margin:0; font-size:0; background:#fff; text-decoration:none; border:0; }
-  .city-text > a.plain ~ a.plain { left:44px; } .city-text > a.plain .logo { width:24px; height:24px; margin:0; }
+  .city-text > a.plain ~ a.plain { left:44px; } .city-text > a.plain ~ a.plain ~ a.plain { left:88px; } .city-text > a.plain .logo { width:24px; height:24px; margin:0; }
   .city-card:has(.city-reel) .city-text > a.plain { position:static; display:inline-flex; background:none; }
+}
+/* Phones: directions from where the visitor is, and a button that shows them on the map. */
+.city-go { display:none; }
+@media (max-width:63.99rem) {
+  .city-way { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .city-text .city-go { flex:none; display:inline-flex; min-height:44px; margin:4px 0; padding:8px 14px; font-size:.95rem; background:var(--black); color:#fff; }
+  .city-card:has(.city-reel):not([data-trip="true"]) { min-height:336px; } .city-card:has(.city-reel):not([data-trip="true"]) .city-go { position:absolute; left:10px; bottom:10px; width:134px; margin:0; justify-content:center; }
+  .city-card[data-trip="true"]:has(.city-reel) { display:block; }
+  .city .city-canvas .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { width:44px; height:44px; }
 }

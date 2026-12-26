@@ -13,3 +13,6 @@ export function Logo({ url }: { url: string }) {
   const { color, d } = SITES[siteOf(url)];
   return <svg className="logo" viewBox="0 0 24 24" aria-hidden="true" fill={color} fillRule="evenodd"><path d={d} /></svg>;
 }
+
+/** For a place's own website. */
+export const Globe = () => <svg className="logo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10.5" /><path d="M1.5 12h21M12 1.5c6 6 6 15 0 21M12 1.5c-6 6-6 15 0 21" /></svg>;

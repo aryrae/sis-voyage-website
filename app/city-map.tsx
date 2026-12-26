@@ -9,7 +9,7 @@ import { ROADS } from "./city-roads";
 import { cityStyle, setLight, type Light } from "./city-style";
 import { WA, type Lang } from "./content";
 import { PHOTOS } from "./photo";
-import { Logo, siteOf } from "./logo";
+import { Globe, Logo, siteOf } from "./logo";
 
 const YT = "https://www.youtube.com/watch?v=";
 const FB = "https://www.facebook.com/";
@@ -18,10 +18,11 @@ const COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 const TT = "https://www.tiktok.com/@";
 type Text = [name: string, text: string];
 type Point = [lng: number, lat: number];
-type Place = { at: Point; url?: string; photo?: keyof typeof PHOTOS; en: Text; fr: Text } & Hotel & Evening;
+type Place = { at: Point; url?: string; web?: string; photo?: keyof typeof PHOTOS; en: Text; fr: Text } & Hotel & Evening;
 /** `cover`: for a hotel, always the hotel's building, never a room or a dish; leave it out if there is none. A frame of the place's own YouTube video ("default", "1" to "3", "maxresdefault", "maxres1" to "maxres3" or "sddefault" when the video has them, or "oardefault", "oar1" to "oar3" for an upright one), served by YouTube, or a free photo with its `credit`. `price`: lowest and highest seen for one night, FCFA. */
 /** For a meal or an evening out. `nights`: a restaurant that also shows in the Nights tab. `best`: the busiest hours on Google Maps, or the only nights it opens; leave it out if nothing shows it. `page`: the place's own page, when `url` is a video. */
 type Evening = { hours?: { en: string; fr: string }; best?: { en: string; fr: string }; page?: string; nights?: true };
+/** `web`: the place's own website, opened and working in December 2026. */
 type Hotel = { cover?: string; credit?: { author: string; license: string; url: string; page: string }; stars?: number; price?: [low: number, high?: number] };
 /** `color`: the category on the map, its pins and photo frames, and in the tabs. */
 type Group = { color: string; short: Record<Lang, string>; en: string; fr: string; places: Place[] };
@@ -40,7 +41,7 @@ const GROUPS: Group[] = [
     { at: [-1.52139, 12.36622], cover: COMMONS + "Ouaga_grande_mosquee.jpg", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Ouaga_grande_mosquee.jpg" }, en: ["Grand Mosque", "Its tall minarets rise above the streets near the central market."], fr: ["Grande Mosquée", "Ses hauts minarets dominent les rues, près du grand marché."] },
     { at: [-1.5236, 12.37219], cover: COMMONS + "Ouagadougou_Maison_du_peuple.jpg", credit: { author: "Sputniktilt", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Ouagadougou_Maison_du_peuple.jpg" }, en: ["Maison du Peuple", "A 1965 theatre by René Faublée, inspired by village architecture. Seen from outside."], fr: ["Maison du Peuple", "Un théâtre de 1965 dessiné par René Faublée, inspiré de l'architecture des villages. À voir de l'extérieur."] },
     { at: [-1.51675, 12.37356], url: TT + "lamine_ot/video/7644308868750757127", cover: "https://i.ytimg.com/vi/I5Rg9cBu5T4/mq2.jpg", page: YT + "I5Rg9cBu5T4", en: ["Music Museum", "Drums, balafons and koras: over 300 traditional instruments."], fr: ["Musée de la Musique", "Tambours, balafons et koras : plus de 300 instruments traditionnels."] },
-    { at: [-1.53568, 12.36429], photo: "fespaco", en: ["FESPACO", "The home of the film festival. Next edition: 20 to 27 March 2027."], fr: ["FESPACO", "La maison du festival de cinéma. Prochaine édition : du 20 au 27 mars 2027."] },
+    { at: [-1.53568, 12.36429], photo: "fespaco", web: "https://fespaco.bf/", en: ["FESPACO", "The home of the film festival. Next edition: 20 to 27 March 2027."], fr: ["FESPACO", "La maison du festival de cinéma. Prochaine édition : du 20 au 27 mars 2027."] },
   ] },
   { color: "#c4177c", short: { en: "Shopping", fr: "Achats" }, en: "Markets and shopping", fr: "Marchés et boutiques", places: [
     { at: [-1.5235, 12.36829], url: YT + "SPekvMzCmF8", cover: "maxres3", en: ["Rood Woko", "The central market: fabric, spices, shoes, everything."], fr: ["Rood Woko", "Le grand marché : tissus, épices, chaussures, tout."] },
@@ -49,7 +50,8 @@ const GROUPS: Group[] = [
   ] },
   { color: "#e08a00", short: { en: "Food", fr: "Manger" }, en: "Restaurants", fr: "Restaurants", places: [
     { at: [-1.49529, 12.30733], url: TT + "laterracottaouaga/video/7707048203975183637", page: "https://www.instagram.com/la_terra_cotta_ouaga", hours: { en: "Every day from 10 AM to midnight, Monday to 6 PM", fr: "Tous les jours de 10 h à minuit, le lundi jusqu'à 18 h" }, best: { en: "Sunday from noon", fr: "dimanche dès 12 h" }, en: ["La Terra Cotta", "Home cooking from across West Africa, in a large decorated room."], fr: ["La Terra Cotta", "La cuisine familiale de toute l'Afrique de l'Ouest, dans une grande salle décorée."] },
-    { at: [-1.52894, 12.3161], url: REEL + "868684925838937/", cover: "https://i.ytimg.com/vi/fTHw7YbFhsU/mqdefault.jpg", page: FB + "labaguettedufaso/", nights: true, hours: { en: "hours not published. Ask us and we will check", fr: "non publiés. Demandez-nous, nous vérifions" }, en: ["La Baguette du Faso", "Bakery, pastries and restaurant, with concerts too. Jazz à Ouaga chose it for its November 2026 festival."], fr: ["La Baguette du Faso", "Boulangerie, pâtisserie et restaurant, avec des concerts aussi. Jazz à Ouaga l'a choisie pour son festival de novembre 2026."] },
+    { at: [-1.50554, 12.31236], url: TT + "la.baguette.du.faso/video/7577521897051589900", cover: "https://i.ytimg.com/vi/fTHw7YbFhsU/mqdefault.jpg", nights: true, hours: { en: "hours not published. Ask us and we will check", fr: "non publiés. Demandez-nous, nous vérifions" }, en: ["La Baguette du Faso, Martyrs' Monument", "Restaurant and pastries, with live bands in the evening. Jazz à Ouaga held its November 2026 festival here."], fr: ["La Baguette du Faso, monument des Martyrs", "Restaurant et pâtisserie, avec des concerts le soir. Jazz à Ouaga y a tenu son festival de novembre 2026."] },
+    { at: [-1.52894, 12.3161], url: REEL + "868684925838937/", page: FB + "labaguettedufaso/", hours: { en: "hours not published. Ask us and we will check", fr: "non publiés. Demandez-nous, nous vérifions" }, en: ["La Baguette du Faso, Azimmo", "Bakery, pastries and restaurant, in Cité Azimmo."], fr: ["La Baguette du Faso, Azimmo", "Boulangerie, pâtisserie et restaurant, à la Cité Azimmo."] },
     { at: [-1.50279, 12.3334], url: TT + "tounsidarania/video/7320596452684827909", page: TT + "latelierbydiacfa", hours: { en: "Noon to 3 PM and 7 to 11 PM, closed on Tuesday", fr: "De 12 h à 15 h et de 19 h à 23 h, fermé le mardi" }, best: { en: "Saturday from 8 PM", fr: "samedi dès 20 h" }, en: ["L'Atelier by Diacfa", "International dishes, above the boulevard."], fr: ["L'Atelier by Diacfa", "Des plats du monde, au-dessus du boulevard."] },
     { at: [-1.52329, 12.31511], url: TT + "restolaterrace/video/7671689725777923346", hours: { en: "Every day from 11 AM to 3 AM", fr: "Tous les jours de 11 h à 3 h" }, best: { en: "Saturday from 9 PM", fr: "samedi dès 21 h" }, en: ["La Terrace", "Generous plates and cocktails, on a terrace lit up at night."], fr: ["La Terrace", "Des assiettes généreuses et des cocktails, sur une terrasse illuminée le soir."] },
     { at: [-1.54089, 12.35829], url: TT + "ptit_paris_official/video/7285780529302048006", page: FB + "infoptitparis", hours: { en: "Every day from 6:30 AM; to 11:30 PM Friday to Sunday, 10:30 PM on Monday, 11 PM otherwise", fr: "Tous les jours dès 6 h 30 ; jusqu'à 23 h 30 du vendredi au dimanche, 22 h 30 le lundi, 23 h sinon" }, best: { en: "Noon to 5 PM", fr: "de 12 h à 17 h" }, en: ["Le P'tit Paris, Gounghin", "Bakery, pastries, ice cream and full meals. There is another one in Koulouba."], fr: ["Le P'tit Paris, Gounghin", "Boulangerie, pâtisserie, glaces et vrais repas. Il y en a un autre à Koulouba."] },
@@ -68,15 +70,15 @@ const GROUPS: Group[] = [
   // Stars as Google Maps shows them; Zind Naaba's five are from its opening in the press. Prices: Google Maps and Booking.com on 25 December 2026, for nights from December to April.
   { color: "#0b69c7", short: { en: "Hotels", fr: "Hôtels" }, en: "Hotels", fr: "Hôtels", places: [
     { at: [-1.51826, 12.31232], url: YT + "Q_w3VrYstfQ", cover: "maxres3", stars: 5, price: [206000], en: ["Zind Naaba Appart Hôtel", "Opened in April 2025 in Ouaga 2000: 33 apartments, two pools and a spa."], fr: ["Zind Naaba Appart Hôtel", "Ouvert en avril 2025 à Ouaga 2000 : 33 appartements, deux piscines et un spa."] },
-    { at: [-1.51537, 12.37125], url: YT + "wVlo8AP27xM", cover: "sddefault", stars: 4, price: [80000, 137000], en: ["Azalaï Hôtel Ouagadougou", "Red walls, tall arches, a garden and a pool."], fr: ["Azalaï Hôtel Ouagadougou", "Des murs rouges, de hautes arches, un jardin et une piscine."] },
+    { at: [-1.51537, 12.37125], url: YT + "wVlo8AP27xM", cover: "sddefault", stars: 4, price: [80000, 137000], web: "https://www.azalai.com/azalai-hotel-ouagadougou", en: ["Azalaï Hôtel Ouagadougou", "Red walls, tall arches, a garden and a pool."], fr: ["Azalaï Hôtel Ouagadougou", "Des murs rouges, de hautes arches, un jardin et une piscine."] },
     { at: [-1.5196, 12.35233], url: TT + "wekasseur2/video/7666843162236701984", cover: "https://i.ytimg.com/vi/5DpPYfjlrRw/mq3.jpg", page: YT + "5DpPYfjlrRw", stars: 4, price: [67000, 94000], en: ["Sonia Hotels", "In Kamsonghin, close to the centre: pool, spa and breakfast."], fr: ["Sonia Hotels", "À Kamsonghin, près du centre : piscine, spa et petit déjeuner."] },
-    { at: [-1.51667, 12.35959], url: YT + "NJrfEgb2kpA", cover: "2", stars: 4, price: [69000, 99000], en: ["Bravia Hotel", "In Koulouba, in the business centre, with a pool."], fr: ["Bravia Hotel", "À Koulouba, dans le centre des affaires, avec piscine."] },
-    { at: [-1.52524, 12.30625], url: YT + "WZ8Az1IacSc", cover: "sddefault", stars: 5, price: [100000, 154000], en: ["Lancaster Ouaga 2000", "The former Laico, next to Ouaga Mall, with a pool and spa."], fr: ["Lancaster Ouaga 2000", "L'ancien Laico, à côté de Ouaga Mall, avec piscine et spa."] },
-    { at: [-1.50179, 12.39201], url: YT + "Z8Lg3TCPLfw", cover: COMMONS + "Silmand%C3%A93.JPG", credit: { author: "Zenman", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Silmand%C3%A93.JPG" }, stars: 4, price: [67000, 99000], en: ["Sopatel Silmandé", "North of the centre, near the reservoir and Bangr-Weoogo park, with a pool and spa."], fr: ["Sopatel Silmandé", "Au nord du centre, près du barrage et du parc Bangr-Weoogo, avec piscine et spa."] },
-    { at: [-1.51618, 12.35549], url: TT + "omaribrahim.13/video/7617133230214434066", stars: 4, price: [56000, 68000], en: ["Hôtel L'Hacienda", "Between the centre and the airport, with a pool and breakfast."], fr: ["Hôtel L'Hacienda", "Entre le centre et l'aéroport, avec piscine et petit déjeuner."] },
+    { at: [-1.51667, 12.35959], url: YT + "NJrfEgb2kpA", cover: "2", stars: 4, price: [69000, 99000], web: "https://www.braviahotels.com/", en: ["Bravia Hotel", "In Koulouba, in the business centre, with a pool."], fr: ["Bravia Hotel", "À Koulouba, dans le centre des affaires, avec piscine."] },
+    { at: [-1.52524, 12.30625], url: YT + "WZ8Az1IacSc", cover: "sddefault", stars: 5, price: [100000, 154000], web: "https://www.lancasterouaga2000.com/", en: ["Lancaster Ouaga 2000", "The former Laico, next to Ouaga Mall, with a pool and spa."], fr: ["Lancaster Ouaga 2000", "L'ancien Laico, à côté de Ouaga Mall, avec piscine et spa."] },
+    { at: [-1.50179, 12.39201], url: YT + "Z8Lg3TCPLfw", cover: COMMONS + "Silmand%C3%A93.JPG", credit: { author: "Zenman", license: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", page: "Silmand%C3%A93.JPG" }, stars: 4, price: [67000, 99000], web: "https://sopatelsilmande.com/fr", en: ["Sopatel Silmandé", "North of the centre, near the reservoir and Bangr-Weoogo park, with a pool and spa."], fr: ["Sopatel Silmandé", "Au nord du centre, près du barrage et du parc Bangr-Weoogo, avec piscine et spa."] },
+    { at: [-1.51618, 12.35549], url: TT + "omaribrahim.13/video/7617133230214434066", stars: 4, price: [56000, 68000], web: "https://hotelhaciendaouagadougou.com/", en: ["Hôtel L'Hacienda", "Between the centre and the airport, with a pool and breakfast."], fr: ["Hôtel L'Hacienda", "Entre le centre et l'aéroport, avec piscine et petit déjeuner."] },
     { at: [-1.4738, 12.39098], url: YT + "CY393kqDQKo", cover: "maxres3", stars: 5, price: [144000], en: ["Royal Beach Hotel", "In Dassasgho, on the National Museum side: a pool, and another for children."], fr: ["Royal Beach Hotel", "À Dassasgho, du côté du Musée national : une piscine, et une autre pour les enfants."] },
     { at: [-1.51709, 12.36417], url: YT + "VSuN9HEsTGk", cover: "maxres2", stars: 4, price: [53000, 62000], en: ["Ramada Pearl Hotel", "In Koulouba, a short ride from the central market and the cathedral."], fr: ["Ramada Pearl Hotel", "À Koulouba, à quelques minutes du grand marché et de la cathédrale."] },
-    { at: [-1.51899, 12.30695], url: TT + "villadelintegration/video/7223420265827405061", stars: 4, price: [69000], en: ["La Villa de l'Intégration", "In Ouaga 2000, on the south side of the city."], fr: ["La Villa de l'Intégration", "À Ouaga 2000, au sud de la ville."] },
+    { at: [-1.51899, 12.30695], url: TT + "villadelintegration/video/7223420265827405061", stars: 4, price: [69000], web: "https://villa-integration.com/", en: ["La Villa de l'Intégration", "In Ouaga 2000, on the south side of the city."], fr: ["La Villa de l'Intégration", "À Ouaga 2000, au sud de la ville."] },
     { at: [-1.47303, 12.30222], url: TT + "mp226officiel2.0/video/7353915291996359941", stars: 4, en: ["Viva Hôtel", "In Karpala, in the south-east of the city."], fr: ["Viva Hôtel", "À Karpala, au sud-est de la ville."] },
     { at: [-1.5115, 12.36936], url: YT + "RVRSzyTamhs", cover: "3", stars: 4, price: [21000, 26000], en: ["Villa Yiri Suma", "On Avenue Maurice Yaméogo, close to the centre."], fr: ["Villa Yiri Suma", "Sur l'avenue Maurice Yaméogo, près du centre."] },
     { at: [-1.52532, 12.36482], url: YT + "v2eh7-Ne9oo", cover: "default", price: [27000, 50000], en: ["Hôtel Les Palmiers", "Red walls and trees around a pool, in the centre."], fr: ["Hôtel Les Palmiers", "Des murs rouges et des arbres autour d'une piscine, dans le centre."] },
@@ -133,11 +135,13 @@ const cover = (p: Place, size: "mq" | "hq") => !p.cover ? null : p.cover.startsW
 const fcfa = (n: number) => n.toLocaleString("en-US");
 const euro = (p: [number, number?]) => `€${p.filter((n) => n !== undefined).map((n) => Math.round(n / 655.957)).join("–")}`; // fixed rate
 const price = (p: Place, lang: Lang) => !p.price ? null : p.price[1] ? `${fcfa(p.price[0])}–${fcfa(p.price[1])} FCFA` : `${lang === "fr" ? "dès" : "from"} ${fcfa(p.price[0])} FCFA`;
+/** Turn-by-turn directions from where the visitor is, in the phone's own maps app: the app asks for the location, we never see it. */
+const directions = ([lng, lat]: Point) => /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
 const stay = (p: Place) => (isVideo(p) ? 17000 : p.photo ? 10000 : 8500);
 
 const T = {
-  en: { map: "Map of Ouagadougou", title: "A day in Ouagadougou", intro: "Morning at the Sankara memorial, midday at the market, the clubs after dark. See the city in two minutes.", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", tiktok: "Watch on TikTok", all: "All", every: "Show all", tick: "Show on the map:", city: "Whole city", below: "More below", close: "Close", failed: "The map can't load here. The list of places still works.", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
-  fr: { map: "Carte de Ouagadougou", title: "Une journée à\u00a0Ouagadougou", intro: "Le matin au mémorial Sankara, midi au marché, les boîtes de nuit le soir. La ville en deux minutes.", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", tiktok: "Voir sur TikTok", all: "Tout", every: "Tout afficher", tick: "Montrer sur la carte :", city: "Toute la ville", below: "La suite", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
+  en: { map: "Map of Ouagadougou", start: "Start the day", explore: "Explore the map", leave: "Explore", again: "Watch it again", back: "Back", next: "Next", pause: "Pause", play: "Play", parts: { morning: "Morning", midday: "Midday", sunset: "Sunset", night: "Night" }, endTitle: "Want to see it for real?", endText: "Tell us when you would like to come. Our team in Ouagadougou plans the rest with you.", write: "Write to us on WhatsApp", hello: "Hello, I saw the map of Ouagadougou and I would like to visit.", room: "Ask us for a room", roomText: (hotel: string) => `Hello, I would like a room at ${hotel}, Ouagadougou. My dates: `, stay: "Ask us about other hotels and residences", stayText: "Hello, I am looking for a hotel or a residence in Ouagadougou. My dates and budget: ", stars: (n: number) => `${n} stars`, night: "a night", about: "about", seen: "Seen online, December 2026. Varies with your dates.", best: "Best time:", go: "Best:", hours: "Open:", times: "Google Maps, December 2026. Hours can change.", watch: "Play the video", tiktok: "Watch on TikTok", all: "All", every: "Show all", tick: "Show on the map:", city: "Whole city", below: "More below", close: "Close", failed: "The map can't load here. The list of places still works.", see: "See it on", km: "km from the airport by road.", drive: "See the way", closer: "Back to the place", touch: "Use two fingers to move the map", route: "Directions", me: "Show where I am", lost: "Your location is not available", web: "Website", zoomIn: "Zoom in", zoomOut: "Zoom out", crop: "cropped" },
+  fr: { map: "Carte de Ouagadougou", start: "Commencer la journée", explore: "Explorer la carte", leave: "Explorer", again: "Revoir la journée", back: "Retour", next: "Suivant", pause: "Pause", play: "Lire", parts: { morning: "Matin", midday: "Midi", sunset: "Soir", night: "Nuit" }, endTitle: "Envie de voir tout ça en vrai ?", endText: "Dites-nous quand vous aimeriez venir. Notre équipe à Ouagadougou prépare la suite avec vous.", write: "Écrivez-nous sur WhatsApp", hello: "Bonjour, j'ai vu la carte de Ouagadougou et j'aimerais venir.", room: "Demandez-nous une chambre", roomText: (hotel: string) => `Bonjour, je voudrais une chambre à ${hotel}, Ouagadougou. Mes dates : `, stay: "Demandez-nous d'autres hôtels et résidences", stayText: "Bonjour, je cherche un hôtel ou une résidence à Ouagadougou. Mes dates et mon budget : ", stars: (n: number) => `${n} étoiles`, night: "la nuit", about: "environ", seen: "Vu en ligne, décembre 2026. Varie selon vos dates.", best: "Le bon moment :", go: "Idéal :", hours: "Horaires :", times: "Google Maps, décembre 2026. Les horaires peuvent changer.", watch: "Lire la vidéo", tiktok: "Voir sur TikTok", all: "Tout", every: "Tout afficher", tick: "Montrer sur la carte :", city: "Toute la ville", below: "La suite", close: "Fermer", failed: "La carte ne se charge pas ici. La liste des lieux reste disponible.", see: "Voir sur", km: "km de l'aéroport par la route.", drive: "Voir le trajet", closer: "Revenir au lieu", touch: "Utilisez deux doigts pour déplacer la carte", route: "Itinéraire", me: "Montrer ma position", lost: "Votre position n'est pas disponible", web: "Site web", zoomIn: "Zoomer", zoomOut: "Dézoomer", crop: "recadrée" },
 };
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -270,7 +274,7 @@ function Media({ place, lang, auto, from, onWatch }: { place: Place; lang: Lang;
   );
 }
 
-type Mode = "intro" | "day" | "end" | "explore";
+type Mode = "day" | "end" | "explore";
 
 /** Opens the map on the restaurants, from a button further down the page. */
 export const FOOD_EVENT = "city:food";
@@ -283,7 +287,7 @@ export function CityMap({ lang }: { lang: Lang }) {
   const map = useRef<LibreMap | null>(null);
   const pins = useRef<HTMLButtonElement[]>([]);
   const drawing = useRef(0);
-  const [mode, setMode] = useState<Mode>("intro");
+  const [mode, setMode] = useState<Mode>("explore");
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [picked, setPicked] = useState<number | null>(null);
@@ -294,7 +298,7 @@ export function CityMap({ lang }: { lang: Lang }) {
   const [failed, setFailed] = useState(false);
 
   const open = mode === "day" ? DAY[step].place : mode === "explore" ? picked : null;
-  const light: Light = mode === "intro" ? "morning" : mode === "day" ? DAY[step].light : mode === "end" ? "night" : GROUP_LIGHT[picked === null ? group ?? 0 : group !== null && inGroup(picked, group) ? group : GROUP_OF[picked]];
+  const light: Light = mode === "day" ? DAY[step].light : mode === "end" ? "night" : GROUP_LIGHT[picked === null ? group ?? 0 : group !== null && inGroup(picked, group) ? group : GROUP_OF[picked]];
 
   useEffect(() => {
     let gone = false;
@@ -304,13 +308,14 @@ export function CityMap({ lang }: { lang: Lang }) {
         if (gone || !box.current) return;
         const m = new lib.Map({
           container: box.current, style: cityStyle(still() ? 0 : 2600), attributionControl: false, minZoom: 2, maxZoom: 18, maxPitch: 70,
-          ...(still() ? { bounds: CITY, fitBoundsOptions: { padding: 40 } } : { center: [-1.52, 12.35] as Point, zoom: 3.4 }),
+          ...(still() ? { bounds: CITY, fitBoundsOptions: { padding: 40 } } : { center: [-1.52, 12.35] as Point, zoom: 10.6 }),
           cooperativeGestures: window.matchMedia("(pointer: coarse)").matches, // phones: one finger scrolls the page, two move the map
-          locale: { "CooperativeGesturesHandler.MobileHelpText": t.touch, "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut, "Map.Title": t.map },
+          locale: { "CooperativeGesturesHandler.MobileHelpText": t.touch, "GeolocateControl.FindMyLocation": t.me, "GeolocateControl.LocationNotAvailable": t.lost, "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut, "Map.Title": t.map },
         });
         map.current = m;
         m.addControl(new lib.AttributionControl({ compact: true }), "top-left");
         if (wide()) m.addControl(new lib.NavigationControl({ visualizePitch: true }), "top-left");
+        else m.addControl(new lib.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, fitBoundsOptions: { maxZoom: 14 } }), "top-right");
         pins.current = PLACES.map((p, i) => {
           const el = document.createElement("button");
           el.type = "button"; el.className = "pin"; el.hidden = true; el.style.setProperty("--c", GROUPS[GROUP_OF[i]].color); el.setAttribute("aria-label", p[lang][0]); el.setAttribute("aria-pressed", "false");
@@ -348,7 +353,6 @@ export function CityMap({ lang }: { lang: Lang }) {
         m.once("load", () => {
           if (gone) return;
           setReady(true);
-          if (!still()) m.flyTo({ center: [-1.512, 12.352], zoom: wide() ? 12.9 : 11.9, pitch: 58, bearing: -24, padding: wide() ? { left: 420 } : { bottom: 260 }, duration: 6500, curve: 1.2 });
         });
       } catch { if (!gone) setFailed(true); }
     })();
@@ -356,7 +360,7 @@ export function CityMap({ lang }: { lang: Lang }) {
   }, [lang, t]);
 
   useEffect(() => { if (ready && map.current) setLight(map.current, light); }, [light, ready]);
-  // The wheel zooms only once someone explores the map; before that it scrolls the page.
+  // The wheel zooms while exploring; during the day it scrolls the page.
   useEffect(() => { const wheel = map.current?.scrollZoom; if (mode === "explore") wheel?.enable(); else wheel?.disable(); }, [mode, ready]);
   useEffect(() => {
     const food = () => { setPicked(null); setChosen([]); setGroup(FOOD); setMode("explore"); root.current?.scrollIntoView({ behavior: still() ? "auto" : "smooth" }); };
@@ -364,10 +368,10 @@ export function CityMap({ lang }: { lang: Lang }) {
     return () => window.removeEventListener(FOOD_EVENT, food);
   }, []);
 
-  // Which places show: none at first, the stops during the day, one group or all while exploring.
+  // Which places show: the stops during the day, one group or all while exploring.
   useEffect(() => {
     pins.current.forEach((el, i) => {
-      el.hidden = mode === "intro" || mode === "end" || (mode === "day" ? !DAY.some((d) => d.place === i) : chosen.length ? !chosen.includes(i) && i !== open : group !== null && !inGroup(i, group));
+      el.hidden = mode === "end" || (mode === "day" ? !DAY.some((d) => d.place === i) : chosen.length ? !chosen.includes(i) && i !== open : group !== null && !inGroup(i, group));
       el.setAttribute("aria-pressed", String(i === open));
     });
     if (map.current) placeNames(map.current, pins.current);
@@ -456,17 +460,6 @@ export function CityMap({ lang }: { lang: Lang }) {
       <div ref={box} className="city-canvas" />
       {failed && <p role="status" className="city-card p-5">{t.failed}</p>}
 
-      {mode === "intro" && (
-        <div className="city-intro">
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
-          <div className="city-acts">
-            <button type="button" className="btn btn-dark" onClick={explore}>{t.explore}</button>
-            <button type="button" className="plain" onClick={begin}>{t.start}</button>
-          </div>
-        </div>
-      )}
-
       {mode === "end" && (
         <div className="city-end on-dark">
           <h2>{t.endTitle}</h2>
@@ -502,10 +495,14 @@ export function CityMap({ lang }: { lang: Lang }) {
                 {place.best && !place.hours.en.startsWith("hours not") && <p className="city-credit">{t.times}</p>}
               </div>
             )}
-            {distance && <p className="city-km"><strong>{distance}</strong> {t.km} <button type="button" className="plain" onClick={() => setTrip(trip ? 0 : 1)}>{trip ? t.closer : t.drive}</button></p>}
+            <div className="city-way">
+              {distance && <p className="city-km"><strong>{distance}</strong> {t.km} <button type="button" className="plain" onClick={() => setTrip(trip ? 0 : 1)}>{trip ? t.closer : t.drive}</button></p>}
+              {mode === "explore" && <a className="btn city-go" href={directions(place.at)} target="_blank" rel="noopener noreferrer">{t.route}</a>}
+            </div>
             {open !== null && GROUP_OF[open] === HOTELS && <a className="btn btn-millet city-room" href={whatsapp(t.roomText(place[lang][0]))} target="_blank" rel="noopener noreferrer">{t.room}</a>}
             {place.url && !place.url.startsWith(REEL) && <a className="plain inline-flex items-center font-bold" href={place.url} target="_blank" rel="noopener noreferrer">{site(place.url)}</a>}
             {place.page && <a className="plain city-page inline-flex items-center font-bold" href={place.page} target="_blank" rel="noopener noreferrer">{site(place.page)}</a>}
+            {place.web && <a className="plain city-page inline-flex items-center font-bold" href={place.web} target="_blank" rel="noopener noreferrer"><Globe />{t.web}</a>}
             {place.credit && <p className="city-credit">Photo: <a className="underline" href={`https://commons.wikimedia.org/wiki/File:${place.credit.page}`} target="_blank" rel="noreferrer">{place.credit.author}</a>, <a className="underline" href={place.credit.url} target="_blank" rel="noreferrer">{place.credit.license}</a>, {t.crop}</p>}
             {photo && <p className="city-credit">Photo: <a className="underline" href={`https://commons.wikimedia.org/wiki/File:${photo.page}`} target="_blank" rel="noreferrer">{photo.author}</a>, <a className="underline" href={photo.url} target="_blank" rel="noreferrer">{photo.license}</a>, {t.crop}</p>}
           </div>
@@ -539,7 +536,7 @@ export function CityMap({ lang }: { lang: Lang }) {
       {mode === "explore" && (
         <div className="city-panel">
           <div className="city-head">
-            <h2>{t.map}</h2>
+            <h1>{t.map}</h1>
             <div className="city-acts">
               <button data-first type="button" className="btn btn-millet" onClick={begin}>{t.start}</button>
               {chosen.length ? <button type="button" className="plain" onClick={every}>{t.every}</button> : <button type="button" className="plain" onClick={() => filter(null)}>{t.city}</button>}
