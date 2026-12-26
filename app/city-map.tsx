@@ -10,6 +10,7 @@ import { cityStyle, setLight, type Light } from "./city-style";
 import { WA, type Lang } from "./content";
 import { PHOTOS } from "./photo";
 import { Globe, Logo, siteOf } from "./logo";
+import { placeOpened } from "./visits";
 
 const YT = "https://www.youtube.com/watch?v=";
 const FB = "https://www.facebook.com/";
@@ -324,6 +325,7 @@ export function CityMap({ lang }: { lang: Lang }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  useEffect(() => { if (mode === "explore" && picked !== null) placeOpened(PLACES[picked].en[0]); }, [mode, picked]);
   const open = mode === "day" ? DAY[step].place : mode === "explore" ? picked : null;
   const light: Light = mode === "day" ? DAY[step].light : mode === "end" ? "night" : GROUP_LIGHT[picked === null ? group ?? 0 : group !== null && inGroup(picked, group) ? group : GROUP_OF[picked]];
 

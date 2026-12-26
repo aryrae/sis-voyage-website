@@ -1,5 +1,6 @@
 "use client";
 
+import { pageview } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
 
 const KEY = "not-counted";
@@ -18,4 +19,14 @@ function counted() {
 
 export function Visits() {
   return <Analytics beforeSend={(event) => (counted() ? event : null)} />;
+}
+
+const seen = new Set<string>();
+
+/** Counts a place opened on the map, once per visit, as a page named /map/la-terra-cotta: Vercel's free plan counts pages, not events. Same name in both languages. */
+export function placeOpened(name: string) {
+  const path = `/map/${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+  if (seen.has(path)) return;
+  seen.add(path);
+  pageview({ route: "/map/[place]", path });
 }
